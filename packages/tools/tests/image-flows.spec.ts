@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { test, expect, openTool, FIXTURES, download, imageSize, jpegMarkers, unzip } from './helpers';
+import { test, expect, openFlow, FIXTURES, download, imageSize, jpegMarkers, unzip } from './helpers';
 import { imageExif } from '../src/lib/photo-denoise';
 import { hasGps, readTiff } from '../src/lib/photo-exif';
 import { decodeShare, encodeShare, outputName, parseRecipe, STARTERS } from '../src/lib/flow';
@@ -31,7 +31,7 @@ test('recipes: checking, share links and names', () => {
 });
 
 test('runs the web-ready starter on a batch and downloads a ZIP', async ({ page }) => {
-  await openTool(page, 'image-flows');
+  await openFlow(page, 'image-flows');
   await expect(page.getByLabel('Flow name')).toHaveValue('Web-ready photos');
   await page.locator('input[type=file][accept="image/*"]').setInputFiles([FIXTURES + 'gps.jpg', FIXTURES + 'landscape.jpg', FIXTURES + 'blocks.png']);
   // Make the resize step small enough to check.
@@ -56,7 +56,7 @@ test('keeps camera details unless a step removes them, and only the location whe
   const keep = { v: 1, name: 'Keep', output: { pattern: '{name}-out' }, steps: [{ kind: 'resize', options: { w: 400, h: 0 } }] };
   const loc = { ...keep, name: 'No location', steps: [...keep.steps, { kind: 'strip', options: { what: 'location' } }] };
   for (const [recipe, gps] of [[keep, true], [loc, false]] as const) {
-    await page.goto('/tools/image-flows/#' + encodeShare(parseRecipe(recipe)), { waitUntil: 'networkidle' });
+    await page.goto('/flows/image-flows/#' + encodeShare(parseRecipe(recipe)), { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !document.querySelector('.tool-loading'));
     await expect(page.getByLabel('Flow name')).toHaveValue(recipe.name);
     await page.locator('input[type=file][accept="image/*"]').setInputFiles(FIXTURES + 'gps.jpg');
@@ -72,7 +72,7 @@ test('keeps camera details unless a step removes them, and only the location whe
 });
 
 test('builds a flow by keyboard, saves it, and exports it', async ({ page }) => {
-  await openTool(page, 'image-flows');
+  await openFlow(page, 'image-flows');
   await page.getByLabel('Add a step').selectOption({ label: 'Add watermark' });
   await page.getByRole('button', { name: 'Add step' }).click();
   await expect(page.getByRole('status')).toHaveText('Add watermark added as step 5.');
@@ -95,7 +95,7 @@ test('builds a flow by keyboard, saves it, and exports it', async ({ page }) => 
 });
 
 test('keeps going past a broken file', async ({ page }) => {
-  await openTool(page, 'image-flows');
+  await openFlow(page, 'image-flows');
   await page.locator('input[type=file][accept="image/*"]').setInputFiles([
     { name: 'broken.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not an image') },
     { name: 'landscape.jpg', mimeType: 'image/jpeg', buffer: readFileSync(FIXTURES + 'landscape.jpg') },

@@ -6,6 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { tools, liveCategories } from '@pshetye/tools/registry';
+import { liveFlows } from '@pshetye/tools/flows';
 
 const last = (...paths) => {
   try {
@@ -30,6 +31,10 @@ export function lastmodMap(site) {
   for (const page of ['privacy', 'settings', 'about', 'self-host']) map.set(`${site}/${page}/`, last(`src/pages/${page}.astro`));
   // Credits: the page, and the dependency list and model catalog it is generated from.
   map.set(`${site}/credits/`, last('src/pages/credits.astro', 'package-lock.json', 'packages/tools/src/lib/ai-catalog.js'));
+  // Flows: a flow page is its component; the section page is its own file or its newest flow.
+  const flowDate = new Map(liveFlows.map((f) => [f.slug, last(`packages/tools/src/flows/impl/${f.slug}.tsx`, 'packages/tools/src/lib/flow.ts', 'packages/tools/src/lib/flow-run.ts')]));
+  for (const f of liveFlows) map.set(`${site}/flows/${f.slug}/`, flowDate.get(f.slug));
+  map.set(`${site}/flows/`, newest([...flowDate.values(), last('src/pages/flows/index.astro', 'packages/tools/src/flows/registry.js')]));
   map.set(`${site}/whats-new/`, last('src/pages/whats-new.astro', 'src/data/whats-new.ts'));
   return map;
 }

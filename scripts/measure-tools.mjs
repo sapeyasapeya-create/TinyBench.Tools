@@ -5,7 +5,11 @@
 // Just some tools (the others keep their numbers): npm run measure -- <slug> [<slug>…]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { tools } from '@pshetye/tools/registry';
+import { tools as toolList } from '@pshetye/tools/registry';
+import { liveFlows } from '@pshetye/tools/flows';
+
+// Flows (/flows/<slug>/) reserve their space the same way.
+const tools = [...toolList.map((t) => ({ ...t, path: 'tools' })), ...liveFlows.map((f) => ({ ...f, path: 'flows' }))];
 
 const BASE = process.env.BASE ?? 'http://localhost:4331';
 const only = process.argv.slice(2);
@@ -17,7 +21,7 @@ const b = await chromium.launch();
 for (const [key, width] of [['phone', 412], ['wide', 1350]]) {
   const p = await b.newPage({ viewport: { width, height: 900 } });
   for (const t of list) {
-    await p.goto(`${BASE}/tools/${t.slug}/`, { waitUntil: 'networkidle' });
+    await p.goto(`${BASE}/${t.path}/${t.slug}/`, { waitUntil: 'networkidle' });
     await p.locator('.tool-root .tool-loading').waitFor({ state: 'detached' });
     await p.waitForTimeout(200);
     const h = await p.locator('.tool-root').first().evaluate((e) => e.getBoundingClientRect().height);

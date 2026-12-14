@@ -18,7 +18,7 @@ interface Props {
   /** Social card slug (a tool's slug, or 'default'); see src/lib/og.ts. */
   ogCard?: string;
   /** Category color scope for the whole page. */
-  cat?: CategoryId;
+  cat?: CategoryId | 'flows';
   jsonLd?: object;
   noindex?: boolean;
 }

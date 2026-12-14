@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="@pshetye/tools: 108 private tools that run in your browser" width="100%">
+  <img src="docs/banner.svg" alt="@pshetye/tools: 107 private tools that run in your browser" width="100%">
 </p>
 
 <p align="center">
   <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-4f46e5?style=flat-square" alt="Try it at tinybench.tools"></a>
-  <img src="https://img.shields.io/badge/tools-108-db2777?style=flat-square" alt="108 tools">
+  <img src="https://img.shields.io/badge/tools-107-db2777?style=flat-square" alt="107 tools">
   <img src="https://img.shields.io/badge/uploads-zero-047857?style=flat-square" alt="Zero uploads">
   <img src="https://img.shields.io/badge/works-offline-0e7490?style=flat-square" alt="Works offline">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square" alt="React 19">
@@ -43,13 +43,15 @@
 | 💻 | **Developer** (23) | JSON Formatter · JSON Query · Base64 · URL Encode · JWT Decoder · Regex Tester · Diff Checker · UUID Generator · CSV Viewer & Converter · API Tester · Timestamp Converter · YAML ⇄ JSON · SQL Formatter · XML Formatter & XPath · Cron Explainer · cURL Converter · HTML Entities · JSON to TypeScript · Subnet Calculator · chmod Calculator · Number Base Converter · JSON Schema Validator · Fake Data Generator |
 | ✍️ | **Text** (7) | Word Counter · Case Converter · Text Cleaner · Find and Replace · Markdown Editor · Lorem Ipsum · Slug Generator |
 | 🎨 | **Design** (6) | Color Converter · Contrast Checker · SVG Optimizer · Gradient Generator · Palette Generator · Box Shadow Generator |
-| 🖼️ | **Images** (24) | Photo Editor · Collage Maker · Passport & ID Photo · Add Text & Watermark · Image Compare · Image Splitter · HEIC & RAW Converter · Photo Noise Remover · Screenshot Beautifier · Background Remover · Object Eraser · Portrait Blur · Blur Faces & Plates · Image to Text (OCR) · Image Upscaler · Compressor · Converter · Resizer · Fit This Upload · Image Flows · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
+| 🖼️ | **Images** (23) | Photo Editor · Collage Maker · Passport & ID Photo · Add Text & Watermark · Image Compare · Image Splitter · HEIC & RAW Converter · Photo Noise Remover · Screenshot Beautifier · Background Remover · Object Eraser · Portrait Blur · Blur Faces & Plates · Image to Text (OCR) · Image Upscaler · Compressor · Converter · Resizer · Fit This Upload · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
 | 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
 | 🛡️ | **Security** (7) | Find Personal Info · Password Generator · Certificate Decoder · SSH Key Generator · Hash Generator · Encrypt / Decrypt · TOTP / 2FA Codes |
 | 🎬 | **Media** (9) | Compress Video · Trim & Cut Video · Convert Video · Extract Audio from Video · Audio Trimmer · Noise Remover · Voice Recorder · Screen Recorder · Video to GIF |
 | 🤖 | **AI** (9) | Transcribe Audio & Video · Ask Your Documents · Summarize & Rewrite · Translate · Text to Speech · Alt Text Generator · Token Counter · AI Chat · MCP Server Tester |
 
 > Only three tools touch the network, and only because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen.
+
+Plus **flows** (`@pshetye/tools/flows`): ready-made chains of tools, run on many files at once. **Image Flows** is the first one. Flows aren't counted as tools. `<Tool slug="image-flows" />` renders it, and `flows` / `liveFlows` list them for a site's own Flows section.
 
 ## 🚀 Quick start
 

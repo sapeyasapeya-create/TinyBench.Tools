@@ -21,6 +21,10 @@
       "types": "./src/tools/registry.d.ts",
       "default": "./src/tools/registry.js"
     },
+    "./flows": {
+      "types": "./src/flows/registry.d.ts",
+      "default": "./src/flows/registry.js"
+    },
     "./loaders": "./src/tools/loaders.ts",
     "./Tool": "./src/tools/Tool.tsx",
     "./components/*": "./src/components/*.tsx",

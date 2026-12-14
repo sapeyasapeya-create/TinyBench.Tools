@@ -6,10 +6,15 @@ This note records the decisions behind the MVP (#45–#49). Phase 2 (#50) and co
 
 ## Where it lives
 
-The MVP is a tool, **Image Flows** (`/tools/image-flows/`, Images category), not a separate
-`/flows/` section. A tool page comes with search, SEO, offline caching, tests and the drop router
-for free. It counts as a tool (107 → 108). Moving it to its own section later is cheap, because
-the logic does not depend on the page.
+Flows have their own section, **/flows/**, and are not tools: they aren't in the tool count, the
+categories or the tool search. Like a tool, each flow has its own page (`/flows/image-flows/`);
+the side panel, header and footer link to the section. The index page lists what's live (Image
+Flows) and what's coming: PDF Flows (#54) and making your own flow from any offline tools (#53).
+
+In the library a flow is described in `src/flows/registry.js` (exported as `@pshetye/tools/flows`)
+and its component lives in `src/flows/impl/<slug>.tsx`. `<Tool slug>` renders flows as well as tools,
+so sites mount them the same way. The logic (`lib/flow.ts`, `lib/flow-run.ts`) doesn't depend on
+the page.
 
 ## Steps (#45)
 

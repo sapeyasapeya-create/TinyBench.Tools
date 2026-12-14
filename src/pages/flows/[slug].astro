@@ -1,0 +1,95 @@
+---
+// One flow's page: like a tool page, in the Flows section.
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import ShellTop from '../../components/ShellTop.astro';
+import ToolHost from '../../components/ToolHost';
+import UploadMeter from '../../components/UploadMeter.astro';
+import heights from '../../data/tool-heights.json';
+import SidePanel from '../../../design-system/components/SidePanel';
+import { liveFlows, type FlowMeta } from '@pshetye/tools/flows';
+import { newSlugs } from '../../lib/added';
+
+export function getStaticPaths() {
+  return liveFlows.map((f) => ({ params: { slug: f.slug }, props: { flow: f } }));
+}
+const { flow } = Astro.props as { flow: FlowMeta };
+const others = liveFlows.filter((f) => f.slug !== flow.slug);
+const url = `https://tinybench.tools/flows/${flow.slug}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication', name: flow.name, description: flow.description, url,
+      applicationCategory: 'MultimediaApplication', operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript and a current web browser.', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://tinybench.tools/' },
+        { '@type': 'ListItem', position: 2, name: 'Flows', item: 'https://tinybench.tools/flows/' },
+        { '@type': 'ListItem', position: 3, name: flow.name, item: url },
+      ],
+    },
+    ...(flow.faq?.length ? [{ '@type': 'FAQPage', mainEntity: flow.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+  ],
+};
+const h = (heights as Record<string, { phone: number; wide: number }>)[flow.slug];
+const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` : undefined;
+---
+<Base title={`${flow.name}: free, private, no upload · TinyBench.Tools`} description={flow.description ?? flow.summary} cat="flows" jsonLd={jsonLd}>
+  <div class="tb-shell">
+    <SidePanel client:idle current={flow.slug} open="flows" newSlugs={newSlugs} />
+    <div class="tb-main">
+      <ShellTop crumbs={[{ href: '/flows/', label: 'Flows' }, { label: flow.name }]} />
+      <main id="content">
+        <section class="tb-band cat-flows">
+          <div class="tb-container tb-band-inner">
+            <div>
+              <a class="tb-eyebrow" href="/flows/">Flows</a>
+              <h1 class="tb-display lg">{flow.name}</h1>
+            </div>
+            <p>{flow.summary}</p>
+          </div>
+        </section>
+        <div class="tb-container tb-tool-grid">
+          <div class="tool-root" style={reserve}>
+            <ToolHost client:only="react" slug={flow.slug}>
+              <div class="tool-loading" slot="fallback">Loading flow…</div>
+            </ToolHost>
+          </div>
+          <aside class="tb-ruled">
+            {flow.howTo && (
+              <div>
+                <h2 class="tb-eyebrow">How it works</h2>
+                <ol>{flow.howTo.map((s) => <li>{s}</li>)}</ol>
+              </div>
+            )}
+            <div>
+              <h2 class="tb-eyebrow">Privacy</h2>
+              <UploadMeter />
+            </div>
+            <div>
+              <h2 class="tb-eyebrow">Offline</h2>
+              <p class="tb-offline-note" data-testid="offline-note">Works offline. The site saves itself for offline use on your first visit, and saved flows stay on this device.</p>
+            </div>
+            {flow.faq && flow.faq.length > 0 && (
+              <div>
+                <h2 class="tb-eyebrow">Questions</h2>
+                {flow.faq.map((f) => (<details class="tb-faq"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+              </div>
+            )}
+            <div>
+              <h2 class="tb-eyebrow">More flows</h2>
+              {others.map((f) => <a class="tb-arrow-link" href={`/flows/${f.slug}/`}>{f.name}</a>)}
+              <a class="tb-arrow-link" href="/flows/">All flows</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </div>
+</Base>

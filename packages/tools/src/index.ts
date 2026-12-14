@@ -3,6 +3,8 @@
 export { configureTools, toolsConfig, assetUrl, type ToolsConfig, type HrefTarget } from './config';
 export { tools, categories, toolBySlug, categoryById, toolsIn, liveCategories, type ToolMeta, type Category, type CategoryId, type Faq } from './tools/registry.js';
 export { loaders } from './tools/loaders';
+export { flows, flowBySlug, liveFlows, type FlowMeta } from './flows/registry.js';
+export { flowLoaders } from './flows/loaders';
 export { default as Tool } from './tools/Tool';
 export { linkLabels, observeLabels } from './lib/label-links';
 export { keepFiles, keptFiles, handOffTo, handOffFiles, hasHandOff, takeHandOff, purgeExpiredFiles, clearKeptFiles, isTextFile, KEEP_MS, type KeptFiles } from './lib/handoff';
