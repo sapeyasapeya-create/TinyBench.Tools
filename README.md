@@ -123,7 +123,7 @@ npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run te
 | Path | What |
 |---|---|
 | `src/` | The Astro site: pages, layout, tool host, file drop, social card template |
-| `packages/tools/` | The tools library: every tool, its registry entry (SEO text), tests and playground. See its README |
+| `packages/tools/` | The tools library: every tool and flow, their registry entries (SEO text), tests and playground. See its README |
 | `design-system/` | Tokens, component styles and React shell pieces (side panel, search palette, category blocks, tool band), plus a preview app |
 | `public/` | Icons, manifest, `CNAME`. `tools-assets` copies the PDF engine, AI runtime and fonts into `public/vendor/` (gitignored) |
 | `scripts/` | Build steps: social cards, offline service worker, sitemap dates, third-party notices, icons |
@@ -146,14 +146,14 @@ Work is tracked in [GitHub Issues](https://github.com/techeretic/TinyBench.Tools
 ## 🗺️ Roadmap
 
 **Next**
-- Flows: PDF Flows ([#54](https://github.com/techeretic/TinyBench.Tools/issues/54)), then make your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53))
-- Image Flows, phase 2: text and table steps, such as receipts → OCR → CSV ([#50](https://github.com/techeretic/TinyBench.Tools/issues/50))
+- Flows: PDF Flows ([#54](https://github.com/techeretic/TinyBench.Tools/issues/54)), text and table steps such as receipts → OCR → CSV ([#50](https://github.com/techeretic/TinyBench.Tools/issues/50)), then making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53))
 - Getting more pages into Google search ([#25](https://github.com/techeretic/TinyBench.Tools/issues/25))
 - Checking the ID Photo Maker presets for India, the UK and Canada against official sources ([#1](https://github.com/techeretic/TinyBench.Tools/issues/1))
 - New tools: [Hex Viewer](https://github.com/techeretic/TinyBench.Tools/issues/6), [Color Blindness Simulator](https://github.com/techeretic/TinyBench.Tools/issues/7), [Unicode Inspector](https://github.com/techeretic/TinyBench.Tools/issues/8), [Table Maker](https://github.com/techeretic/TinyBench.Tools/issues/9), [Loan Calculator](https://github.com/techeretic/TinyBench.Tools/issues/10)
 - Good first issues, open to anyone: [#3](https://github.com/techeretic/TinyBench.Tools/issues/3), [#4](https://github.com/techeretic/TinyBench.Tools/issues/4), [#5](https://github.com/techeretic/TinyBench.Tools/issues/5)
 
 **Considering, if people ask for it**
+- A place to share flow recipes with others ([#51](https://github.com/techeretic/TinyBench.Tools/issues/51))
 - Tools for homelabs: Docker Compose checker, certificate viewer, CIDR calculator, cron explainer
 - Renaming tools to match what people search for ([#2](https://github.com/techeretic/TinyBench.Tools/issues/2), after January 2027)
 

@@ -162,6 +162,14 @@ The quickest start is `npm run new-tool -- <slug> --name "Tool Name" --category 
 4. Record its size for the site: `npm run measure -- <slug>` from the repo root, against a running preview (see [CONTRIBUTING.md](../../CONTRIBUTING.md#5-size-it-for-the-site)).
 5. Push to main: the deploy runs the library's checks and tests and the site's, then publishes tinybench.tools.
 
+### 🔗 Adding a flow
+
+Flows live in `src/flows/`, not in the tool list:
+
+1. Add its entry to `src/flows/registry.js` with `status: 'planned'` and the issue number. The site's `/flows/` page and the home page's Flows box list it as coming soon.
+2. When it works, create `src/flows/impl/<slug>.tsx` (a default-exported React component), set `status: 'live'`, and fill in the description, keywords, how-to and FAQ. Shared recipe and step code is in `src/lib/flow.ts` and `src/lib/flow-run.ts`; [docs/flows.md](../../docs/flows.md) explains the design.
+3. Add a Playwright test (`openFlow(page, '<slug>')` in `tests/helpers.ts`), and from the repo root run `npm run measure -- <slug>` against a running preview.
+
 ### 🚢 Shipping
 
 No releases. A push to TinyBench.Tools `main` runs, in its deploy workflow, this package's typecheck, design-system check, playground build and tests next to the site's own, and deploys when all pass. From the repo root: `npm run typecheck:tools`, `npm run check:ds`, `npm run build:tools`, `npm run test:tools`.
