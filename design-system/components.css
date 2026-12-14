@@ -108,9 +108,8 @@ a:hover { text-decoration-thickness: 2px; }
 .tb-palette-foot :last-child { margin-left: auto; }
 
 /* Category bento: blocks sized by tool count. Add .w2 / .h2 for double width / height. */
-.tb-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 200px; gap: var(--space-3); }
+.tb-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(200px, auto); gap: var(--space-3); }
 @media (max-width: 900px) { .tb-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .tb-bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .tb-block.w2, .tb-block.h2 { grid-column: auto; grid-row: auto; } }
 .tb-block { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); padding: var(--space-5); background: var(--cat-block); color: var(--cat-block-ink); text-decoration: none; transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
 .tb-block:hover { text-decoration: none; transform: translate(-3px, -3px); box-shadow: var(--tb-offset); }
 .tb-block.w2 { grid-column: span 2; }
@@ -121,6 +120,18 @@ a:hover { text-decoration-thickness: 2px; }
 .tb-block.w2.h2 .tb-block-name { font-size: var(--tb-display-lg); }
 .tb-block-count { font-size: 1.375rem; font-weight: 700; }
 .tb-block-list { font-weight: 500; line-height: 1.45; max-width: 26rem; }
+.tb-block-flows { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: var(--space-5); }
+.tb-block-flows .tb-block-head { justify-content: flex-start; gap: var(--space-4); }
+.tb-block-flows .tb-block-name { font-size: var(--tb-display-md); }
+.tb-flows-body { display: flex; flex-direction: column; gap: var(--space-4); }
+.tb-flows-items { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tb-flows-item { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: var(--border-w) solid currentColor; line-height: 1.3; }
+.tb-flows-item[data-planned] { border-style: dashed; }
+.tb-flows-item i { font-style: normal; font-size: 0.8em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.tb-flows-steps { font-size: 0.9em; font-weight: 500; }
+@media (max-width: 900px) { .tb-block-flows { grid-template-columns: minmax(0, 1fr); } }
+/* After the block sizes, so one column wins over w2/h2 (same specificity, later rule wins). */
+@media (max-width: 520px) { .tb-bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .tb-block.w2, .tb-block.h2 { grid-column: auto; grid-row: auto; } }
 
 /* Tool page band: the category block color across the top of a tool. */
 .tb-band { background: var(--cat-block); color: var(--cat-block-ink); border-bottom: var(--tb-rule) solid var(--color-text); }

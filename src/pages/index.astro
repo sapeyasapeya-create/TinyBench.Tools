@@ -7,7 +7,6 @@ import MyBench from '../components/MyBench';
 import Bento from '../../design-system/components/Bento';
 import { SearchButton } from '../../design-system/components/CommandPalette';
 import { tools, liveCategories, toolsIn } from '@pshetye/tools/registry';
-import { liveFlows } from '@pshetye/tools/flows';
 import { toolHref, categoryHref } from '../../design-system/components/links';
 import { GAMES_URL, GAMES_COUNT } from '../lib/games';
 import { newSlugs } from '../lib/added';
@@ -51,17 +50,7 @@ import { counts as offline } from '../lib/offline';
 
     <section class="tb-container tb-section" id="tools">
       <h2 class="tb-display md tb-section-title">Categories</h2>
-      <Bento />
-    </section>
-
-    <section class="tb-container tb-section">
-      <div class="tb-games cat-flows" data-testid="home-flows">
-        <div>
-          <h2 class="tb-display sm">Flows</h2>
-          <p>Chain tools and run them on many files at once, on your device. Start with {liveFlows.map((f, i) => <>{i > 0 && ', '}<a href={`/flows/${f.slug}/`}>{f.name}</a></>)}: resize, convert, compress, watermark and clean photos in one go.</p>
-        </div>
-        <a class="tb-arrow-link" href="/flows/">All flows</a>
-      </div>
+      <Bento flowsHref="/flows/" />
     </section>
 
     <section class="tb-container tb-section">

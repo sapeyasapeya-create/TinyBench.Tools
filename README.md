@@ -63,6 +63,13 @@
 
 ### 🔗 Flows
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/categories-dark.png">
+    <img src="docs/readme/categories-light.png" alt="The categories on the home page, with a full-width orange Flows box under them: Image Flows with its steps, and PDF Flows and Make your own flow marked soon." width="100%">
+  </picture>
+</p>
+
 [Flows](https://tinybench.tools/flows/) chain tools and run them on many files at once, on your device. **Image Flows** resizes, converts, compresses, watermarks and removes photo details in any order. You can save a flow on your device, export it as JSON, or share it as a link that keeps the recipe after the `#`. PDF Flows ([#54](https://github.com/techeretic/TinyBench.Tools/issues/54)) and making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53)) are next.
 
 ## 🏠 Self-host

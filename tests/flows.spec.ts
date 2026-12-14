@@ -14,7 +14,13 @@ test('flows are not tools: separate slugs, not in the tool count', () => {
 test('the Flows section lists live and planned flows, and is linked from every page', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Flows' })).toHaveAttribute('href', '/flows/');
-  await expect(page.getByTestId('home-flows').getByRole('link', { name: 'Image Flows' })).toHaveAttribute('href', '/flows/image-flows/');
+  const block = page.getByTestId('bento-flows');
+  await expect(block).toHaveAttribute('href', '/flows/');
+  await expect(block).toContainText('Image Flows');
+  for (const f of flows.filter((x) => x.status === 'planned')) await expect(block).toContainText(`${f.name} soon`);
+  // Full width: as wide as the category grid above it.
+  const [grid, box] = await Promise.all([page.locator('.tb-bento').boundingBox(), block.boundingBox()]);
+  expect(Math.round(box!.width)).toBe(Math.round(grid!.width));
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Flows' })).toHaveAttribute('href', '/flows/');
   await expect(page.getByText(`${tools.length} free tools`).first()).toBeVisible();
 
