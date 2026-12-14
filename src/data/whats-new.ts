@@ -23,6 +23,18 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-14T08:40:00Z',
+    title: 'Flows: run several steps on many photos at once',
+    href: '/flows/',
+    text: 'Image Flows chains resize, convert, compress, watermark and photo-detail removal in any order, runs them on a batch on your device, and saves the recipe or shares it as a link. PDF Flows and making your own flow are next.',
+  },
+  {
+    date: '2026-12-12T00:52:00Z',
+    title: 'Fit This Upload',
+    tool: 'fit-upload',
+    text: 'Prepare a photo for a form’s pixel and file size limits in one step, then check the exact size, byte count and whether the location is still in it before you download.',
+  },
+  {
     date: '2026-12-12T01:18:00Z',
     title: 'Updated steps for testing Sandy',
     tool: 'mcp-tester',
