@@ -1,11 +1,15 @@
 import { useState, type ReactNode } from 'react';
 
 /** A vertical list reorderable by drag-and-drop or ↑/↓ buttons. */
-export default function SortableList<T>({ items, onChange, getKey, render }: {
+export default function SortableList<T>({ items, onChange, getKey, render, label, onMove }: {
   items: T[];
   onChange: (items: T[]) => void;
   getKey: (item: T) => string | number;
   render: (item: T, index: number) => ReactNode;
+  /** Names the item in its buttons' labels ("Move Resize up"). */
+  label?: (item: T) => string;
+  /** Told after a move, e.g. to announce it. */
+  onMove?: (item: T, to: number) => void;
 }) {
   const [drag, setDrag] = useState<number | null>(null);
   const move = (from: number, to: number) => {
@@ -14,7 +18,9 @@ export default function SortableList<T>({ items, onChange, getKey, render }: {
     const [x] = next.splice(from, 1);
     next.splice(to, 0, x);
     onChange(next);
+    onMove?.(x, to);
   };
+  const named = (verb: string, item: T) => (label ? `${verb} ${label(item)}` : verb);
   return (
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
       {items.map((item, i) => (
@@ -29,9 +35,9 @@ export default function SortableList<T>({ items, onChange, getKey, render }: {
         >
           <span className="muted" aria-hidden>⋮⋮</span>
           <div style={{ flex: 1, minWidth: 0 }}>{render(item, i)}</div>
-          <button type="button" className="btn ghost" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label="Move up">↑</button>
-          <button type="button" className="btn ghost" onClick={() => move(i, i + 1)} disabled={i === items.length - 1} aria-label="Move down">↓</button>
-          <button type="button" className="btn ghost" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label="Remove">✕</button>
+          <button type="button" className="btn ghost" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label={named('Move', item) + ' up'}>↑</button>
+          <button type="button" className="btn ghost" onClick={() => move(i, i + 1)} disabled={i === items.length - 1} aria-label={named('Move', item) + ' down'}>↓</button>
+          <button type="button" className="btn ghost" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label={named('Remove', item)}>✕</button>
         </li>
       ))}
     </ul>

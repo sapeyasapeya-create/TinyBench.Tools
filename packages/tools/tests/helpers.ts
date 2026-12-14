@@ -44,6 +44,12 @@ export async function openTool(page: Page, slug: string) {
   await page.waitForFunction(() => !document.querySelector('.tool-loading'));
 }
 
+/** Opens a flow page (src/flows) and waits for it to mount. */
+export async function openFlow(page: Page, slug: string) {
+  await page.goto(`/flows/${slug}/`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+}
+
 /** Wait for theme or control transitions before checking the resulting colors. */
 export async function settleToolTransitions(page: Page) {
   await page.locator('.tool-root').evaluate(async (root) => {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { liveCategories, toolsIn, categoryById, toolBySlug, type CategoryId, type ToolMeta } from '@pshetye/tools';
+import { liveCategories, liveFlows, toolsIn, categoryById, toolBySlug, type CategoryId, type ToolMeta } from '@pshetye/tools';
 import { getFavorites, getRecent, onPersonalChange } from './personal';
 import { SearchButton } from './CommandPalette';
 import { toolHref, categoryHref } from './links';
@@ -8,8 +8,11 @@ import { toolHref, categoryHref } from './links';
  * Ruled-index side panel. The open category fills with its block color; the current tool gets a square marker.
  * Tools in `newSlugs` (recently added; the site computes it) get a "New" badge.
  */
-export default function SidePanel({ current, open, href = toolHref, catHref = categoryHref, home = '/', newSlugs = [] }: {
-  current?: string; open?: CategoryId; href?: (slug: string) => string; catHref?: (id: CategoryId) => string; home?: string; newSlugs?: string[];
+export default function SidePanel({ current, open, href = toolHref, catHref = categoryHref, home = '/', newSlugs = [], flowsHref = '/flows/' }: {
+  /** The current tool's slug, or the current flow's when `open` is 'flows'. */
+  current?: string; open?: CategoryId | 'flows'; href?: (slug: string) => string; catHref?: (id: CategoryId) => string; home?: string; newSlugs?: string[];
+  /** The Flows section (ready-made chains of tools); its flows are at <flowsHref><slug>/. Null hides it. */
+  flowsHref?: string | null;
 }) {
   const [shown, setShown] = useState(false);
   // Favorites, then recent tools that aren't favorites. Read after mount (localStorage).
@@ -34,7 +37,7 @@ export default function SidePanel({ current, open, href = toolHref, catHref = ca
       <div className="tb-side-search"><SearchButton /></div>
       {/* Narrow screens: the list collapses behind this button. */}
       <button type="button" className="tb-side-toggle" aria-expanded={shown} aria-controls="tb-side-list" onClick={() => setShown(!shown)}>
-        {shown ? 'Hide tools' : `Browse tools${open ? ` · ${categoryById.get(open)?.name}` : ''}`}<span aria-hidden="true">{shown ? '−' : '+'}</span>
+        {shown ? 'Hide tools' : `Browse tools${open ? ` · ${open === 'flows' ? 'Flows' : categoryById.get(open)?.name}` : ''}`}<span aria-hidden="true">{shown ? '−' : '+'}</span>
       </button>
       <div id="tb-side-list" className="tb-side-list" data-shown={shown || undefined}>
       {(mine.fav.length > 0 || mine.recent.length > 0) && (
@@ -59,6 +62,16 @@ export default function SidePanel({ current, open, href = toolHref, catHref = ca
           </div>
         );
       })}
+      {flowsHref && liveFlows.length > 0 && (
+        <div className="tb-side-group cat-flows" data-open={open === 'flows' || undefined}>
+          <a className="tb-side-cat" href={flowsHref} aria-current={open === 'flows' && !current ? 'page' : undefined}>
+            <span className="tb-swatch" aria-hidden="true" />Flows<span className="tb-count">{liveFlows.length}</span>
+          </a>
+          {open === 'flows' && liveFlows.map((f) => (
+            <a key={f.slug} className="tb-side-tool" href={`${flowsHref}${f.slug}/`} aria-current={f.slug === current ? 'page' : undefined}>{f.name}</a>
+          ))}
+        </div>
+      )}
       </div>
       <p className="tb-side-foot">No uploads · No accounts · Works offline</p>
     </nav>

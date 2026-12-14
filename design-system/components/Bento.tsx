@@ -1,4 +1,4 @@
-import { liveCategories, toolsIn, type Category } from '@pshetye/tools';
+import { flows, liveCategories, toolsIn, type Category } from '@pshetye/tools';
 import { categoryHref } from './links';
 
 /**
@@ -13,7 +13,12 @@ export function bentoLayout(cats: Category[], cols = 4) {
   return [...big.map((x) => ({ ...x, size: 'w2 h2' })), ...rest.map((x) => ({ ...x, size: wide.has(x.c.id) ? 'w2' : '' }))];
 }
 
-export default function Bento({ href = categoryHref }: { href?: (category: string) => string }) {
+/**
+ * `flowsHref`: also show the Flows section as one full-width block under the categories,
+ * linking there. Live flows are named; planned ones are marked "soon".
+ */
+export default function Bento({ href = categoryHref, flowsHref = null }: { href?: (category: string) => string; flowsHref?: string | null }) {
+  const live = flows.filter((f) => f.status === 'live');
   return (
     <div className="tb-bento">
       {bentoLayout(liveCategories).map(({ c, n, size }) => {
@@ -26,6 +31,24 @@ export default function Bento({ href = categoryHref }: { href?: (category: strin
           </a>
         );
       })}
+      {flowsHref && live.length > 0 && (
+        <a className="tb-block tb-block-flows cat-flows" href={flowsHref} data-testid="bento-flows">
+          <span className="tb-block-head">
+            <span className="tb-block-name">Flows</span>
+            <span className="tb-block-count">{live.length}</span>
+          </span>
+          <span className="tb-flows-body">
+            <span className="tb-block-list">Chain tools and run them on many files at once, on your device.</span>
+            <span className="tb-flows-items">
+              {flows.map((f) => (
+                <span key={f.slug} className="tb-flows-item" data-planned={f.status === 'planned' || undefined}>
+                  <b>{f.name}</b>{f.status === 'planned' ? <i> soon</i> : <span className="tb-flows-steps">{f.steps.join(' → ')}</span>}
+                </span>
+              ))}
+            </span>
+          </span>
+        </a>
+      )}
     </div>
   );
 }

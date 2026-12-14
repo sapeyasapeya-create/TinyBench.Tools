@@ -785,3 +785,13 @@ button.chip[aria-pressed='true'] { background: var(--cat); color: var(--color-su
 .pb-view { display: block; width: 100%; height: auto; border-radius: var(--radius, 8px); cursor: crosshair; }
 .oe-mask { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
 .oe-mask.busy { cursor: progress; }
+
+/* Image Flows: step cards. The options take the full width; on phones the move and remove
+   buttons drop below them instead of squeezing them into a narrow column. */
+.flow-steps .flow-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.flow-steps .flow-step > legend { padding: 0 0 0.4rem; float: left; width: 100%; }
+.flow-steps .flow-step > legend + * { clear: both; }
+@media (max-width: 640px) {
+  .flow-steps li.panel { flex-wrap: wrap; }
+  .flow-steps li.panel > div { flex: 1 1 100% !important; order: -1; }
+}

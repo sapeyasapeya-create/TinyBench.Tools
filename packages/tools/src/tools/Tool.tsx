@@ -1,18 +1,19 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { loaders } from './loaders';
+import { flowLoaders } from '../flows/loaders';
 import { observeLabels } from '../lib/label-links';
 import { ToolSlug } from '../lib/tool-context';
 import { hasHandOff, isTextFile, takeHandOff } from '../lib/handoff';
 
 /**
- * Renders one tool by slug, loading its code on demand.
+ * Renders one tool, or one flow (src/flows), by slug, loading its code on demand.
  * Sites wrap it in their own page chrome; `fallback` shows while the chunk loads.
  * Free-standing labels inside the tool are linked to their controls (see lib/label-links).
  * Files handed to this tool from another page (lib/handoff) open in its Dropzone, or, for
  * text tools, fill its first text box.
  */
 export default function Tool({ slug, fallback }: { slug: string; fallback?: ReactNode }) {
-  const Impl = useMemo(() => (loaders[slug] ? lazy(loaders[slug]) : null), [slug]);
+  const Impl = useMemo(() => { const load = loaders[slug] ?? flowLoaders[slug]; return load ? lazy(load) : null; }, [slug]);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => (root.current ? observeLabels(root.current) : undefined), []);
   if (!Impl) return <p className="error">Tool not found.</p>;

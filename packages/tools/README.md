@@ -51,6 +51,8 @@
 
 > Only three tools touch the network, and only because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen.
 
+Plus **flows** (`@pshetye/tools/flows`): ready-made chains of tools, run on many files at once. **Image Flows** is the first one. Flows aren't counted as tools. `<Tool slug="image-flows" />` renders it, and `flows` / `liveFlows` list them for a site's own Flows section.
+
 ## 🚀 Quick start
 
 In TinyBench.Tools it is already a workspace dependency (`"@pshetye/tools": "*"` plus `"workspaces": ["packages/*"]`), so `npm install` at the repo root links it. What a site needs:

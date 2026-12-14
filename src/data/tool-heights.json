@@ -426,5 +426,9 @@
  "fit-upload": {
   "phone": 452,
   "wide": 961
+ },
+ "image-flows": {
+  "phone": 1298,
+  "wide": 1037
  }
 }

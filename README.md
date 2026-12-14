@@ -61,6 +61,17 @@
 > [!NOTE]
 > Only three tools use the network, because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen, and its byte counter shows what it sent.
 
+### 🔗 Flows
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/categories-dark.png">
+    <img src="docs/readme/categories-light.png" alt="The categories on the home page, with a full-width orange Flows box under them: Image Flows with its steps, and PDF Flows and Make your own flow marked soon." width="100%">
+  </picture>
+</p>
+
+[Flows](https://tinybench.tools/flows/) chain tools and run them on many files at once, on your device. **Image Flows** resizes, converts, compresses, watermarks and removes photo details in any order. You can save a flow on your device, export it as JSON, or share it as a link that keeps the recipe after the `#`. PDF Flows ([#54](https://github.com/techeretic/TinyBench.Tools/issues/54)) and making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53)) are next.
+
 ## 🏠 Self-host
 
 The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. About 33 MB, for amd64 and arm64.
@@ -135,13 +146,14 @@ Work is tracked in [GitHub Issues](https://github.com/techeretic/TinyBench.Tools
 ## 🗺️ Roadmap
 
 **Next**
+- Flows: PDF Flows ([#54](https://github.com/techeretic/TinyBench.Tools/issues/54)), then make your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53))
+- Image Flows, phase 2: text and table steps, such as receipts → OCR → CSV ([#50](https://github.com/techeretic/TinyBench.Tools/issues/50))
 - Getting more pages into Google search ([#25](https://github.com/techeretic/TinyBench.Tools/issues/25))
 - Checking the ID Photo Maker presets for India, the UK and Canada against official sources ([#1](https://github.com/techeretic/TinyBench.Tools/issues/1))
 - New tools: [Hex Viewer](https://github.com/techeretic/TinyBench.Tools/issues/6), [Color Blindness Simulator](https://github.com/techeretic/TinyBench.Tools/issues/7), [Unicode Inspector](https://github.com/techeretic/TinyBench.Tools/issues/8), [Table Maker](https://github.com/techeretic/TinyBench.Tools/issues/9), [Loan Calculator](https://github.com/techeretic/TinyBench.Tools/issues/10)
 - Good first issues, open to anyone: [#3](https://github.com/techeretic/TinyBench.Tools/issues/3), [#4](https://github.com/techeretic/TinyBench.Tools/issues/4), [#5](https://github.com/techeretic/TinyBench.Tools/issues/5)
 
 **Considering, if people ask for it**
-- One image workflow: remove photo details, compress, then download them all as a ZIP
 - Tools for homelabs: Docker Compose checker, certificate viewer, CIDR calculator, cron explainer
 - Renaming tools to match what people search for ([#2](https://github.com/techeretic/TinyBench.Tools/issues/2), after January 2027)
 

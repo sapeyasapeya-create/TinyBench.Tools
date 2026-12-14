@@ -1,0 +1,106 @@
+import { readFileSync } from 'node:fs';
+import { test, expect, openFlow, FIXTURES, download, imageSize, jpegMarkers, unzip } from './helpers';
+import { imageExif } from '../src/lib/photo-denoise';
+import { hasGps, readTiff } from '../src/lib/photo-exif';
+import { decodeShare, encodeShare, outputName, parseRecipe, STARTERS } from '../src/lib/flow';
+
+const hasExif = (b: Uint8Array) => Buffer.from(b).includes('Exif\0\0', 0, 'latin1');
+const gpsIn = (b: Uint8Array) => { const t = imageExif(b); return hasGps(t ? readTiff(t) : null); };
+
+test('recipes: checking, share links and names', () => {
+  const r = parseRecipe({
+    v: 1, name: '  ', output: { pattern: '{name}-{n}' },
+    steps: [{ kind: 'resize', options: { w: '99999', h: -4 } }, { kind: 'future-step' }, { kind: 'compress', options: { quality: 3 } }],
+  });
+  expect(r.name).toBe('Untitled flow');
+  expect(r.steps.map((s) => s.kind)).toEqual(['resize', 'compress']);
+  expect(r.steps[0].options).toEqual({ w: 20000, h: 0 });
+  expect(r.steps[1].options).toEqual({ quality: 10 });
+  expect(() => parseRecipe({ v: 2, steps: [] })).toThrow(/newer version/);
+  expect(() => parseRecipe('nope')).toThrow(/not an Image Flows recipe/);
+
+  const back = decodeShare('#' + encodeShare(STARTERS[0]))!;
+  expect(back.name).toBe('Web-ready photos');
+  expect(back.steps.map((s) => s.kind)).toEqual(STARTERS[0].steps.map((s) => s.kind));
+  expect(decodeShare('#other=1')).toBeNull();
+  expect(() => decodeShare('#r=%%%')).not.toThrow(); // not base64url: no recipe in it
+  expect(() => decodeShare('#r=bm90IGpzb24')).toThrow(/damaged/);
+
+  expect(outputName('{name}-{n}', 'IMG 1.JPG', 3, 'image/webp')).toBe('IMG 1-3.webp');
+  expect(outputName('a/b:{name}', 'x.png', 1, 'image/jpeg')).toBe('a-b-x.jpg');
+});
+
+test('runs the web-ready starter on a batch and downloads a ZIP', async ({ page }) => {
+  await openFlow(page, 'image-flows');
+  await expect(page.getByLabel('Flow name')).toHaveValue('Web-ready photos');
+  await page.locator('input[type=file][accept="image/*"]').setInputFiles([FIXTURES + 'gps.jpg', FIXTURES + 'landscape.jpg', FIXTURES + 'blocks.png']);
+  // Make the resize step small enough to check.
+  await page.getByLabel('Max width (px, 0 = any)').fill('800');
+  await page.getByRole('button', { name: 'Run on 3 photos' }).click();
+  await expect(page.getByText('3 of 3 finished')).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Done: 3 of 3 photos.');
+  const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
+  expect(zip.name).toBe('web-ready-photos.zip');
+  const files = unzip(zip.path);
+  expect(Object.keys(files).sort()).toEqual(['blocks-web.webp', 'gps-web.webp', 'landscape-web.webp']);
+  for (const bytes of Object.values(files)) {
+    const size = imageSize(bytes);
+    expect(size.type).toBe('webp');
+    expect(size.w).toBeLessThanOrEqual(800);
+    expect(hasExif(bytes)).toBe(false);
+  }
+  expect(imageSize(files['gps-web.webp']).w).toBe(800);
+});
+
+test('keeps camera details unless a step removes them, and only the location when asked', async ({ page }) => {
+  const keep = { v: 1, name: 'Keep', output: { pattern: '{name}-out' }, steps: [{ kind: 'resize', options: { w: 400, h: 0 } }] };
+  const loc = { ...keep, name: 'No location', steps: [...keep.steps, { kind: 'strip', options: { what: 'location' } }] };
+  for (const [recipe, gps] of [[keep, true], [loc, false]] as const) {
+    await page.goto('/flows/image-flows/#' + encodeShare(parseRecipe(recipe)), { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+    await expect(page.getByLabel('Flow name')).toHaveValue(recipe.name);
+    await page.locator('input[type=file][accept="image/*"]').setInputFiles(FIXTURES + 'gps.jpg');
+    await page.getByRole('button', { name: 'Run on 1 photo' }).click();
+    const out = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).click());
+    expect(out.name).toBe('gps-out.jpg');
+    const bytes = new Uint8Array(readFileSync(out.path));
+    expect(imageSize(bytes).w).toBe(400);
+    expect(jpegMarkers(bytes)).toContain(0xe1);
+    expect(gpsIn(bytes)).toBe(gps);
+    await page.getByRole('button', { name: 'Clear photos' }).click();
+  }
+});
+
+test('builds a flow by keyboard, saves it, and exports it', async ({ page }) => {
+  await openFlow(page, 'image-flows');
+  await page.getByLabel('Add a step').selectOption({ label: 'Add watermark' });
+  await page.getByRole('button', { name: 'Add step' }).click();
+  await expect(page.getByRole('status')).toHaveText('Add watermark added as step 5.');
+  await page.getByRole('button', { name: 'Move Add watermark up' }).click();
+  await expect(page.getByRole('status')).toHaveText('Add watermark moved to step 4 of 5.');
+  await page.getByRole('button', { name: 'Remove Remove photo details' }).click();
+  await page.getByLabel('Flow name').fill('My flow');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('status')).toHaveText('Saved “My flow” on this device.');
+
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByLabel('Load a flow').selectOption({ label: 'My flow' });
+  await expect(page.getByLabel('Flow name')).toHaveValue('My flow');
+  const json = await download(page, () => page.getByRole('button', { name: 'Export JSON' }).click());
+  const saved = JSON.parse(readFileSync(json.path, 'utf8'));
+  expect(saved.steps.map((s: { kind: string }) => s.kind)).toEqual(['resize', 'convert', 'watermark', 'compress']);
+
+  await page.getByLabel('Import a flow (JSON)').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"oops":1}') });
+  await expect(page.getByText('This is not an Image Flows recipe.')).toBeVisible();
+});
+
+test('keeps going past a broken file', async ({ page }) => {
+  await openFlow(page, 'image-flows');
+  await page.locator('input[type=file][accept="image/*"]').setInputFiles([
+    { name: 'broken.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not an image') },
+    { name: 'landscape.jpg', mimeType: 'image/jpeg', buffer: readFileSync(FIXTURES + 'landscape.jpg') },
+  ]);
+  await page.getByRole('button', { name: 'Run on 2 photos' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 of 2 photos, 1 failed.');
+  await expect(page.getByText('can’t open this file as an image')).toBeVisible();
+});
