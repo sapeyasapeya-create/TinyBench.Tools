@@ -82,6 +82,8 @@ docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
 
 Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .`
 
+**On Unraid:** search for **TinyBench** in the Apps tab. The template is in [techeretic/tinybench-unraid](https://github.com/techeretic/tinybench-unraid).
+
 **From other devices, use HTTPS.** Browsers allow the AI tools (they save models on the device) and offline use only on `https://` or `localhost`. At a plain `http://` network address, like `http://192.168.1.20:8080`, the other tools work but the AI tools won't run. Put the container behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
 
 <details>
