@@ -994,6 +994,21 @@ export const tools = [
     faq: [privacyFaq],
   },
   {
+    slug: 'image-flows',
+    name: 'Image Flows',
+    icon: 'organize',
+    category: 'images',
+    summary: 'Chain resize, convert, compress, watermark and photo-detail steps, then run them on many photos at once.',
+    description: 'Build a reusable image workflow on your device: resize, convert to WebP, JPEG or PNG, compress, add a watermark and remove photo details, in any order. Run it on a batch, download a ZIP, and save or share the recipe.',
+    keywords: ['batch image processing', 'image workflow', 'photo workflow', 'bulk resize', 'batch convert to webp', 'batch watermark', 'remove exif batch', 'image pipeline', 'recipe'],
+    howTo: ['Pick a starter flow or add steps, and put them in order by dragging or with the arrow buttons.', 'Drop your photos and press Run.', 'Download the results as a ZIP, and save, export or share the flow to use again.'],
+    faq: [
+      privacyFaq,
+      { q: 'Is the recipe in a share link sent anywhere?', a: 'No. The recipe is stored after the # in the link, which browsers never send to a server. Opening the link only loads the steps; nothing runs until you drop photos.' },
+      { q: 'What happens to the photo details (EXIF)?', a: 'Without a “Remove photo details” step, camera details are copied to the results, with the orientation fixed and no thumbnail. That step removes all details, or only the location.' },
+    ],
+  },
+  {
     slug: 'image-resizer',
     name: 'Image Resizer',
     icon: 'resize',
