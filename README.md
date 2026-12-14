@@ -2,7 +2,7 @@
   <a href="https://tinybench.tools">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/readme/home-dark.png">
-      <img src="docs/readme/home-light.png" alt="TinyBench.Tools home page: The toolbox you actually own. 106 tools, 0 bytes uploaded, and a Self-host TinyBench button." width="100%">
+      <img src="docs/readme/home-light.png" alt="TinyBench.Tools home page: The toolbox you actually own. 107 tools, 0 bytes uploaded, and a Self-host TinyBench button." width="100%">
     </picture>
   </a>
 </p>
@@ -11,13 +11,13 @@
 
 <p align="center">
   <b>The toolbox you actually own.</b><br>
-  106 tools for PDFs, images, media, code, text and on-device AI.<br>
+  107 tools for PDFs, images, media, code, text and on-device AI.<br>
   Use them in your browser, take them offline, or <a href="https://tinybench.tools/self-host/">run them on your own server</a>. Nothing is uploaded, there's no account, and it's free forever.
 </p>
 
 <p align="center">
   <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-e5372b?style=flat-square" alt="Try it at tinybench.tools"></a>
-  <img src="https://img.shields.io/badge/tools-106-111111?style=flat-square" alt="106 tools">
+  <img src="https://img.shields.io/badge/tools-107-111111?style=flat-square" alt="107 tools">
   <img src="https://img.shields.io/badge/uploads-0_bytes-111111?style=flat-square" alt="0 bytes uploaded">
   <img src="https://img.shields.io/badge/works-offline-111111?style=flat-square" alt="Works offline">
   <a href="#-self-host"><img src="https://img.shields.io/badge/self--host-docker-111111?style=flat-square" alt="Self-host with Docker"></a>
@@ -50,7 +50,7 @@
 | --- | --- | --- |
 | 📄 | **PDF** (16) | Merge · Split · Organize Pages · Compress · Images to PDF · PDF to Images · Rotate · Page Numbers · Watermark · Sign & Fill · Redact · Protect · Unlock · PDF to Text · Make PDF Searchable · Metadata Editor |
 | 💻 | **Developer** (23) | JSON Formatter · JSON Query · Base64 · URL Encode · JWT Decoder · Regex Tester · Diff Checker · UUID Generator · CSV Viewer & Converter · API Tester · Timestamp Converter · YAML ⇄ JSON · SQL Formatter · XML Formatter & XPath · Cron Explainer · cURL Converter · HTML Entities · JSON to TypeScript · Subnet Calculator · chmod Calculator · Number Base Converter · JSON Schema Validator · Fake Data Generator |
-| 🖼️ | **Images** (22) | Photo Editor · Collage Maker · Passport & ID Photo · Add Text & Watermark · Image Compare · Image Splitter · HEIC & RAW Converter · Photo Noise Remover · Screenshot Beautifier · Background Remover · Object Eraser · Portrait Blur · Blur Faces & Plates · Image to Text (OCR) · Image Upscaler · Compressor · Converter · Resizer · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
+| 🖼️ | **Images** (23) | Photo Editor · Collage Maker · Passport & ID Photo · Add Text & Watermark · Image Compare · Image Splitter · HEIC & RAW Converter · Photo Noise Remover · Screenshot Beautifier · Background Remover · Object Eraser · Portrait Blur · Blur Faces & Plates · Image to Text (OCR) · Image Upscaler · Compressor · Converter · Resizer · Fit This Upload · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
 | 🎬 | **Media** (9) | Compress Video · Trim & Cut Video · Convert Video · Extract Audio · Audio Trimmer · Noise Remover · Voice Recorder · Screen Recorder · Video to GIF |
 | 🤖 | **AI** (9) | Transcribe Audio & Video · Ask Your Documents · Summarize & Rewrite · Translate · Text to Speech · Alt Text Generator · Token Counter · AI Chat · MCP Server Tester |
 | ✍️ | **Text** (7) | Word Counter · Case Converter · Text Cleaner · Find and Replace · Markdown Editor · Lorem Ipsum · Slug Generator |
