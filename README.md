@@ -79,7 +79,7 @@ The Docker image serves the same site from your own machine. It has no visit cou
 | Image | Size | AI models |
 |---|---|---|
 | `ghcr.io/techeretic/tinybench` (default) | about 42 MB | Not included. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. |
-| `ghcr.io/techeretic/tinybench:latest-ai` | about 195 MB | Included and served by the container, so AI tools never reach another site. Use it if your browsers can't reach the internet. |
+| `ghcr.io/techeretic/tinybench:latest-ai` | about 193 MB | Included and served by the container, so AI tools never reach another site. Use it if your browsers can't reach the internet. |
 
 ```sh
 docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
