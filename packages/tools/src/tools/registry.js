@@ -451,7 +451,7 @@ export const tools = [
     summary: 'Generate strong random passwords and passphrases.',
     description: 'Generate cryptographically random passwords or word-based passphrases, with an entropy estimate.',
     keywords: ['password', 'generator', 'passphrase', 'random', 'secure', 'strong'],
-    howTo: ['Choose length and character sets, or passphrase mode.', 'Click Generate.', 'Copy the password.'],
+    howTo: ['Choose length and character sets, or passphrase mode.', 'Click New if you want a different one.', 'Copy the password.'],
     about: [
       'Password Generator makes strong random passwords and passphrases. For a password, pick a length from 6 to 128 characters and which kinds of characters to use: lowercase, uppercase, digits and symbols. Each kind you pick appears at least once, and you can leave out look-alike characters such as I, l, 1, O and 0. A passphrase is 3 to 12 short common words joined by a separator, easier to type and remember.',
       'The strength meter shows the entropy in bits, worked out from the length and the pool of characters or words. Each word adds 8 bits. As a rough guide, 64 bits or more is strong for an online account, and 100 bits or more is very strong. The default 20-character password has about 130 bits.',
