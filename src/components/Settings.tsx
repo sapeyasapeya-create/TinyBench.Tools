@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import '../lib/tools-config';
-import { toolBySlug, type ToolMeta } from '@pshetye/tools';
+import { allTools, pickTools, type ToolName } from '../../design-system/components/catalog';
 import { Segmented, downloadBlob, formatBytes } from '@pshetye/tools/components/ui';
 import {
   SCHEME, getFavorites, getRecent, clearFavorites, clearRecent, rememberRecent, setRememberRecent,
@@ -36,12 +36,12 @@ async function offlineStatus(): Promise<Offline | null> {
 }
 
 /** Tool names as links, with commas between them. */
-const names = (tools: ToolMeta[]) => tools.map((x, i) => <span key={x.slug}>{i > 0 && ', '}<a {...link(toolPath(x.slug))}>{x.name}</a></span>);
+const names = (tools: ToolName[]) => tools.map((x, i) => <span key={x.slug}>{i > 0 && ', '}<a {...link(toolPath(x.slug))}>{x.name}</a></span>);
 
 /** "pa:api:history" → the tool it belongs to, when the key names one. */
 function keyLabel(k: string) {
   const id = k.replace(/^pa:|^tb-/, '').split(/[:-]/)[0];
-  const tool = [...toolBySlug.values()].find((x) => x.slug === id || x.slug.startsWith(id + '-') || x.slug.endsWith('-' + id));
+  const tool = allTools().find((x) => x.slug === id || x.slug.startsWith(id + '-') || x.slug.endsWith('-' + id));
   return tool ? `${tool.name} · ${k}` : k;
 }
 
@@ -73,9 +73,8 @@ export default function Settings({ languages }: { languages?: { code: string; na
     window.dispatchEvent(new Event('tb:scheme'));
   };
 
-  const pick = (s: string[]) => s.map((x) => toolBySlug.get(x)).filter((t): t is ToolMeta => !!t);
-  const favs = pick(getFavorites());
-  const recent = pick(getRecent());
+  const favs = pickTools(getFavorites());
+  const recent = pickTools(getRecent());
   const saved = toolKeys();
   const remember = rememberRecent();
 

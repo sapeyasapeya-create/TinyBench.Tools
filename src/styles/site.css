@@ -182,6 +182,7 @@
 .tb-lang-list .tb-lang-link { border: var(--border-w) solid var(--color-text); gap: var(--space-3); }
 .tb-offer { position: fixed; right: var(--space-4); bottom: var(--space-4); left: var(--space-4); z-index: 15; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); max-width: 30rem; margin-left: auto; padding: var(--space-4); border: var(--tb-rule) solid var(--color-text); background: var(--color-surface); color: var(--color-text); }
 .tb-offer[hidden] { display: none; }
+.tb-in-english { font-weight: 500; }
 .tb-offer p { flex: 1 1 100%; margin: 0; font-weight: 600; }
 /* A link from a translated page to one that is only in English. */
 html:not([lang='en']) a[hreflang='en']:not([data-lang-choice])::after { content: ' (EN)'; font-size: 0.8em; font-weight: 500; opacity: 0.8; }

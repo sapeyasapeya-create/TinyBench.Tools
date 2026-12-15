@@ -10,14 +10,14 @@ import { GAMES_COUNT } from '../../lib/games';
 import { REPO_PUBLIC, REPO_URL, REQUEST_URL, SHOW_REQUEST } from '../../lib/repo';
 import { toolPath } from '../../../design-system/components/links';
 import { t as shell } from '../../../design-system/components/text';
-import { versions } from '../../lib/languages';
+import { registry, versions } from '../../lib/languages';
 import { anchor, html, listHtml } from '../../lib/text';
 import en from '../../i18n/en/about';
 
 export const getStaticPaths = () => versions('/about/');
 const t = messages('about', en);
 // Tools that send requests to an address the user enters (#16), named from the registry.
-const netTools = tools.filter((x) => x.network);
+const netTools = registry().tools.filter((x) => x.network);
 const links = {
   privacy: '/privacy/#network', credits: '/credits/',
   guide: { href: 'https://prathamesh.dev/2026/12/07/idea-to-app-store-with-an-ai-agent/', 'data-testid': 'guide' },

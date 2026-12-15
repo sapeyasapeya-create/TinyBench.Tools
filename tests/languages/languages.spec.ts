@@ -1,8 +1,7 @@
 // The whole site in the test language (#62): npm run test:languages builds dist-langs/ with it on.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { categories, tools } from '@pshetye/tools/registry';
-import { flows } from '@pshetye/tools/flows';
+import { tools } from '@pshetye/tools/registry';
 import scripts from '../../src/i18n/en/scripts';
 import manifest from '../../src/i18n/en/manifest';
 import { preferred } from '../../src/lib/lang-match';
@@ -11,15 +10,16 @@ import { test, expect, openTool, overflow } from '../helpers';
 const DIST = 'dist-langs';
 const pages = () => (readdirSync(`${DIST}/en-xa`, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html')).map((f) => `/${f.replace(/index\.html$/, '')}`);
 
-// Text that isn't translated yet (#63) or never will be.
-const strings = (x: unknown): string[] => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
-const english = [...strings(tools), ...strings(categories), ...strings(flows)].map((s) => s.trim());
-const same = new Set([...english, 'TinyBench', 'Tools', 'English', '⌘K', 'esc', 'TinyBench.Tools', ', and' /* Intl's own list wording */]);
+// One tool is left in English on purpose (UNTRANSLATED in src/lib/languages.ts).
+const left = tools.find((t) => t.slug === 'video-to-gif')!;
+const LEFT = `/tools/${left.slug}/`;
+// Text that is the same in every language.
+const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', 'English', '⌘K', 'esc', 'TinyBench.Tools', ', and' /* Intl's own list wording */]);
 
 test.describe('built pages', () => {
   test('every English page has a version, except Credits and What\'s new', () => {
     const en = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html') && !/^(en-xa|og)\//.test(f)).map((f) => `/${f.replace(/index\.html$/, '')}`);
-    expect(en.filter((p) => !pages().includes(p)).sort()).toEqual(['/credits/', '/whats-new/']);
+    expect(en.filter((p) => !pages().includes(p)).sort()).toEqual(['/credits/', LEFT, '/whats-new/']);
   });
 
   test('language, search engine links, and no link that drops back to English', async ({ page }) => {
@@ -27,7 +27,7 @@ test.describe('built pages', () => {
     const problems: string[] = [];
     for (const path of pages()) {
       const html = readFileSync(`${DIST}/en-xa${path}index.html`, 'utf8');
-      const found = await page.evaluate(({ html, path, same }) => {
+      const found = await page.evaluate(({ html, path, same, LEFT }) => {
         const out: string[] = [];
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const want = (what: string, got: unknown, exp: unknown) => { if (got !== exp) out.push(`${what}: ${got}, not ${exp}`); };
@@ -39,17 +39,17 @@ test.describe('built pages', () => {
           const href = a.getAttribute('href')!;
           if (href.startsWith('/en-xa/')) continue;
           const marked = a.getAttribute('hreflang')?.toLowerCase() === 'en';
-          if (!marked || !(a.hasAttribute('data-lang-choice') || /^\/(credits|whats-new)\//.test(href) || (path === '/privacy/' && href === '/privacy/'))) out.push(`link to English: ${href}`);
+          if (!marked || !(a.hasAttribute('data-lang-choice') || /^\/(credits|whats-new)\//.test(href) || href === LEFT || (path === '/privacy/' && href === '/privacy/'))) out.push(`link to English: ${href}`);
         }
         // Text left in plain English: the test language puts an accent in nearly every word.
-        const plain = (s: string) => /[a-z]{2}/i.test(s) && !/[^\x00-\x7f‘-”…·→⌘—–]/.test(s) && !same.includes(s.trim());
-        doc.querySelectorAll('script, style, code, pre, [lang="en"], .kbd, .tb-flow-steps, .tb-flows-steps').forEach((el) => el.remove());
+        const plain = (s: string) => !/~\]\s*$/.test(s) && /[a-z]{2}/i.test(s) && !/[^\x00-\x7f‘-”…·→⌘—–]/.test(s) && !same.includes(s.trim());
+        doc.querySelectorAll('script, style, code, pre, [lang="en"], head, .kbd').forEach((el) => el.remove());
         const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
         while (walk.nextNode()) { const s = walk.currentNode.textContent!; if (plain(s)) out.push(`plain English: ${s.trim().slice(0, 80)}`); }
         for (const el of doc.body.querySelectorAll('[aria-label], [title], [placeholder]')) for (const n of ['aria-label', 'title', 'placeholder']) { const s = el.getAttribute(n); if (s && plain(s)) out.push(`plain English ${n}: ${s}`); }
         if (plain(doc.title)) out.push(`plain English title: ${doc.title}`);
         return out;
-      }, { html, path, same: [...same] });
+      }, { html, path, same: [...same], LEFT });
       problems.push(...found.map((p) => `${path} ${p}`));
     }
     expect([...new Set(problems)]).toEqual([]);
@@ -178,7 +178,7 @@ test.describe('in the browser', () => {
     await page.getByRole('button', { name: 'Favorite' }).click();
     await page.goto('/en-xa/category/images/', { waitUntil: 'networkidle' });
     const mine = page.locator('.tb-side-mine').first();
-    await expect(mine).toContainText('Merge PDF');
+    await expect(mine).toContainText('Mérgé PDF');
     await expect(mine).toHaveAttribute('href', '/en-xa/tools/merge-pdf/');
     await page.goto('/en-xa/', { waitUntil: 'networkidle' });
     await expect(page.locator('.tb-bench a').first()).toHaveAttribute('href', '/en-xa/tools/merge-pdf/');
@@ -192,6 +192,27 @@ test.describe('in the browser', () => {
     await expect(page.locator('.tb-palette')).toHaveAttribute('aria-label', /^\[Séárçh/);
     await page.keyboard.press('Enter');
     await page.waitForURL('**/en-xa/tools/merge-pdf/');
+  });
+
+  test('search says which tools are in English, and goes there', async ({ page }) => {
+    await page.goto('/en-xa/', { waitUntil: 'networkidle' });
+    await page.keyboard.press('/');
+    await page.locator('#tb-q').fill('screen recording to gif'); // a search word of its own
+    const hit = page.locator('.tb-palette-item').first();
+    await expect(hit.locator('b')).toHaveText(/^Video to GIF \[\(íñ Éñglísh\)/);
+    await hit.click();
+    await page.waitForURL((u) => u.pathname === LEFT);
+    // The picker there can't offer the same page, so it goes to the language's home page.
+    await expect(picker(page).locator('[data-lang-choice="en-XA"]')).toHaveAttribute('href', '/en-xa/');
+  });
+
+  test('Enter that picks a word in an input method doesn\'t open a tool', async ({ page }) => {
+    await page.goto('/en-xa/', { waitUntil: 'networkidle' });
+    await page.keyboard.press('/');
+    await page.locator('#tb-q').fill('merge');
+    await page.locator('#tb-q').dispatchEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true });
+    await page.waitForTimeout(300);
+    expect(new URL(page.url()).pathname).toBe('/en-xa/');
   });
 
   test('a dropped file opens in the same language', async ({ page }) => {
@@ -235,10 +256,8 @@ test.describe('404', () => {
   });
 
   test('links to the English page when there is one', async ({ page, errors }) => {
-    // Every tool has a test-language page, so serve the 404 page in place of one.
-    await page.route('**/en-xa/tools/merge-pdf/', async (r) => r.fulfill({ status: 404, contentType: 'text/html', body: readFileSync(`${DIST}/404.html`, 'utf8') }));
-    await page.goto('/en-xa/tools/merge-pdf/', { waitUntil: 'networkidle' });
-    await expect(page.locator('main a:visible').first()).toHaveAttribute('href', '/tools/merge-pdf/');
+    await page.goto(`/en-xa${LEFT}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('main a:visible').first()).toHaveAttribute('href', LEFT);
     errors.length = 0;
   });
 });

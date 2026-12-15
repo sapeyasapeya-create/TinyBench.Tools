@@ -83,7 +83,7 @@ test('offline marks: the registry matches the code, and the pages show them (#21
   const { check } = await import('../scripts/offline-tiers.mjs');
   expect(check(tools)).toEqual([]);
 
-  const download = tools.filter((t) => t.offline && !t.offline.for && !t.network);
+  const download = tools.filter((t) => t.offline && !t.offline.partly && !t.network);
   const online = tools.filter((t) => t.network);
   const ready = tools.length - download.length - online.length;
   await page.goto('/');

@@ -7,10 +7,10 @@ import UploadMeter from '../../../components/UploadMeter.astro';
 import heights from '../../../data/tool-heights.json';
 import SidePanel from '../../../../design-system/components/SidePanel';
 import ToolBand from '../../../../design-system/components/ToolBand';
-import { tools, toolsIn, categoryById, type ToolMeta } from '@pshetye/tools/registry';
+import { tools } from '@pshetye/tools/registry';
 import { toolPath, categoryPath, link } from '../../../../design-system/components/links';
 import { messages } from '@pshetye/tools/i18n';
-import { versions } from '../../../lib/languages';
+import { registry, versions } from '../../../lib/languages';
 import en from '../../../i18n/en/tool';
 import { t as shell } from '../../../../design-system/components/text';
 import { newSlugs } from '../../../lib/added';
@@ -18,12 +18,13 @@ import { breadcrumbs, faqPage, webApplication } from '../../../lib/jsonld';
 import { offlineText, tier } from '../../../lib/offline';
 
 export function getStaticPaths() {
-  return tools.flatMap((x) => versions(toolPath(x.slug), { slug: x.slug }, { tool: x }));
+  return tools.flatMap((x) => versions(toolPath(x.slug), { slug: x.slug }));
 }
 const t = messages('tool', en);
-const { tool } = Astro.props as { tool: ToolMeta };
-const cat = categoryById.get(tool.category)!;
-const more = toolsIn(tool.category).filter((t) => t.slug !== tool.slug).slice(0, 5);
+const own = registry();
+const tool = own.tools.find((x) => x.slug === Astro.params.slug)!;
+const cat = own.categories.find((c) => c.id === tool.category)!;
+const more = own.tools.filter((x) => x.category === tool.category && x !== tool).slice(0, 5);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [

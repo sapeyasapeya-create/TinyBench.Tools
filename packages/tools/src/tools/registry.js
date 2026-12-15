@@ -31,6 +31,9 @@ const privacyFaq = {
   a: 'No. This tool runs entirely in your browser. Nothing you enter or open is sent to a server.',
 };
 
+/** @type {Faq} */
+const offlineFaq = { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' };
+
 /** On-device AI tools (TOOL-105): the model downloads once, then runs on the device. */
 /** @type {(things: string) => Faq} */
 const onDeviceAi = (things) => ({
@@ -43,6 +46,40 @@ const onDeviceAi = (things) => ({
 const networkFaq = {
   q: 'Does this tool send my data anywhere?',
   a: 'Only where you point it. Requests go straight from your browser to the address you enter. There is no proxy, nothing is logged, and nothing is sent anywhere else or in the background. This is the one kind of tool on this site that uses the network, because that is its job.',
+};
+
+const aiFaqs = { recordings: onDeviceAi('recordings'), documents: onDeviceAi('documents'), photos: onDeviceAi('photos'), images: onDeviceAi('images') };
+
+/**
+ * Questions that several tools share, so they are translated once (../i18n/registry.js). A translated
+ * tool names them by these keys.
+ * @type {Record<string, Faq>}
+ */
+export const sharedFaqs = {
+  privacy: privacyFaq, offline: offlineFaq, scripts: scriptsFaq, network: networkFaq,
+  aiRecordings: aiFaqs.recordings, aiDocuments: aiFaqs.documents, aiPhotos: aiFaqs.photos, aiImages: aiFaqs.images,
+};
+
+/**
+ * What a tool page says about working offline. Tools name one with `offline.note`; `ready` and
+ * `online` are for tools without one. Whole sentences, so each can be translated on its own.
+ */
+export const offlineNotes = {
+  ready: 'Works offline. The site saves itself for offline use on your first visit.',
+  online: 'Needs a connection to reach the address you enter. A server on your own machine works with no internet.',
+  aiModel: 'Works offline after a one-time download of an AI model.',
+  aiPairs: 'Works offline after a one-time download of an AI model for each language pair.',
+  aiSearch: 'Works offline after a one-time download of an AI search model.',
+  tokenizer: 'Works offline after a one-time download of the tokenizer you pick.',
+  pdfEncryption: 'Works offline after a one-time download of the PDF encryption engine.',
+  textRecognition: 'Works offline after a one-time download of the text recognition data for your language.',
+  photoDecoders: 'Works offline after a one-time download of the HEIC and RAW decoders.',
+  aiNames: 'Works offline. Finding names, places and organizations needs a one-time download of an AI model.',
+  aiVoices: 'Works offline. Natural voices need a one-time download of an AI model.',
+  aiStudio: 'Works offline. Studio quality needs a one-time download of an AI model.',
+  aiOrRaw: 'Works offline. AI mode and camera RAW photos need a one-time download of an AI model or the RAW decoder.',
+  avif: 'Works offline. Saving as AVIF needs a one-time download of the AVIF encoder.',
+  scannedPages: 'Works offline. Reading scanned pages needs a one-time download of the text recognition data for your language.',
 };
 
 /** @type {ToolMeta[]} */
@@ -64,7 +101,7 @@ export const tools = [
     faq: [
       privacyFaq, { q: 'Is there a file size limit?', a: 'Only your device’s memory. Very large files (hundreds of MB) may be slow on phones.' },
       { q: 'Can I merge PDFs without uploading them?', a: 'Yes, that is how this tool works. Your browser reads the files and builds the merged PDF on your device. Nothing is sent to a server, which the 0 bytes counter on this page shows.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
       { q: 'Does it work on a phone?', a: 'Yes, in any recent phone browser. Big files take longer on a phone, and very large ones (hundreds of MB) can run out of memory there; a computer handles those better.' },
     ],
   },
@@ -109,7 +146,7 @@ export const tools = [
       { q: 'Why can’t I select text after strong compression?', a: 'Strong compression turns each page into an image, which is what makes scans and image-heavy PDFs much smaller. Use the lossless level to keep text selectable.' },
       { q: 'Which level should I pick?', a: 'Start with Balanced for scans and photos, which keeps pages readable when printed. Use Strong or Extreme if you need a much smaller file and will only read it on screen. Use Lossless for text documents where selectable text and links matter.' },
       { q: 'Can I compress a PDF without uploading it?', a: 'Yes. The compression runs in your browser, so the PDF never leaves your device. The 0 bytes counter on this page shows that nothing is sent.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
     ],
   },
   {
@@ -152,7 +189,7 @@ export const tools = [
       privacyFaq,
       { q: 'Is it safe to paste API keys or private data?', a: 'The JSON is formatted in your browser and never sent anywhere, as the 0 bytes counter on this page shows. It is still good practice to rotate any key you have shared outside a password manager.' },
       { q: 'Why does it say my JSON is invalid?', a: 'Common causes are a missing comma, a trailing comma, single quotes instead of double quotes, or comments, which standard JSON does not allow. The error gives the line and column to look at.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
     ],
   },  {
     slug: 'json-query',
@@ -240,7 +277,7 @@ export const tools = [
       privacyFaq,
       { q: 'Is Base64 encryption?', a: 'No. Base64 only changes how data is written, and anyone can decode it. To keep text secret, use Encrypt / Decrypt, which uses a password.' },
       { q: 'What is URL-safe Base64?', a: 'A variant that uses - and _ instead of + and /, and usually leaves out the = padding, so the result can go in a URL or file name without escaping. JWTs use it.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
     ],
   },
   {
@@ -361,7 +398,7 @@ export const tools = [
       privacyFaq,
       { q: 'Can I compress images without uploading them?', a: 'Yes. Your browser re-encodes the images on your device, so they never leave it. The 0 bytes counter on this page shows that nothing is sent.' },
       { q: 'Does it remove the location from photos?', a: 'Yes. Compressed copies are saved without the photo’s hidden details (EXIF), including the GPS location. The original file on your device is not changed.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
     ],
   },
   {
@@ -382,7 +419,7 @@ export const tools = [
       privacyFaq,
       { q: 'Can I convert images without uploading them?', a: 'Yes. The conversion runs in your browser on your device, so the images never leave it. The 0 bytes counter on this page shows that nothing is sent.' },
       { q: 'Can it convert HEIC photos from a phone?', a: 'Only if your browser can read HEIC, which only some can. Otherwise the tool offers to open the photos in HEIC & RAW Converter, which brings its own decoder, downloaded once.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
     ],
   },
   {
@@ -403,7 +440,7 @@ export const tools = [
       privacyFaq,
       { q: 'Do these QR codes expire?', a: 'No. The link or text is stored in the code itself, with no redirect service in between, so the code works for as long as what it points to exists.' },
       { q: 'Is it safe to put my Wi-Fi password in?', a: 'The code is made in your browser and the password is never sent anywhere. Anyone who scans the code can read the password, though, so only show it to people you would give the password to.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
     ],
   },
   {
@@ -424,12 +461,12 @@ export const tools = [
       privacyFaq, { q: 'How random are the passwords?', a: 'They use the browser’s cryptographic random generator (crypto.getRandomValues).' },
       { q: 'Is it safe to generate passwords online?', a: 'Here, yes: the password is made in your browser, on your device, and never sent to a server or saved. The 0 bytes counter on this page shows that nothing is sent, and it works the same with Wi-Fi off.' },
       { q: 'Password or passphrase?', a: 'A passphrase of 5 or more words is easier to type and remember and is still strong. Use a long random password when a password manager fills it in for you.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
     ],
   },
   {
     slug: 'find-personal-info',
-    offline: { needs: 'an AI model', for: 'Finding names, places and organizations' },
+    offline: { note: 'aiNames', partly: true },
     name: 'Find Personal Info',
     icon: 'personalInfo',
     category: 'security',
@@ -555,7 +592,7 @@ export const tools = [
   },
   {
     slug: 'protect-pdf',
-    offline: { needs: 'the PDF encryption engine' },
+    offline: { note: 'pdfEncryption' },
     name: 'Protect PDF',
     icon: 'lock',
     category: 'pdf',
@@ -572,7 +609,7 @@ export const tools = [
   },
   {
     slug: 'unlock-pdf',
-    offline: { needs: 'the PDF encryption engine' },
+    offline: { note: 'pdfEncryption' },
     name: 'Unlock PDF',
     icon: 'key',
     category: 'pdf',
@@ -621,7 +658,7 @@ export const tools = [
   },
   {
     slug: 'transcribe-audio',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Transcribe Audio & Video',
     icon: 'mic',
     category: 'ai',
@@ -630,7 +667,7 @@ export const tools = [
     keywords: ['transcribe audio', 'speech to text', 'audio to text', 'video to text', 'subtitle generator', 'srt generator', 'vtt subtitles', 'transcription', 'offline transcription', 'private transcription', 'translate audio to english'],
     howTo: ['Pick Fast, Balanced or Accurate and download that model once.', 'Drop an audio or video file, or record from the microphone, then choose the language (or let it detect it) and press Transcribe.', 'Click a line to play from there; copy the text or download it as text, Markdown, SRT or VTT.'],
     faq: [
-      onDeviceAi('recordings'),
+      aiFaqs.recordings,
       { q: 'Which model should I pick?', a: 'Fast (about 41 MB) is quickest and fine for clear speech. Balanced (about 76 MB) makes noticeably fewer mistakes. Accurate (about 240 MB) is best for names, accents, background noise and less common languages, and is slower; it suits a desktop computer. Each is downloaded once and then works offline.' },
       { q: 'How long can a recording be?', a: 'Long recordings are transcribed 30 seconds at a time, with progress shown as it goes, and lines appear as soon as they are ready. The limit is your device’s memory: an hour of audio needs roughly 250 MB while it is being transcribed. Stop at any time and keep what is done.' },
       { q: 'Can it make subtitles for a video?', a: 'Yes. Drop the video, transcribe it, and download SRT or VTT. Most video players and editors, and video sites, accept both. Lines are timed to the speech, to a few tenths of a second.' },
@@ -639,7 +676,7 @@ export const tools = [
   },
   {
     slug: 'translate',
-    offline: { needs: 'an AI model for each language pair' },
+    offline: { note: 'aiPairs' },
     name: 'Translate',
     icon: 'translate',
     category: 'ai',
@@ -657,7 +694,7 @@ export const tools = [
   },
   {
     slug: 'object-eraser',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Object Eraser',
     icon: 'objectErase',
     category: 'images',
@@ -674,7 +711,7 @@ export const tools = [
   },
   {
     slug: 'portrait-blur',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Portrait Blur',
     icon: 'portrait',
     category: 'images',
@@ -692,7 +729,7 @@ export const tools = [
   },
   {
     slug: 'alt-text',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Alt Text Generator',
     icon: 'altText',
     category: 'ai',
@@ -710,7 +747,7 @@ export const tools = [
   },
   {
     slug: 'token-counter',
-    offline: { needs: 'the tokenizer you pick' },
+    offline: { note: 'tokenizer' },
     name: 'Token Counter',
     icon: 'tokens',
     category: 'ai',
@@ -728,7 +765,7 @@ export const tools = [
   },
   {
     slug: 'text-to-speech',
-    offline: { needs: 'an AI model', for: 'Natural voices' },
+    offline: { note: 'aiVoices', partly: true },
     name: 'Text to Speech',
     icon: 'speak',
     category: 'ai',
@@ -746,7 +783,7 @@ export const tools = [
   },
   {
     slug: 'summarize-rewrite',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Summarize & Rewrite',
     icon: 'summarize',
     category: 'ai',
@@ -763,7 +800,7 @@ export const tools = [
   },
   {
     slug: 'ask-documents',
-    offline: { needs: 'an AI search model' },
+    offline: { note: 'aiSearch' },
     name: 'Ask Your Documents',
     icon: 'askDocs',
     category: 'ai',
@@ -772,7 +809,7 @@ export const tools = [
     keywords: ['chat with pdf', 'ask pdf questions', 'ask your documents', 'pdf question answering', 'search pdf by meaning', 'semantic search documents', 'local rag', 'private document ai', 'offline pdf ai', 'summarize pdf'],
     howTo: ['Download the search model once (about 24 MB) and drop your documents; they are indexed in the browser.', 'Choose how to answer: search only, an AI model on this device, or your own AI provider.', 'Ask a question. The answer lists its sources; open one to go to that page.'],
     faq: [
-      onDeviceAi('documents'),
+      aiFaqs.documents,
       { q: 'Do my documents get uploaded?', a: 'No. Reading, indexing and searching all happen in your browser, and the index is kept only in this tab. With “AI on this device” nothing leaves your computer at all. With “Your AI provider”, only your question and the few matching passages are sent, to the address you set up in AI Chat, never the whole files.' },
       { q: 'How good are the answers?', a: 'The on-device models are small: good at finding and restating facts that are in your documents, weaker at long reasoning. The sources are always shown, so check them. For harder questions, use your own AI provider, or Search only to read the passages yourself.' },
       { q: 'What can it read?', a: 'PDFs with text, plain text and Markdown files. Scanned PDF pages can be read with OCR first, right in the tool. Search works best in English.' },
@@ -898,7 +935,7 @@ export const tools = [
   },
   {
     slug: 'background-remover',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Background Remover',
     icon: 'cutout',
     category: 'images',
@@ -907,7 +944,7 @@ export const tools = [
     keywords: ['remove background', 'background remover', 'transparent background', 'cut out image', 'png maker', 'product photo background', 'ai background removal', 'offline background remover'],
     howTo: ['Pick Quick (a small model that works on any device) or Fine edges (a larger model that needs WebGPU), and download the model once.', 'Drop one or more photos and press Remove background.', 'Adjust the edge, pick a transparent, color, blurred or image background, then download, save all as a ZIP, or send the result to another tool.'],
     faq: [
-      onDeviceAi('photos'),
+      aiFaqs.photos,
       { q: 'Which model should I use?', a: 'Quick is a small model (about 4 MB) that runs on any device in about a second per photo; its edges around hair and fur are softer. Fine edges is a larger model (about 110 MB) that keeps strands of hair and fine detail, and it needs WebGPU (the browser’s access to the graphics chip), which most recent desktop browsers have. Both are free to download once and work offline afterwards.' },
       { q: 'How big can my photos be?', a: 'Any size your browser can open. Results are saved at full size up to 16 megapixels; larger photos are scaled down to that, because phone browsers can’t draw anything bigger. The page tells you when that happens.' },
       { q: 'The edge isn’t quite right. What can I do?', a: 'Raise Edge hardness for a crisp cut (products, logos) or lower it for soft hair and fur. Use Grow or shrink the edge to bring back a trimmed edge or remove a thin halo of the old background. Fine edges gives cleaner results on hair than Quick.' },
@@ -915,7 +952,7 @@ export const tools = [
   },
   {
     slug: 'blur-faces',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Blur Faces & Plates',
     icon: 'faceBlur',
     category: 'images',
@@ -924,7 +961,7 @@ export const tools = [
     keywords: ['blur faces', 'blur face in photo', 'anonymize photo', 'blur license plate', 'pixelate face', 'hide faces', 'face blur online', 'privacy photo', 'censor faces', 'remove gps from photo'],
     howTo: ['Download the face model once (about 0.2 MB); tick “Also find license plates” for the plate model.', 'Drop photos and press Find faces; each face gets a box and is covered.', 'Select a box to leave that face uncovered, drag to cover more, then download.'],
     faq: [
-      onDeviceAi('photos'),
+      aiFaqs.photos,
       { q: 'Does it find every face?', a: 'It finds clear faces of most sizes, including small faces in group photos, which it looks for in overlapping parts of the photo. Faces that are turned away, tiny, or partly hidden can be missed, so check the result and drag a box over anything it missed.' },
       { q: 'Can a blur be undone?', a: 'No. The covered area is shrunk to a few pixels and enlarged again, so the detail is gone from the saved file, not just hidden. For the most certainty, use Solid color.' },
       { q: 'What about location data?', a: 'Saved photos are new image files with no metadata: GPS location, camera, date and other EXIF details are all left out.' },
@@ -932,7 +969,7 @@ export const tools = [
   },
   {
     slug: 'image-to-text',
-    offline: { needs: 'the text recognition data for your language' },
+    offline: { note: 'textRecognition' },
     name: 'Image to Text (OCR)',
     icon: 'ocr',
     category: 'images',
@@ -941,7 +978,7 @@ export const tools = [
     keywords: ['image to text', 'ocr', 'extract text from image', 'screenshot to text', 'photo to text', 'copy text from image', 'scan to text', 'picture to text', 'offline ocr', 'table from image'],
     howTo: ['Pick the language of the text and download its recognition data once (English is about 4 MB).', 'Drop, paste or choose one or more images, then press Read text.', 'Copy the text, or save it as .txt, .md or (for tables) .csv.'],
     faq: [
-      onDeviceAi('images'),
+      aiFaqs.images,
       { q: 'How accurate is it?', a: 'Very good on clean screenshots and scans, good on clear photos of printed pages, and weak on handwriting, curved pages and tiny or blurry text. For photos, fill the frame with the page and keep it straight and well lit. The confidence shown under the result is the engine’s own estimate.' },
       { q: 'Can it read tables?', a: 'Simple ones: when several lines split into the same number of columns, “Copy as table” gives you CSV for a spreadsheet, and the Markdown download writes it as a table. Tables with merged cells or wrapped text may need tidying.' },
       { q: 'Which languages does it read?', a: 'English and more than thirty others, including Spanish, French, German, Portuguese, Italian, Dutch, Polish, Russian, Ukrainian, Arabic, Hebrew, Hindi, Chinese, Japanese, Korean, Thai and Vietnamese. Pick the language before reading; each one is a small download (1–4 MB) saved in this browser.' },
@@ -949,7 +986,7 @@ export const tools = [
   },
   {
     slug: 'image-upscaler',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Image Upscaler',
     icon: 'upscale',
     category: 'images',
@@ -958,7 +995,7 @@ export const tools = [
     keywords: ['image upscaler', 'upscale image', 'ai upscaler', 'enlarge image', 'super resolution', 'increase image resolution', 'enhance photo', 'upscale anime', '4x upscale', 'make image bigger without losing quality', 'offline upscaler'],
     howTo: ['Choose Photo or Illustration, and download that model once (2–5 MB).', 'Drop an image and pick 2× or 4×, then press Upscale.', 'Compare with the original, then download it or send it to Image Compressor.'],
     faq: [
-      onDeviceAi('images'),
+      aiFaqs.images,
       { q: 'How big can the result be?', a: 'Up to about 16 megapixels, the most that phone browsers can reliably hold; for example a 1000 × 1000 image enlarged 4×. Larger requests are made as big as fits, and the tool tells you. For very large photos, use 2× or crop first.' },
       { q: 'How long does it take?', a: 'The image is enlarged in small overlapping tiles, with progress shown as it goes. With a graphics chip the browser can use (WebGPU), a 1-megapixel photo takes seconds; on the processor alone it can take a minute or two.' },
       { q: 'Can it recover any detail?', a: 'It makes convincing detail from what is there, which works well for edges, text, hair and textures. It can’t restore detail that’s completely missing, such as a face that is only a few pixels across, and what it adds is the model’s best guess, not the original scene.' },
@@ -966,7 +1003,7 @@ export const tools = [
   },
   {
     slug: 'photo-noise-remover',
-    offline: { needs: 'an AI model or the RAW decoder', for: 'AI mode and camera RAW photos' },
+    offline: { note: 'aiOrRaw', partly: true },
     name: 'Photo Noise Remover',
     icon: 'photoDenoise',
     category: 'images',
@@ -975,7 +1012,7 @@ export const tools = [
     keywords: ['photo noise remover', 'denoise photo', 'remove noise from photo', 'raw denoise', 'high iso noise reduction', 'ai denoise', 'reduce grain', 'night photo noise', 'noise reduction online', 'dng denoise', 'remove color noise', 'low light photo fix'],
     howTo: ['Choose AI (download the model once, 118 MB) or Classic.', 'Drop one or more RAW files or photos and press Remove noise.', 'Compare at 100%, adjust grain, colour and detail, then download, or save all photos as a ZIP.'],
     faq: [
-      onDeviceAi('photos'),
+      aiFaqs.photos,
       { q: 'How long does it take?', a: 'It depends entirely on your device. The AI model runs on the graphics chip when the browser can use it (WebGPU) and on the processor otherwise, which is many times slower. As a rough guide, a 24-megapixel RAW file takes well under a minute on a fast graphics chip and can take many minutes on a phone or an older computer. The tool shows progress and the time left as it works, and you can stop it. Classic mode is much faster.' },
       { q: 'Why does RAW give better results?', a: 'A RAW file keeps the sensor’s full data. The tool cleans it at 16 bits, before it is rounded to the 8 bits of a JPEG, so faint detail in the shadows survives and the noise hasn’t been sharpened and compressed into blotches by the camera.' },
       { q: 'Where does the strength come from?', a: 'From the ISO the photo was shot at, read from its EXIF: more at high ISO, less at low ISO. Move the sliders to change it; they update the preview without running the model again. "Keep detail" gives back fine texture on edges, hair and fabric.' },
@@ -1011,12 +1048,12 @@ export const tools = [
       privacyFaq,
       { q: 'Can I resize images without uploading them?', a: 'Yes. Your browser resizes them on your device, so they never leave it. The 0 bytes counter on this page shows that nothing is sent.' },
       { q: 'Can I resize many images at once?', a: 'Yes. Drop as many as you like; they all get the same settings, and Download all saves them as one ZIP.' },
-      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      offlineFaq,
     ],
   },
   {
     slug: 'photo-editor',
-    offline: { needs: 'the AVIF encoder', for: 'Saving as AVIF' },
+    offline: { note: 'avif', partly: true },
     name: 'Photo Editor',
     icon: 'photoEdit',
     category: 'images',
@@ -1050,7 +1087,7 @@ export const tools = [
   },
   {
     slug: 'id-photo',
-    offline: { needs: 'an AI model' },
+    offline: { note: 'aiModel' },
     name: 'Passport & ID Photo Maker',
     icon: 'idPhoto',
     category: 'images',
@@ -1119,7 +1156,7 @@ export const tools = [
   },
   {
     slug: 'heic-raw-converter',
-    offline: { needs: 'the HEIC and RAW decoders' },
+    offline: { note: 'photoDecoders' },
     name: 'HEIC & RAW Converter',
     icon: 'heicRaw',
     category: 'images',
@@ -1216,7 +1253,7 @@ export const tools = [
   },
   {
     slug: 'searchable-pdf',
-    offline: { needs: 'the text recognition data for your language' },
+    offline: { note: 'textRecognition' },
     name: 'Make PDF Searchable',
     icon: 'ocr',
     category: 'pdf',
@@ -1225,7 +1262,7 @@ export const tools = [
     keywords: ['searchable pdf', 'ocr pdf', 'make pdf searchable', 'scanned pdf to text', 'pdf text layer', 'ocr scanned document', 'pdf ocr offline', 'copy text from scanned pdf'],
     howTo: ['Pick the language of the document and download its recognition data once.', 'Drop a scanned PDF and press Make searchable; pages are read one by one.', 'Download the searchable PDF.'],
     faq: [
-      onDeviceAi('documents'),
+      aiFaqs.documents,
       { q: 'Will my PDF look different?', a: 'No. The pages are not changed or re-compressed; the recognized words are added as invisible text over them. The file grows a little, usually a few kilobytes per page.' },
       { q: 'How long does it take?', a: 'A few seconds per page on a typical computer, since each page is read at 300 dpi on your device. Progress is shown page by page, and Stop cancels without saving.' },
       { q: 'How do I check the result?', a: 'Open it in any PDF reader and search for a word, or drop it into PDF to Text to see the text it now contains.' },
@@ -1233,7 +1270,7 @@ export const tools = [
   },
   {
     slug: 'pdf-to-text',
-    offline: { needs: 'the text recognition data for your language', for: 'Reading scanned pages' },
+    offline: { note: 'scannedPages', partly: true },
     name: 'PDF to Text',
     icon: 'pdfText',
     category: 'pdf',
@@ -1507,7 +1544,7 @@ export const tools = [
   },
   {
     slug: 'noise-remover',
-    offline: { needs: 'an AI model', for: 'Studio quality' },
+    offline: { note: 'aiStudio', partly: true },
     name: 'Noise Remover',
     icon: 'denoise',
     category: 'media',

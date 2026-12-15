@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { toolBySlug, type ToolMeta } from '@pshetye/tools';
+import { pickTools, type ToolName } from '../../design-system/components/catalog';
 import { clearKeptFiles, handOffTo, keepFiles, keptFiles } from '@pshetye/tools/lib/handoff';
 import { kindOf } from '@pshetye/tools/lib/photo-kind';
 import { link, toolPath } from '../../design-system/components/links';
@@ -33,12 +33,12 @@ const ROUTES: { test: (f: File) => boolean; kind: Kind; slugs: string[] }[] = [
  * there, and coming back here within the 10 minutes offers them again for another tool. After
  * that they're deleted, and this says so.
  */
-type Hit = { name: string; kind: Kind; items: ToolMeta[]; files: File[]; expiresAt: number };
+type Hit = { name: string; kind: Kind; items: ToolName[]; files: File[]; expiresAt: number };
 
 function describe(files: File[], expiresAt: number): Hit {
   const f = files[0];
   const r = ROUTES.find((x) => x.test(f))!;
-  return { name: files.length > 1 ? t('files', { n: files.length }) : f.name, kind: r.kind, items: r.slugs.map((s) => toolBySlug.get(s)).filter((t): t is ToolMeta => !!t), files, expiresAt };
+  return { name: files.length > 1 ? t('files', { n: files.length }) : f.name, kind: r.kind, items: pickTools(r.slugs), files, expiresAt };
 }
 
 const kept = (ms: number) => { const n = Math.ceil(ms / 60000); return n <= 1 ? t('keptBriefly') : t('kept', { n }); };

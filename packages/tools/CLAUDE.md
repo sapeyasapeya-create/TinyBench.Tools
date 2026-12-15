@@ -9,7 +9,7 @@ The tools library behind TinyBench.Tools. Since TOOL-140 it lives in the TinyBen
 - **Runtime files** load through `assetUrl()`, never an absolute `/vendor/...` path.
 - **Privacy:** no network calls except in tools whose job is a user-directed request (API Tester, MCP Server Tester, AI Chat), and those show `NetworkNote`.
 - **On-device AI** (TOOL-106): models download only when the user presses Download under `ModelPanel`'s notice (what, size, from where, files stay on the device), into OPFS, size and SHA-256 checked. Models live in `src/lib/ai-catalog.js` with plain names (no brand or model-family names in anything users see). Small models are served by the site, large ones by the model hub (decision TOOL-139). ONNX Runtime Web is loaded from `vendor/ort/` at run time, never bundled.
-- **Text and languages** (`docs/i18n.md`): numbers, dates and lists go through `src/i18n` (`number`, `date`…), never `toLocaleString()`. New tools put their text in `src/i18n/en/<slug>.ts`. Workers throw `CodedError`. Check with `?lang=en-XA` in the playground.
+- **Text and languages** (`docs/i18n.md`): numbers, dates and lists go through `src/i18n` (`number`, `date`…), never `toLocaleString()`. New tools put their text in `src/i18n/en/<slug>.ts`. The registry's translations are in `src/i18n/<language>/registry.json`; `npm run translations` (repo root) shows what is missing or out of date. Workers throw `CodedError`. Check with `?lang=en-XA` in the playground.
 - **No trademarks** in tool names, registry text or keywords. API-format names (e.g. "OpenAI-compatible") are the exception.
 - Keep the source layout (`src/components`, `src/lib`, `src/tools/impl`): it mirrors where the code lived in the site, so imports didn't change during the move.
 

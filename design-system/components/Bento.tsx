@@ -1,4 +1,4 @@
-import { flows, liveCategories, toolsIn, type Category } from '@pshetye/tools';
+import { categories, flows, toolsIn } from './catalog';
 import { link, categoryPath } from './links';
 import { t } from './text';
 
@@ -6,7 +6,7 @@ import { t } from './text';
  * Category blocks sized by tool count: the two biggest categories are 2×2, the rest 1×1,
  * and leftover cells in the last row are filled by widening the next-biggest blocks.
  */
-export function bentoLayout(cats: Category[], cols = 4) {
+export function bentoLayout(cats: ReturnType<typeof categories>, cols = 4) {
   const sized = cats.map((c) => ({ c, n: toolsIn(c.id).length })).sort((a, b) => b.n - a.n);
   const big = sized.slice(0, 2), rest = sized.slice(2);
   const gap = (cols - (rest.length % cols)) % cols;
@@ -19,10 +19,10 @@ export function bentoLayout(cats: Category[], cols = 4) {
  * linking there. Live flows are named; planned ones are marked "soon".
  */
 export default function Bento({ href, flowsHref = null }: { href?: (category: string) => string; flowsHref?: string | null }) {
-  const live = flows.filter((f) => f.status === 'live');
+  const live = flows().filter((f) => f.status === 'live');
   return (
     <div className="tb-bento">
-      {bentoLayout(liveCategories).map(({ c, n, size }) => {
+      {bentoLayout(categories()).map(({ c, n, size }) => {
         const names = toolsIn(c.id).map((x) => x.name);
         const shown = size.includes('w2') ? 5 : 3;
         return (
@@ -41,7 +41,7 @@ export default function Bento({ href, flowsHref = null }: { href?: (category: st
           <span className="tb-flows-body">
             <span className="tb-block-list">{t('flowsBlock')}</span>
             <span className="tb-flows-items">
-              {flows.map((f) => (
+              {flows().map((f) => (
                 <span key={f.slug} className="tb-flows-item" data-planned={f.status === 'planned' || undefined}>
                   <b>{f.name}</b>{f.status === 'planned' ? <i> {t('soon')}</i> : <span className="tb-flows-steps">{f.steps.join(' → ')}</span>}
                 </span>

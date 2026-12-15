@@ -56,10 +56,10 @@ export function check(tools) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const { tools } = await import(join(ROOT, 'packages/tools/src/tools/registry.js'));
+  const { tools, offlineNotes } = await import(join(ROOT, 'packages/tools/src/tools/registry.js'));
   const use = engineUse();
   for (const t of tools) {
-    const tier = t.network ? 'needs a connection' : t.offline ? (t.offline.for ? `offline; ${t.offline.for} needs ${t.offline.needs}` : `offline after downloading ${t.offline.needs}`) : 'offline';
+    const tier = t.network ? 'needs a connection' : t.offline ? offlineNotes[t.offline.note] : 'offline';
     if (t.network || t.offline) console.log(`${t.slug.padEnd(22)} ${tier}  [${(use.get(t.slug) ?? []).join(', ')}]`);
   }
   const problems = check(tools);

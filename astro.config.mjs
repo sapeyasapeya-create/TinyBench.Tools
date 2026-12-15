@@ -3,6 +3,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { lastmodMap } from './scripts/lastmod.mjs';
 import { LANGUAGES, prefixOf } from '@pshetye/tools/i18n/languages.js';
+import { toolsIndex } from './scripts/tools-index.mjs';
 import { thirdParty, thirdPartyCollector } from './scripts/third-party.mjs';
 
 const SITE = 'https://tinybench.tools';
@@ -41,6 +42,6 @@ export default defineConfig({
     ssr: { noExternal: ['@pshetye/tools'] },
     worker: { format: 'es', plugins: () => [thirdPartyCollector()] },
     // Records the npm packages that reach the browser, for /credits/ (TOOL-160).
-    plugins: [thirdPartyCollector()],
+    plugins: [thirdPartyCollector(), toolsIndex()],
   },
 });

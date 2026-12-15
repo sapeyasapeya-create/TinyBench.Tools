@@ -46,6 +46,8 @@ export default {
   find: 'Find',
   searchHint: 'What do you need to do?',
   noMatch: 'No tool matches “{q}”.',
+  /** After the name of a tool that isn't translated yet. */
+  inEnglish: '(in English)',
   keyMove: '↑↓ move',
   keyOpen: '↵ open',
   keyClose: 'esc close',

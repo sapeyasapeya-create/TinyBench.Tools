@@ -7,22 +7,23 @@ import ToolHost from '../../../components/ToolHost';
 import UploadMeter from '../../../components/UploadMeter.astro';
 import heights from '../../../data/tool-heights.json';
 import SidePanel from '../../../../design-system/components/SidePanel';
-import { liveFlows, type FlowMeta } from '@pshetye/tools/flows';
+import { liveFlows } from '@pshetye/tools/flows';
 import { link } from '../../../../design-system/components/links';
 import { messages } from '@pshetye/tools/i18n';
-import { versions } from '../../../lib/languages';
+import { registry, versions } from '../../../lib/languages';
 import toolEn from '../../../i18n/en/tool';
 import { faqPage, flowApplication, trail } from '../../../lib/jsonld';
 import en from '../../../i18n/en/flows';
 import { newSlugs } from '../../../lib/added';
 
 export function getStaticPaths() {
-  return liveFlows.flatMap((f) => versions(`/flows/${f.slug}/`, { slug: f.slug }, { flow: f }));
+  return liveFlows.flatMap((f) => versions(`/flows/${f.slug}/`, { slug: f.slug }));
 }
 const t = messages('flows', en);
 const tool = messages('tool', toolEn);
-const { flow } = Astro.props as { flow: FlowMeta };
-const others = liveFlows.filter((f) => f.slug !== flow.slug);
+const flows = registry().flows.filter((f) => f.status === 'live');
+const flow = flows.find((f) => f.slug === Astro.params.slug)!;
+const others = flows.filter((f) => f !== flow);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [

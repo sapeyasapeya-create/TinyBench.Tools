@@ -3,11 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { SELF_HOSTED, SITE_MODELS } from '../../lib/build';
-import { tools } from '@pshetye/tools/registry';
 import { toolPath } from '../../../design-system/components/links';
 import { toolsConfig } from '@pshetye/tools/config';
 import { messages } from '@pshetye/tools/i18n';
-import { languages, versions } from '../../lib/languages';
+import { languages, registry, versions } from '../../lib/languages';
 import { anchor, html, listHtml } from '../../lib/text';
 import en from '../../i18n/en/privacy';
 
@@ -15,7 +14,7 @@ export const getStaticPaths = () => versions('/privacy/');
 const t = messages('privacy', en);
 const { language } = toolsConfig();
 // Tools that send requests to an address the user enters (#16): flagged `network` in the registry.
-const netTools = tools.filter((x) => x.network);
+const netTools = registry().tools.filter((x) => x.network);
 const links = {
   credits: '/credits/#models', analytics: '#analytics', settings: '/settings/',
   cloudflare: { href: 'https://www.cloudflare.com/web-analytics/', target: '_blank', rel: 'noopener noreferrer' },

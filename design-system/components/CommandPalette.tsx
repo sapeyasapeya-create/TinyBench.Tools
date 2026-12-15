@@ -1,36 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { tools, categoryById, type ToolMeta } from '@pshetye/tools';
-import { toolHref, POPULAR } from './links';
+import { toolsConfig } from '@pshetye/tools/config';
+import { prefixOf } from '@pshetye/tools/i18n/languages.js';
+import { allTools, categoryName } from './catalog';
+import { link, toolPath, POPULAR } from './links';
+import { searchTools, type SearchItem } from './search';
 import { getRecent } from './personal';
 import { t as say } from './text';
 
-/** Rank tools for a query: name prefix > name contains > keyword > summary. Empty query = popular first. */
-export function searchTools(q: string, popular: string[] = []): ToolMeta[] {
-  const s = q.trim().toLowerCase();
-  if (!s) return popular.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is ToolMeta => !!t);
-  const score = (t: ToolMeta) => {
-    const n = t.name.toLowerCase();
-    if (n.startsWith(s)) return 0;
-    if (n.includes(s)) return 1;
-    if (t.keywords?.some((k) => k.toLowerCase().startsWith(s))) return 2;
-    if (t.summary.toLowerCase().includes(s)) return 3;
-    return 9;
-  };
-  return tools.map((t) => [score(t), t] as const).filter(([sc]) => sc < 9).sort((a, b) => a[0] - b[0]).map(([, t]) => t).slice(0, 8);
+let list: Promise<SearchItem[]> | undefined;
+/** The page's search list, loaded when search is first about to open. Until then, and if it fails, only names are searched. */
+export function loadSearch(): Promise<SearchItem[]> {
+  return (list ??= fetch(`${prefixOf(toolsConfig().language)}/search.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).catch((e) => { list = undefined; throw e; }));
 }
+const byName = (): SearchItem[] => allTools().map((t) => ({ ...t, summary: '', keywords: [] }));
 
 /**
  * Command palette: ⌘K / Ctrl+K or "/" opens it; ↑↓ move; Enter opens; Esc closes.
  * B's interaction in C's look (see components.css .tb-palette).
  */
-export default function CommandPalette({ href = toolHref, popular = POPULAR, request }: { href?: (slug: string) => string; popular?: string[]; request?: { url: string; note: string } }) {
+export default function CommandPalette({ href, popular = POPULAR, request }: { href?: (slug: string) => string; popular?: string[]; request?: { url: string; note: string } }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
   // Before anything is typed: recently used tools first, then popular ones.
   const [recent, setRecent] = useState<string[]>([]);
   const start = useMemo(() => [...new Set([...recent, ...popular])].slice(0, 8), [recent, popular]);
-  const results = useMemo(() => searchTools(q, start), [q, start]);
+  const [items, setItems] = useState(byName);
+  const results = useMemo(() => searchTools(items, q, start), [items, q, start]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -40,7 +36,7 @@ export default function CommandPalette({ href = toolHref, popular = POPULAR, req
         open();
       }
     };
-    const open = () => { setRecent(getRecent()); ref.current?.showModal(); };
+    const open = () => { setRecent(getRecent()); ref.current?.showModal(); loadSearch().then(setItems, () => { /* names only */ }); };
     const onOpen = open;
     window.addEventListener('keydown', onKey);
     window.addEventListener('tb:search', onOpen);
@@ -49,8 +45,10 @@ export default function CommandPalette({ href = toolHref, popular = POPULAR, req
 
   useEffect(() => setSel(0), [q]);
 
-  const go = (t?: ToolMeta) => { if (t) location.href = href(t.slug); };
+  const to = (slug: string) => (href ? { href: href(slug) } : link(toolPath(slug)));
+  const go = (t?: SearchItem) => { if (t) location.href = to(t.slug).href; };
   const onInputKey = (e: React.KeyboardEvent) => {
+    if (e.nativeEvent.isComposing) return; // Enter picks a word in Chinese, Japanese and Korean input
     if (e.key === 'ArrowDown') { e.preventDefault(); setSel((i) => Math.min(i + 1, results.length - 1)); }
     if (e.key === 'ArrowUp') { e.preventDefault(); setSel((i) => Math.max(i - 1, 0)); }
     if (e.key === 'Enter') { e.preventDefault(); go(results[sel]); }
@@ -70,8 +68,8 @@ export default function CommandPalette({ href = toolHref, popular = POPULAR, req
           <li key={t.slug} id={`tb-r-${t.slug}`} role="option" aria-selected={i === sel}
             className={`tb-palette-item cat-${t.category}`} onMouseEnter={() => setSel(i)} onClick={() => go(t)}>
             <span className="tb-swatch" aria-hidden="true" />
-            <span><b>{t.name}</b><small>{t.summary}</small></span>
-            <span className="tb-cat-name">{categoryById.get(t.category)?.name}</span>
+            <span><b>{t.name}{'hrefLang' in to(t.slug) && <span className="tb-in-english"> {say('inEnglish')}</span>}</b><small>{t.summary}</small></span>
+            <span className="tb-cat-name">{categoryName(t.category)}</span>
           </li>
         ))}
         {!results.length && (
@@ -88,7 +86,7 @@ export default function CommandPalette({ href = toolHref, popular = POPULAR, req
 /** A button that opens the palette (header or side panel). */
 export function SearchButton({ label = say('findTool') }: { label?: string }) {
   return (
-    <button type="button" className="tb-search" onClick={() => window.dispatchEvent(new Event('tb:search'))}>
+    <button type="button" className="tb-search" onPointerEnter={() => { loadSearch().catch(() => {}); }} onClick={() => window.dispatchEvent(new Event('tb:search'))}>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       {label}<span className="kbd">⌘K</span>
     </button>

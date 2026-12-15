@@ -1,5 +1,6 @@
 ---
-import { tools, liveCategories } from '@pshetye/tools/registry';
+import { tools } from '@pshetye/tools/registry';
+import { categories } from '../../design-system/components/catalog';
 import { categoryPath, link } from '../../design-system/components/links';
 import { t } from '../../design-system/components/text';
 import { GAMES_URL } from '../lib/games';
@@ -13,7 +14,7 @@ import { REPO_PUBLIC, REPO_URL, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
       <p>{t('footer', { n: tools.length })}</p>
     </div>
     <nav class="tb-footer-cats" aria-label={t('categories')}>
-      {liveCategories.map((c) => <a {...link(categoryPath(c.id))}>{c.name}</a>)}
+      {categories().map((c) => <a {...link(categoryPath(c.id))}>{c.name}</a>)}
       <a {...link('/flows/')}>{t('flows')}</a>
     </nav>
     <nav aria-label={t('site')}>

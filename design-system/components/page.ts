@@ -9,8 +9,15 @@ import { addMessages, type Catalog } from '@pshetye/tools/i18n';
 /** English paths a language has: /tools/merge-pdf/, or /tools/* for everything under it. */
 export type Pages = string[];
 
+/** Translated names, by slug or id. Missing ones stay English. */
+export interface Names { tools: Record<string, string>; categories: Record<string, string>; flows: Record<string, { name?: string; steps?: string[] }> }
+
 /** What #tb-page holds: the messages are those the page's scripts need. */
-export interface PageData { language: string; pages: Pages; messages: Record<string, Catalog> }
+export interface PageData { language: string; pages: Pages; names: Names; messages: Record<string, Catalog> }
+
+const names = new Map<string, Names>();
+export const setNames = (language: string, n: Names) => names.set(language, n);
+export const namesIn = (language: string) => names.get(language);
 
 const pagesOf = new Map<string, Pages>();
 export const setPages = (language: string, pages: Pages) => pagesOf.set(language, pages);
@@ -27,6 +34,7 @@ if (typeof document !== 'undefined') {
     const page = JSON.parse(data) as PageData;
     configureTools({ language: page.language });
     setPages(page.language, page.pages);
+    setNames(page.language, page.names);
     for (const [id, texts] of Object.entries(page.messages)) addMessages(page.language, id, texts);
   }
 }

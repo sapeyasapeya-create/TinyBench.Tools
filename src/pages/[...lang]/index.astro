@@ -6,12 +6,13 @@ import DropRouter from '../../components/DropRouter';
 import MyBench from '../../components/MyBench';
 import Bento from '../../../design-system/components/Bento';
 import { SearchButton } from '../../../design-system/components/CommandPalette';
-import { tools, liveCategories, toolsIn } from '@pshetye/tools/registry';
+import { tools } from '@pshetye/tools/registry';
+import { categories } from '../../../design-system/components/catalog';
 import { toolPath, categoryPath, link } from '../../../design-system/components/links';
 import { t as shell } from '../../../design-system/components/text';
 import { toolsConfig } from '@pshetye/tools/config';
 import { messages } from '@pshetye/tools/i18n';
-import { versions } from '../../lib/languages';
+import { registry, versions } from '../../lib/languages';
 import { html } from '../../lib/text';
 import { abs } from '../../lib/jsonld';
 import en from '../../i18n/en/home';
@@ -22,6 +23,7 @@ export const getStaticPaths = () => versions('/');
 const t = messages('home', en);
 const { language } = toolsConfig();
 const latest = entries[0];
+const own = registry().tools;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -72,10 +74,10 @@ import { counts as offline } from '../../lib/offline';
         <span><OfflineMark kind="online" />{t('legendOnline', { n: offline.online })}</span>
       </p>
       <div class="tb-index">
-        {liveCategories.map((c) => (
+        {categories().map((c) => (
           <div class={`tb-index-col cat-${c.id}`}>
             <a class="tb-index-head" {...link(categoryPath(c.id))}><span class="tb-swatch" aria-hidden="true"></span>{c.name}</a>
-            <ul>{toolsIn(c.id).map((x) => <li><a {...link(toolPath(x.slug))}>{x.name}<OfflineMark tool={x} />{newSlugs.includes(x.slug) && <span class="tb-new">{shell('isNew')}</span>}</a></li>)}</ul>
+            <ul>{own.filter((x) => x.category === c.id).map((x) => <li><a {...link(toolPath(x.slug))}>{x.name}<OfflineMark tool={x} />{newSlugs.includes(x.slug) && <span class="tb-new">{shell('isNew')}</span>}</a></li>)}</ul>
           </div>
         ))}
       </div>

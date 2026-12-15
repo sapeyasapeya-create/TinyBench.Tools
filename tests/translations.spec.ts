@@ -1,0 +1,152 @@
+// The registry in other languages (#63), search in them (#65) and scripts/translations.mjs (#67).
+import { tools, sharedFaqs, offlineNotes } from '@pshetye/tools/registry';
+import { englishTexts, isComplete, localize } from '@pshetye/tools/i18n/registry';
+import { fold, searchTools, type SearchItem } from '../design-system/components/search';
+import { check, english, flat, report, stamp, translation } from '../scripts/translations.mjs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test, expect } from './helpers';
+
+const merge = {
+  name: 'Unir PDF', summary: 'Une varios PDF.', description: 'Une varios PDF en uno.', keywords: ['unir', 'juntar'],
+  howTo: ['Añade los PDF.'], about: ['Une varios PDF.'], faq: ['privacy', { q: '¿Hay límite?', a: 'No.' }],
+};
+const privacy = { q: '¿Se suben mis datos?', a: 'No.' };
+
+test.describe('registry in another language', () => {
+  test('without a translation it is the English registry', () => {
+    expect(localize({}).tools).toEqual(tools);
+    expect(localize(englishTexts()).tools).toEqual(tools);
+    expect(localize({}).offlineNotes).toEqual(offlineNotes);
+  });
+
+  test('translated text, shared questions once, and English for the rest', () => {
+    const es = localize({ tools: { 'merge-pdf': merge }, faq: { privacy } });
+    const own = es.tools.find((t) => t.slug === 'merge-pdf')!;
+    expect(own).toMatchObject({ name: 'Unir PDF', icon: 'merge', category: 'pdf' });
+    expect(own.faq).toEqual([privacy, { q: '¿Hay límite?', a: 'No.' }]);
+    const other = es.tools.find((t) => t.slug === 'split-pdf')!;
+    expect(other.name).toBe('Split PDF');
+    expect(other.faq).toContainEqual(privacy);
+    expect(tools.find((t) => t.slug === 'merge-pdf')!.faq![0]).toBe(sharedFaqs.privacy); // English untouched
+  });
+
+  test('complete only with every part, shared questions included', () => {
+    expect(isComplete({ tools: { 'merge-pdf': merge }, faq: { privacy } }, 'merge-pdf')).toBe(true);
+    expect(isComplete({ tools: { 'merge-pdf': merge } }, 'merge-pdf')).toBe(false);
+    const { about, ...partly } = merge;
+    expect(isComplete({ tools: { 'merge-pdf': partly }, faq: { privacy } }, 'merge-pdf')).toBe(false);
+    expect(isComplete({}, 'merge-pdf')).toBe(false);
+  });
+
+  test('every offline note is used, and every tool names one that exists', () => {
+    const used = new Set(tools.flatMap((t) => (t.offline ? [t.offline.note] : [])));
+    expect([...used, 'ready', 'online'].sort()).toEqual(Object.keys(offlineNotes).sort());
+  });
+});
+
+test.describe('search', () => {
+  const item = (slug: string, name: string, keywords: string[] = [], more: Partial<SearchItem> = {}): SearchItem => ({ slug, name, keywords, category: 'pdf', summary: '', ...more });
+  const list = [
+    item('merge-pdf', 'Unir PDF', ['juntar'], { english: 'Merge PDF' }),
+    item('password-generator', 'Generador de contraseñas', ['contraseña segura'], { english: 'Password Generator' }),
+    item('jwt-decoder', 'JWT Decoder', ['token']),
+  ];
+  const find = (q: string, l = list) => searchTools(l, q).map((t) => t.slug);
+
+  test('accents don\'t matter', () => {
+    expect(find('contrasena')).toEqual(['password-generator']);
+    expect(find('CONTRASEÑA')).toEqual(['password-generator']);
+  });
+  test('English names work in every language, and untranslated tools are found', () => {
+    expect(find('merge pdf')).toEqual(['merge-pdf']);
+    expect(find('jwt')).toEqual(['jwt-decoder']);
+  });
+  test('own name first, then search words', () => {
+    expect(find('juntar')).toEqual(['merge-pdf']);
+    expect(find('gen')).toEqual(['password-generator']);
+  });
+  test('Hindi keeps its marks, and Chinese works without spaces', () => {
+    expect(fold('हिन्दी')).toBe('हिन्दी'.normalize('NFC'));
+    expect(find('合并', [item('merge-pdf', '在线合并PDF')])).toEqual(['merge-pdf']);
+    expect(find('병합', [item('merge-pdf', 'PDF 병합')])).toEqual(['merge-pdf']);
+  });
+});
+
+test.describe('translation files', () => {
+  test('the ones in the repository have no mistakes', async () => {
+    const { LANGUAGES } = await import('@pshetye/tools/i18n/languages.js');
+    const en = await english();
+    expect(LANGUAGES.filter((l) => l.code !== 'en').flatMap((l) => check(en, l.code, translation(l.code)))).toEqual([]);
+  });
+
+  /** A language with these files, in a folder of its own. */
+  const spanish = (files: Record<string, unknown>) => {
+    const root = mkdtempSync(join(tmpdir(), 'tb-translations-'));
+    const dirs = { tools: join(root, 'tools'), site: join(root, 'site') };
+    for (const [f, texts] of Object.entries(files)) {
+      const file = join(dirs[f.split('/')[0] as 'tools' | 'site'], 'es', f.split('/')[1]);
+      mkdirSync(join(file, '..'), { recursive: true });
+      writeFileSync(file, JSON.stringify(texts));
+    }
+    return translation('es', dirs);
+  };
+
+  test('finds each kind of mistake', async () => {
+    const en = await english();
+    const mistakes = check(en, 'es', spanish({
+      'site/nowhere.json': { a: 'b' },
+      'site/home.json': { search: 'Buscar herramientas', step1: '<b>Abre</b> una <i>herramienta</i>', title: '', nope: 'x' },
+      'site/settings.json': { restored: { one: 'Se restauró {n}.', few: '{n}' }, light: { other: 'Claro' }, deleteModel: 'Borrar {model} {model}' },
+      'tools/registry.json': { tools: { 'merge-pdf': { name: 'Unir', faq: ['privacidad'] }, nope: { name: 'x' } } },
+      'site/status.json': { home: { search: 'perfect' } },
+    }));
+    expect(mistakes).toEqual([
+      'es/registry.json tools.merge-pdf.faq: no shared question "privacidad"',
+      'es/registry.json tools.nope.name: not in the English file',
+      'es/home.json search: {n} is missing',
+      'es/home.json step1: </i> <i> isn\'t in the English',
+      'es/home.json title: empty text',
+      'es/home.json nope: not in the English file',
+      'es/nowhere.json: there is no English file with this name',
+      'es/settings.json restored: a plural needs "other"',
+      'es/settings.json restored: this language has no plural form "few" (it has many, one, other)',
+      'es/settings.json light: English has a text here, this is a plural',
+      'es/settings.json deleteModel: a value or tag is used twice',
+      'es/status.json home search: "perfect" isn\'t a state and a hash',
+    ]);
+    const good = { 'site/settings.json': { restored: { one: 'Se restauró un elemento.', many: '{n} de elementos.', other: '{n} elementos.' } }, 'tools/registry.json': { tools: { 'merge-pdf': merge }, faq: { privacy } } };
+    expect(check(en, 'es', spanish(good))).toEqual([]);
+  });
+
+  test('complete, partly done and out of date', async () => {
+    const en = await english();
+    const row = (t: ReturnType<typeof translation>, name: string, source = en) => report(source, t).find((r) => r.name === name)!.verdict;
+    const ui = Object.fromEntries(Object.entries(en.tools['slug-generator']).map(([k, m]) => [k, m]));
+    const page = englishTexts().tools['slug-generator'];
+    const es = spanish({ 'tools/slug-generator.json': ui, 'tools/registry.json': { tools: { 'slug-generator': page, 'merge-pdf': { name: 'Unir PDF' } } } });
+    expect(row(es, 'slug-generator')).toMatch(/^out of date/); // never stamped
+    es.status = stamp(en, es, 'draft');
+    expect(row(es, 'slug-generator')).toBe('draft');
+    expect(row(es, 'merge-pdf')).toMatch(/^partly done \(1 of 7\)/);
+    expect(row(es, 'split-pdf')).toMatch(/^not started/);
+
+    // Reviewing one part, then checking everything, keeps the review.
+    es.status = stamp(en, es, 'reviewed', ['registry:tools.slug-generator']);
+    es.status = stamp(en, es, 'checked');
+    expect(es.status.tools.registry['tools.slug-generator.name']).toMatch(/^reviewed:/);
+    expect(row(es, 'slug-generator')).toBe('checked');
+
+    // The English changes: only that message is out of date, and stamping it starts over.
+    const changed = structuredClone(en);
+    changed.tools.registry['tools.slug-generator.name'] = 'Slug Maker';
+    expect(row(es, 'slug-generator', changed)).toMatch(/^out of date \(1 of/);
+    es.status = stamp(changed, es, 'draft');
+    expect(es.status.tools.registry['tools.slug-generator.name']).toMatch(/^draft:/);
+  });
+
+  test('flat names', () => {
+    expect(flat({ tools: { a: { name: 'A', howTo: ['1'] } }, faq: { p: { q: 'q', a: 'a' } } })).toEqual({ 'tools.a.name': 'A', 'tools.a.howTo': ['1'], 'faq.p': { q: 'q', a: 'a' } });
+  });
+});

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { liveCategories, liveFlows, toolsIn, categoryById, toolBySlug, type CategoryId, type ToolMeta } from '@pshetye/tools';
+import type { CategoryId } from '@pshetye/tools/registry';
+import { categories, categoryName, liveFlows, pickTools, toolsIn, type ToolName } from './catalog';
 import { getFavorites, getRecent, onPersonalChange } from './personal';
 import { SearchButton } from './CommandPalette';
 import { link, toolPath, categoryPath } from './links';
@@ -19,17 +20,16 @@ export default function SidePanel({ current, open, href, catHref, home, newSlugs
   const toCategory = (id: CategoryId) => (catHref ? { href: catHref(id) } : link(categoryPath(id)));
   const [shown, setShown] = useState(false);
   // Favorites, then recent tools that aren't favorites. Read after mount (localStorage).
-  const [mine, setMine] = useState<{ fav: ToolMeta[]; recent: ToolMeta[] }>({ fav: [], recent: [] });
+  const [mine, setMine] = useState<{ fav: ToolName[]; recent: ToolName[] }>({ fav: [], recent: [] });
   useEffect(() => {
-    const pick = (slugs: string[]) => slugs.map((s) => toolBySlug.get(s)).filter((t): t is ToolMeta => !!t);
     const load = () => {
-      const fav = pick(getFavorites());
-      setMine({ fav, recent: pick(getRecent()).filter((t) => !fav.includes(t) && t.slug !== current).slice(0, 5) });
+      const fav = pickTools(getFavorites());
+      setMine({ fav, recent: pickTools(getRecent()).filter((t) => !fav.some((f) => f.slug === t.slug) && t.slug !== current).slice(0, 5) });
     };
     load();
     return onPersonalChange(load);
   }, [current]);
-  const mineLink = (m: ToolMeta, star: boolean) => (
+  const mineLink = (m: ToolName, star: boolean) => (
     <a key={m.slug} className={`tb-side-tool tb-side-mine cat-${m.category}`} {...toTool(m.slug)}>
       <span className="tb-swatch" aria-hidden="true" />{m.name}{star && <span className="visually-hidden"> {t('favoriteNote')}</span>}
     </a>
@@ -40,7 +40,7 @@ export default function SidePanel({ current, open, href, catHref, home, newSlugs
       <div className="tb-side-search"><SearchButton /></div>
       {/* Narrow screens: the list collapses behind this button. */}
       <button type="button" className="tb-side-toggle" aria-expanded={shown} aria-controls="tb-side-list" onClick={() => setShown(!shown)}>
-        {shown ? t('hideTools') : open ? t('browseToolsIn', { category: open === 'flows' ? t('flows') : categoryById.get(open)!.name }) : t('browseTools')}<span aria-hidden="true">{shown ? '−' : '+'}</span>
+        {shown ? t('hideTools') : open ? t('browseToolsIn', { category: open === 'flows' ? t('flows') : categoryName(open) }) : t('browseTools')}<span aria-hidden="true">{shown ? '−' : '+'}</span>
       </button>
       <div id="tb-side-list" className="tb-side-list" data-shown={shown || undefined}>
       {(mine.fav.length > 0 || mine.recent.length > 0) && (
@@ -51,7 +51,7 @@ export default function SidePanel({ current, open, href, catHref, home, newSlugs
           {mine.recent.map((m) => mineLink(m, false))}
         </div>
       )}
-      {liveCategories.map((c) => {
+      {categories().map((c) => {
         const list = toolsIn(c.id);
         const isOpen = c.id === open;
         return (
@@ -65,12 +65,12 @@ export default function SidePanel({ current, open, href, catHref, home, newSlugs
           </div>
         );
       })}
-      {flowsHref && liveFlows.length > 0 && (
+      {flowsHref && liveFlows().length > 0 && (
         <div className="tb-side-group cat-flows" data-open={open === 'flows' || undefined}>
           <a className="tb-side-cat" {...link(flowsHref)} aria-current={open === 'flows' && !current ? 'page' : undefined}>
-            <span className="tb-swatch" aria-hidden="true" />{t('flows')}<span className="tb-count">{liveFlows.length}</span>
+            <span className="tb-swatch" aria-hidden="true" />{t('flows')}<span className="tb-count">{liveFlows().length}</span>
           </a>
-          {open === 'flows' && liveFlows.map((f) => (
+          {open === 'flows' && liveFlows().map((f) => (
             <a key={f.slug} className="tb-side-tool" {...link(`${flowsHref}${f.slug}/`)} aria-current={f.slug === current ? 'page' : undefined}>{f.name}</a>
           ))}
         </div>
