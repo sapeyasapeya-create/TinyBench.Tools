@@ -2,6 +2,8 @@
 services:
   tinybench:
     image: ghcr.io/techeretic/tinybench:latest
+    # With the AI models served by the container (about 195 MB instead of 42 MB, #57):
+    # image: ghcr.io/techeretic/tinybench:latest-ai
     # Or build it from this repo instead:
     # build: .
     ports:

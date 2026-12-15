@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SELF_HOSTED } from '../lib/build';
+import { SELF_HOSTED, SITE_MODELS } from '../lib/build';
 import { tools } from '@pshetye/tools/registry';
 import { toolHref } from '../../design-system/components/links';
 // Tools that send requests to an address the user enters (#16): flagged `network` in the registry.
@@ -23,7 +23,7 @@ const netTools = tools.filter((t) => t.network);
         {' '}send requests to the address you type in, because that's what they're for. Requests go straight from your browser to that address. Point them at a server on your own machine and nothing leaves it.
       </li>
       <li>
-        AI tools download a model the first time you choose one. Small models come from {SELF_HOSTED ? 'this server' : 'this site'} itself. Large ones come from TinyBench's own copies on a public model-hosting site, and from the original publisher's copy only if those can't be reached. It's a download to your device, not an upload, and after that the model runs on your device, even offline. <a href="/credits/#models">Credits</a> names every model and where it comes from.
+        AI tools download a model the first time you choose one. {SITE_MODELS ? <>Small models come from {SELF_HOSTED ? 'this server' : 'this site'} itself. Large ones come from TinyBench's own copies on a public model-hosting site</> : <>This server doesn't include the models, so they come from TinyBench's own copies on a public model-hosting site</>}, and from the original publisher's copy only if those can't be reached. It's a download to your device, not an upload, and after that the model runs on your device, even offline. <a href="/credits/#models">Credits</a> names every model and where it comes from.
       </li>
       <li>
         The counter on each tool counts what the page sends: the body of every request, and the address details of requests to other sites. Downloads of the site's own files and of models aren't counted, because nothing of yours goes out with them.

@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Slider, Stack, downloadBlob } from '../../components/ds';
 import { useModel } from '../../lib/ai-runtime';
+import { modelHost, servedBySite } from '../../lib/ai-models';
 import { assetUrl } from '../../config';
 import { SAMPLE_RATE, sentences, wav } from '../../lib/tts';
 import { detect, langName } from '../../lib/translate';
@@ -301,7 +302,7 @@ export default function TextToSpeech() {
             </Row>
             <ModelPanel model={model} />
             {model.status === 'ready' && lex.status !== 'ready' && <ModelPanel model={lex} />}
-            {model.status !== 'ready' && lex.status !== 'ready' && <Note className="muted small">Also downloads a {british ? 'British' : 'American'} English pronunciation dictionary ({(lex.total / 2 ** 20).toFixed(0)} MB) from this site.</Note>}
+            {model.status !== 'ready' && lex.status !== 'ready' && <Note className="muted small">Also downloads a {british ? 'British' : 'American'} English pronunciation dictionary ({(lex.total / 2 ** 20).toFixed(0)} MB) from {servedBySite(lex.spec) ? 'this site' : modelHost(lex.spec)}.</Note>}
           </>
         ) : 'speechSynthesis' in window ? (
           <Row align="end">

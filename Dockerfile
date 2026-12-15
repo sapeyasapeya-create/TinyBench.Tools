@@ -1,5 +1,6 @@
 # Self-hosted TinyBench (TOOL-153): build the static site, serve it with static-web-server.
-#   docker build -t tinybench .
+#   docker build -t tinybench .                           the default image, without the AI models
+#   docker build --build-arg MODELS=1 -t tinybench:ai .   with them, served by the container (#57)
 #   docker run -p 8080:80 tinybench
 # The build stage runs on the builder's own platform (the output is plain files), so the
 # amd64 and arm64 images share it and only the small server stage differs.
@@ -15,7 +16,11 @@ RUN npm ci --no-audit --no-fund
 ENV PUBLIC_TB_SELFHOST=1
 # The source is public: self-hosted copies link to it too (TOOL-161, TOOL-147).
 ENV PUBLIC_TB_REPO_PUBLIC=1
-RUN npm run build:selfhost
+# MODELS=0 (default): no models/ in the image; the AI tools download each model from TinyBench's
+# copy on the model hub when the person asks (#57). MODELS=1: every 'site' model is served by the container.
+ARG MODELS=0
+RUN if [ "$MODELS" = 1 ]; then export PUBLIC_TB_SITE_MODELS=1 TOOLS_NO_MODELS=0; \
+    else export PUBLIC_TB_SITE_MODELS=0 TOOLS_NO_MODELS=1; fi && npm run build:selfhost
 
 FROM joseluisq/static-web-server:2
 LABEL org.opencontainers.image.title="TinyBench.Tools" \

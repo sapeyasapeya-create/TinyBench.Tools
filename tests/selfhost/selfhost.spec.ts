@@ -38,3 +38,19 @@ test('works offline after the first visit (service worker)', async ({ page, cont
   await expect(page.locator('.tool-root textarea').nth(1)).toHaveValue('b2ZmbGluZQ==');
   await context.setOffline(false);
 });
+
+// Two images (#57): by default no models/ (the AI tools download them from the model hub when asked);
+// TB_SITE_MODELS=1 tests the -ai image, which serves them itself.
+test('AI models: served by the -ai image, downloaded on request in the default one', async ({ page, request, baseURL }) => {
+  const withModels = process.env.TB_SITE_MODELS === '1';
+  const tokenizer = await request.get('/models/tok-100k-v1/tokenizer.json');
+  expect(tokenizer.status()).toBe(withModels ? 200 : 404);
+  const outside: string[] = [];
+  const home = new URL(baseURL!).origin;
+  page.on('request', (r) => { if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== home) outside.push(r.url()); });
+  await openTool(page, 'token-counter');
+  const note = page.getByTestId('model-note').first();
+  await expect(note).toBeVisible();
+  await expect(note).toContainText(withModels ? new URL(baseURL!).host : 'huggingface.co');
+  expect(outside, 'no download until the person asks').toEqual([]);
+});

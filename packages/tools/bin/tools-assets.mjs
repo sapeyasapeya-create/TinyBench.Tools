@@ -13,6 +13,8 @@
 //   <publicDir>/models/<id>/    the small AI models the site serves itself (decision TOOL-139),
 //                               fetched once at their pinned revision, SHA-256 checked, cached
 // Usage: tools-assets [publicDir]   (default: ./public). Serve them under configureTools({ assetBase }).
+// TOOLS_NO_MODELS=1 leaves out models/ (a smaller build, #57); set configureTools({ siteModels: false })
+// there, so the tools download those models from the model hub instead, when asked.
 // Add the copied paths to .gitignore: vendor/, models/ and qpdf-worker.js.
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -69,7 +71,8 @@ await cp(new URL('../assets/LIBRAW-NOTICE.txt', import.meta.url), resolve(libraw
 const { models } = await import('../src/lib/ai-catalog.js');
 const cache = resolve(process.env.TOOLS_MODELS_CACHE ?? 'node_modules/.cache/tools-models');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
-for (const m of models.filter((x) => x.source === 'site')) {
+const withModels = process.env.TOOLS_NO_MODELS !== '1';
+for (const m of withModels ? models.filter((x) => x.source === 'site') : []) {
   for (const f of m.files) {
     const cached = resolve(cache, f.sha256);
     if (!existsSync(cached)) {
@@ -107,4 +110,4 @@ for (const m of models.filter((x) => x.source === 'site')) {
 process.env.TOOLS_FONTS_OUT = resolve(vendor, 'fonts');
 await import('../scripts/build-pdf-fonts.mjs');
 
-console.log(`tools-assets: copied pdfjs, qpdf, fonts, the AI runtime and ${models.filter((x) => x.source === 'site').length} AI models to ${publicDir}`);
+console.log(`tools-assets: copied pdfjs, qpdf, fonts, the AI runtime and ${withModels ? models.filter((x) => x.source === 'site').length : 'no'} AI models to ${publicDir}`);

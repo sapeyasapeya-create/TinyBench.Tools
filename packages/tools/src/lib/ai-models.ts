@@ -9,7 +9,7 @@
 // Storage: the Origin Private File System, under ai-models/<id>/. Each model folder holds its
 // files plus meta.json, written only once every file is complete and verified. A folder
 // without meta.json is a partial download that can resume.
-import { assetUrl } from '../config';
+import { assetUrl, toolsConfig } from '../config';
 import { models as builtIn } from './ai-catalog.js';
 
 export interface ModelFile {
@@ -55,7 +55,10 @@ export interface ModelSpec {
   mirror?: { repo: string; revision: string };
 }
 
-/** The model-hosting service. Only reached for 'hub' models, and only after the user asks. */
+/**
+ * The model-hosting service. Only reached for 'hub' models (and 'site' models in a build that
+ * doesn't serve them, see `siteModels`), and only after the user asks.
+ */
 export const HUB = 'https://huggingface.co';
 
 const catalog = new Map<string, ModelSpec>(builtIn.map((m) => [m.id, m]));
@@ -69,14 +72,18 @@ export const modelSpec = (id: string) => catalog.get(id);
 
 export const modelBytes = (m: ModelSpec) => m.files.reduce((n, f) => n + f.bytes, 0);
 
+/** Whether this site serves the model itself: a 'site' model in a build that includes them (#57). */
+export const servedBySite = (m: ModelSpec) => m.source === 'site' && toolsConfig().siteModels;
+
 export function fileUrl(m: ModelSpec, f: ModelFile): string {
-  if (m.source === 'site') return assetUrl(`models/${m.id}/${f.path}`);
+  if (servedBySite(m)) return assetUrl(`models/${m.id}/${f.path}`);
+  if (m.from === 'github') return `https://raw.githubusercontent.com/${m.repo}/${m.revision}/${f.path}`;
   return `${HUB}/${m.repo}/resolve/${m.revision}/${f.path}`;
 }
 
-/** Where a browser fetches a file from, in order: for 'hub' models TinyBench's copy (if any), then the original. */
+/** Where a browser fetches a file from, in order: unless the site serves it, TinyBench's copy (if any), then the original. */
 export function fileUrls(m: ModelSpec, f: ModelFile): string[] {
-  const own = m.mirror && m.source === 'hub' ? [`${HUB}/${m.mirror.repo}/resolve/${m.mirror.revision}/${f.path}`] : [];
+  const own = m.mirror && !servedBySite(m) ? [`${HUB}/${m.mirror.repo}/resolve/${m.mirror.revision}/${f.path}`] : [];
   return [...own, fileUrl(m, f)];
 }
 
@@ -87,7 +94,7 @@ export function fileUrls(m: ModelSpec, f: ModelFile): string[] {
 export function modelSource(m: ModelSpec): { name: string; license: string; version: string; url: string; copyUrl?: string } | null {
   if (!m.repo || !m.revision) return null;
   const url = m.from === 'github' ? `https://github.com/${m.repo}/tree/${m.revision}` : `${HUB}/${m.repo}/tree/${m.revision}`;
-  const copyUrl = m.mirror && m.source === 'hub' ? `${HUB}/${m.mirror.repo}/tree/${m.mirror.revision}` : undefined;
+  const copyUrl = m.mirror && !servedBySite(m) ? `${HUB}/${m.mirror.repo}/tree/${m.mirror.revision}` : undefined;
   return { name: m.repo, license: m.license, version: m.revision.slice(0, 7), url, ...(copyUrl ? { copyUrl } : {}) };
 }
 

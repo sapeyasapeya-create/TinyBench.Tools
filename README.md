@@ -74,13 +74,18 @@
 
 ## 🏠 Self-host
 
-The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. About 33 MB, for amd64 and arm64.
+The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. It comes in two versions, both for amd64 and arm64 (sizes are the download):
+
+| Image | Size | AI models |
+|---|---|---|
+| `ghcr.io/techeretic/tinybench` (default) | about 42 MB | Not included. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. |
+| `ghcr.io/techeretic/tinybench:latest-ai` | about 195 MB | Included and served by the container, so AI tools never reach another site. |
 
 ```sh
 docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
 ```
 
-Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .`
+Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .` (add `--build-arg MODELS=1` to include the models).
 
 **On Unraid:** search for **TinyBench** in the Apps tab. The template is in [techeretic/tinybench-unraid](https://github.com/techeretic/tinybench-unraid).
 
@@ -91,8 +96,8 @@ Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.ym
 
 - **Offline:** the offline service worker, like the AI tools' model storage, needs `localhost` or HTTPS (see above).
 - **Server:** [static-web-server](https://static-web-server.net) with the settings in `docker/sws.toml`: correct types for `.wasm` and workers, long caching for hashed files, `no-cache` for everything else. No tool needs cross-origin isolation headers.
-- **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`. Pull and restart to update. To stay on one version, use its tag, like `ghcr.io/techeretic/tinybench:1.0.0`; [Releases](https://github.com/techeretic/TinyBench.Tools/releases) lists them.
-- CI (`.github/workflows/docker.yml`) builds the image, starts it and runs the browser tests against it before publishing.
+- **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`, and with the models as `X.Y.Z-ai`, `X.Y-ai` and `latest-ai` (starting with the release after 1.1.0; 1.1.0 and earlier all include the models). Pull and restart to update. To stay on one version, use its tag, like `ghcr.io/techeretic/tinybench:1.0.0`; [Releases](https://github.com/techeretic/TinyBench.Tools/releases) lists them.
+- CI (`.github/workflows/docker.yml`) builds both images, starts each and runs the browser tests against it before publishing.
 
 </details>
 
