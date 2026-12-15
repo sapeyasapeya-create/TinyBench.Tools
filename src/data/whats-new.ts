@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-15T00:28:00Z',
+    title: 'A smaller self-host image',
+    href: '/self-host/',
+    text: 'The Docker image is now about a 42 MB download: the AI tools download their models the first time you choose to. To have the container serve every model itself, use the latest-ai image (about 195 MB).',
+  },
+  {
     date: '2026-12-14T08:40:00Z',
     title: 'Flows: run several steps on many photos at once',
     href: '/flows/',

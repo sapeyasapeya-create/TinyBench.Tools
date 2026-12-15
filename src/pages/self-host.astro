@@ -20,7 +20,7 @@ const IMAGE = 'ghcr.io/techeretic/tinybench';
     <pre class="tb-code"><code>docker compose up -d</code></pre>
 
     <h2 class="tb-display sm" id="ai">AI models</h2>
-    <p>The default image leaves out the AI models. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. To have the container serve every model itself, so the AI tools never reach another site, use <code>{IMAGE}:latest-ai</code> instead: about a 195 MB download.</p>
+    <p>The default image leaves out the AI models. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. To have the container serve every model itself, so the AI tools never reach another site, use <code>{IMAGE}:latest-ai</code> instead: about a 195 MB download. Use it if the browsers you open TinyBench in can't reach the internet.</p>
 
     <h2 class="tb-display sm" id="https">From other devices, use HTTPS</h2>
     <p>Browsers allow the AI tools (they save models on the device) and offline use only on <code>https://</code> or <code>localhost</code>. At a plain <code>http://</code> network address, like <code>http://192.168.1.20:8080</code>, the other tools work but the AI tools won't run. Put the container behind your HTTPS reverse proxy; any domain or port works.</p>
