@@ -34,7 +34,8 @@ export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
   integrations: [react(), thirdParty(), sitemap({
-      filter: (page) => !page.includes('/og/') && !page.endsWith('.xml') && !!pages.add(page),
+      // Settings is noindex, so it isn't listed either.
+      filter: (page) => !page.includes('/og/') && !page.endsWith('/settings/') && !page.endsWith('.xml') && !!pages.add(page),
       // Last-changed dates from git (TOOL-150).
       serialize(item) {
         const d = lastmod.get(item.url);

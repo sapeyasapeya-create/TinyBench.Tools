@@ -55,3 +55,9 @@ test('search finds tools by Spanish words', async ({ page }) => {
   await page.keyboard.type('juntar pdf');
   await expect(page.getByRole('option').first()).toContainText('Unir PDF');
 });
+
+test('pages that tell search engines to stay away are not in the sitemap', () => {
+  const listed = [...readFileSync('dist-langs/sitemap-0.xml', 'utf8').matchAll(/<loc>https:\/\/tinybench\.tools([^<]*)<\/loc>/g)].map((m) => m[1]);
+  expect(listed.length).toBeGreaterThan(200);
+  expect(listed.filter((p) => readFileSync(`dist-langs${p}index.html`, 'utf8').includes('content="noindex"'))).toEqual([]);
+});
