@@ -147,7 +147,7 @@
         "Pulsa «Comprimir PDF», compara los tamaños y descarga el resultado."
       ],
       "about": [
-        "Esta herramienta reduce un PDF para que no supere el límite de un correo o de un formulario. Elige uno de los cuatro niveles y compara el nuevo tamaño con el original antes de descargarlo. Si el resultado no es más pequeño, la herramienta te lo dice y puedes quedarte con el original.",
+        "Esta herramienta te ayuda a reducir el tamaño de un archivo PDF para enviarlo por correo o subirlo a un formulario. Elige uno de los cuatro niveles y compara el nuevo tamaño con el original antes de descargarlo. Si el resultado no es más pequeño, la herramienta te lo dice y puedes quedarte con el original.",
         "Sin pérdida reescribe la estructura del archivo y lo conserva todo: el texto se puede seguir seleccionando, y los enlaces y los campos de formulario siguen funcionando. El ahorro suele ser pequeño. Equilibrado, Fuerte y Extremo convierten cada página en una imagen de 150, 110 o 72 DPI. Es lo que más reduce los documentos escaneados y los PDF con muchas fotos, pero el texto ya no se puede seleccionar y se quitan los enlaces y los campos de formulario. También puedes pasar las páginas a escala de grises para que el archivo sea aún más pequeño.",
         "Muchos sitios de compresión suben tu PDF a su servidor y te devuelven el resultado. Este hace todo el trabajo en tu navegador, así que el archivo nunca sale de tu dispositivo, y el contador de la página muestra 0 bytes subidos. Eso importa con documentos como recibos de sueldo, contratos y documentos de identidad escaneados."
       ],
@@ -169,8 +169,8 @@
       ]
     },
     "pdf-to-text": {
-      "name": "PDF a texto",
-      "summary": "Saca el texto de un PDF, página por página.",
+      "name": "Extraer texto de PDF",
+      "summary": "Pasa un PDF a texto, página por página.",
       "description": "Extrae la capa de texto de un PDF como texto sin formato, con marcas de página, listo para copiar o descargar. Funciona con PDF cuyo texto se puede seleccionar.",
       "keywords": [
         "pdf a texto",
@@ -187,7 +187,7 @@
         "Cópialo o descarga un archivo .txt."
       ],
       "about": [
-        "Esta herramienta saca el texto de un PDF, página por página y con marcas de página, para que puedas leerlo, buscar en él, copiarlo o guardarlo como archivo .txt. Es útil para citar un informe, reutilizar las palabras de un folleto o pasar un documento a otra herramienta.",
+        "Esta herramienta extrae el texto de un PDF e indica dónde empieza cada página. Puedes leerlo, buscar en él, copiarlo o guardarlo como archivo .txt. Es útil para citar un informe, reutilizar las palabras de un folleto o pasar un documento a otra herramienta.",
         "La mayoría de los PDF creados digitalmente tienen una capa de texto, y la herramienta la lee directamente. Los PDF escaneados son fotos de páginas, sin capa de texto. Cuando algunas páginas no tienen texto, la herramienta ofrece leerlas con reconocimiento de texto (OCR), en tu dispositivo. Elige el idioma del documento. Sus datos de reconocimiento se descargan una sola vez, al usar ese idioma por primera vez. Ocupan entre unos 0,4 y 8 MB, según cuál de los 35 idiomas elijas. Después también puedes leer las páginas escaneadas sin conexión.",
         "Todo ocurre en tu navegador. Tu PDF nunca se sube, por eso sirve para documentos privados como extractos y cartas, y el contador de la página muestra 0 bytes enviados. El diseño se simplifica: el resultado es texto sin formato en orden de lectura, sin fuentes, columnas ni tablas."
       ],
@@ -229,7 +229,7 @@
         "Descarga los archivos comprimidos."
       ],
       "about": [
-        "Esta herramienta hace más pequeñas las imágenes JPEG, PNG y WebP, para un sitio web, un correo o un formulario con límite de tamaño. Suelta una imagen o muchas a la vez, mueve el control de calidad y pon un ancho o un alto máximo. Los nuevos tamaños aparecen junto a los originales antes de descargar.",
+        "Esta herramienta reduce el tamaño de los archivos JPEG, PNG y WebP para que puedas enviarlos por correo o subirlos a un sitio web o a un formulario con límite de tamaño. Suelta una imagen o muchas a la vez, mueve el control de calidad y pon un ancho o un alto máximo. Los nuevos tamaños aparecen junto a los originales antes de descargar.",
         "La calidad importa sobre todo en JPEG y WebP: entre el 70 y el 80 % la imagen suele verse igual que la original y ocupa mucho menos. PNG no pierde calidad, así que ese control no le afecta. Para ahorrar mucho, conviértelo a WebP o JPEG, o reduce sus dimensiones. Al volver a guardar una foto también se quitan sus datos ocultos (EXIF), como la cámara y el lugar donde se tomó.",
         "El trabajo se hace en tu navegador, así que tus fotos nunca se suben. Muchos sitios de compresión envían cada imagen a su servidor y la devuelven. Aquí el contador de la página muestra 0 bytes enviados, y puedes apagar el wifi y seguir."
       ],
@@ -286,7 +286,7 @@
       ]
     },
     "image-resizer": {
-      "name": "Cambiar el tamaño de imágenes",
+      "name": "Redimensionar imágenes",
       "summary": "Cambia el tamaño de imágenes en píxeles o en porcentaje, muchas a la vez.",
       "description": "Cambia el tamaño de una o muchas imágenes a unas dimensiones exactas en píxeles o a un porcentaje, sin perder la proporción. Descárgalas una por una o en un ZIP.",
       "keywords": [
@@ -306,7 +306,7 @@
         "Pulsa el botón «Redimensionar» que indica cuántas imágenes hay y descarga el resultado."
       ],
       "about": [
-        "Esta herramienta cambia el tamaño de una imagen o de muchas a la vez. Indica el ancho o el alto y la otra dimensión se ajustará para mantener la proporción. También puedes encajar las imágenes en un recuadro, ajustar la escala del 5 al 200 % o estirarlas hasta alcanzar las dimensiones exactas. Las imágenes pequeñas nunca se amplían, salvo que tú lo permitas.",
+        "Esta herramienta te permite cambiar el ancho y el alto de una o varias imágenes a la vez. Indica el ancho o el alto y la otra dimensión se ajustará para mantener la proporción. También puedes encajar las imágenes en un recuadro, ajustar la escala del 5 al 200 % o estirarlas hasta alcanzar las dimensiones exactas. Las imágenes pequeñas nunca se amplían, salvo que tú lo permitas.",
         "Puedes conservar el formato de cada imagen o guardarlas como JPEG, PNG o WebP, con un control de calidad para JPEG y WebP. Descarga las imágenes una por una o todas juntas en un ZIP. La herramienta gira las fotos según la etiqueta de orientación de cada una, y las copias se guardan sin datos ocultos como la ubicación.",
         "Todo ocurre en tu dispositivo. Las imágenes nunca se suben a un servidor, como hacen muchos sitios de este tipo, y el contador de la página muestra 0 bytes enviados. Las fotos grandes, como las de 20 megapíxeles de un teléfono, también funcionan. En un teléfono antiguo, muchas a la vez pueden tardar un poco."
       ],
@@ -342,7 +342,7 @@
         "Copia el resultado. Los errores muestran la línea y la columna."
       ],
       "about": [
-        "Esta herramienta hace legible el JSON. Pégalo y queda con una sangría de 2 espacios, 4 espacios o tabulaciones, o minificado en una sola línea. Revisa el JSON mientras escribes: cuando algo está mal, te dice qué y dónde, con la línea y la columna, para que encuentres la coma o la comilla que falta.",
+        "Esta herramienta te permite dar formato a un documento JSON o reducirlo a una sola línea. Pégalo y queda con una sangría de 2 espacios, 4 espacios o tabulaciones, o minificado en una sola línea. Revisa el JSON mientras escribes: cuando algo está mal, te dice qué y dónde, con la línea y la columna, para que encuentres la coma o la comilla que falta.",
         "Ordenar claves pone en orden alfabético las claves de cada objeto, y así es más fácil comparar dos versiones. Cuando el JSON es válido puedes copiar el resultado o enviarlo a JSON Schema Validator para comprobarlo con un esquema. La entrada sigue el JSON estándar: los comentarios y las comas al final son errores, como en la mayoría de los programas que lo leen.",
         "Las respuestas de API y los archivos de configuración suelen contener tokens, claves y datos personales. Muchos formateadores en línea envían a su servidor lo que pegas. Este le da formato en tu navegador, así que nada de lo que pegas sale de tu dispositivo, y el contador de la página muestra 0 bytes enviados."
       ],
@@ -379,7 +379,7 @@
         "Copia el resultado."
       ],
       "about": [
-        "Esta herramienta convierte texto a Base64 y al revés. Base64 escribe cualquier dato solo con letras, cifras y unos pocos símbolos, para que pueda viajar por correo, en URL, en JSON y en cabeceras HTTP. Aparece en las URL de datos, en las cabeceras de autenticación básica y en las partes de un JWT.",
+        "Esta herramienta codifica texto en Base64 y decodifica cadenas en Base64 para recuperar el texto original. Base64 escribe cualquier dato solo con letras, cifras y unos pocos símbolos, para que pueda viajar por correo, en URL, en JSON y en cabeceras HTTP. Aparece en las URL de datos, en las cabeceras de autenticación básica y en las partes de un JWT.",
         "El texto se codifica primero como UTF-8, así que los acentos, las escrituras no latinas y los emojis se conservan a la ida y a la vuelta, algo que la función btoa del navegador no puede hacer. Activa Apto para URL para usar - y _ en lugar de + y /, y para quitar el relleno =, como hacen las URL y los JWT. Al decodificar se aceptan los dos tipos, con relleno o sin él, y la herramienta te avisa si la entrada no es Base64 válido o no da como resultado un texto.",
         "Base64 es una codificación, no un cifrado: cualquiera puede decodificarlo, así que no oculta nada. Si necesitas proteger un texto, usa Encrypt / Decrypt. Lo que pegas se queda en tu navegador y nunca se envía a un servidor. El contador de la página muestra 0 bytes enviados."
       ],
@@ -414,7 +414,7 @@
         "Copia la contraseña."
       ],
       "about": [
-        "Este generador crea contraseñas y frases de contraseña aleatorias y fuertes. Para una contraseña, elige una longitud de 6 a 128 caracteres y los tipos que quieres usar: minúsculas, mayúsculas, cifras y símbolos. Cada tipo que elijas aparece al menos una vez, y puedes dejar fuera los caracteres que se parecen, como I, l, 1, O y 0. Una frase de contraseña se compone de entre 3 y 12 palabras cortas y comunes en inglés, unidas por un separador. Así es más fácil escribirla y recordarla.",
+        "Esta herramienta genera contraseñas aleatorias o frases de contraseña con palabras elegidas al azar. Para una contraseña, elige una longitud de 6 a 128 caracteres y los tipos que quieres usar: minúsculas, mayúsculas, cifras y símbolos. Cada tipo que elijas aparece al menos una vez, y puedes dejar fuera los caracteres que se parecen, como I, l, 1, O y 0. Una frase de contraseña se compone de entre 3 y 12 palabras cortas y comunes en inglés, unidas por un separador. Así es más fácil escribirla y recordarla.",
         "El medidor de fortaleza muestra la entropía en bits, calculada con la longitud y el conjunto de caracteres o palabras. Cada palabra suma 8 bits. Como orientación, para una cuenta en línea, una contraseña se considera fuerte a partir de 64 bits y muy fuerte a partir de 100 bits. La contraseña inicial, de 20 caracteres, tiene unos 130 bits.",
         "Las contraseñas salen del generador aleatorio criptográfico de tu navegador, la misma fuente que se usa para las claves de cifrado, y no de una secuencia predecible. Se crean en tu dispositivo y nunca se envían a ninguna parte ni se guardan, como muestra el contador de la página. Guarda la contraseña en un gestor de contraseñas antes de cerrar la página."
       ],
@@ -455,7 +455,7 @@
         "Descarga el PNG o el SVG."
       ],
       "about": [
-        "Este generador crea un código QR para un enlace, un texto cualquiera o una red wifi. Para el wifi, escribe el nombre de la red, elige el tipo de seguridad e introduce la contraseña. Los teléfonos que escaneen el código podrán conectarse sin que tengas que escribir nada. Elige los colores, el tamaño del PNG de 128 a 2048 píxeles y el nivel de corrección de errores, y descarga un PNG o un SVG.",
+        "Este generador crea un código QR para un enlace, un texto o una red wifi. Para el wifi, escribe el nombre de la red, elige el tipo de seguridad e introduce la contraseña. Los teléfonos que escaneen el código podrán conectarse sin que tengas que escribir nada. Elige los colores, el tamaño del PNG de 128 a 2048 píxeles y el nivel de corrección de errores, y descarga un PNG o un SVG.",
         "Con más corrección de errores, el código se sigue leyendo aunque una parte esté dañada, sucia o tapada por un logotipo, a cambio de un dibujo más denso. Media sirve para casi todo. Elige Alta para impresos que se puedan rozar. Usa SVG para imprimir y para carteles, porque se ve nítido a cualquier tamaño. Deja un buen contraste entre los colores, con el oscuro sobre un fondo claro, para que cualquier teléfono pueda leerlo.",
         "Los códigos son estáticos: lo que escribes queda guardado en el propio dibujo. No hay redirecciones a través de servidores de terceros, así que los códigos nunca caducan, no se pueden desactivar y nadie hace un seguimiento de quién los escanea. La contraseña de tu wifi y tus enlaces se quedan en tu dispositivo mientras creas el código. No se sube nada, como muestra el contador de la página."
       ],

@@ -5,7 +5,7 @@
 /** @type {import('./languages').Language[]} */
 export const LANGUAGES = [
   { code: 'en', name: 'English', live: true },
-  { code: 'es', name: 'Español', live: false },
+  { code: 'es', name: 'Español', live: true },
   { code: 'pt-BR', name: 'Português (Brasil)', live: false },
   { code: 'fr', name: 'Français', live: false },
   { code: 'de', name: 'Deutsch', live: false },
