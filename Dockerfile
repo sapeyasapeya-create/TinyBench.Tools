@@ -29,5 +29,8 @@ LABEL org.opencontainers.image.title="TinyBench.Tools" \
       org.opencontainers.image.source="https://github.com/techeretic/TinyBench.Tools"
 ENV SERVER_CONFIG_FILE=/etc/sws.toml
 COPY docker/sws.toml /etc/sws.toml
+# For health checks: one static binary, so the image still has no shell. No HEALTHCHECK here,
+# because without a shell it can't follow SERVER_PORT; compose files and app catalogs set their own.
+COPY --from=busybox:stable-musl /bin/wget /bin/wget
 COPY --from=build /src/dist /public
 EXPOSE 80

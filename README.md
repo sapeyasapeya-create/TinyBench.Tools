@@ -97,6 +97,7 @@ Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.ym
 - **Offline:** the offline service worker, like the AI tools' model storage, needs `localhost` or HTTPS (see above).
 - **Server:** [static-web-server](https://static-web-server.net) with the settings in `docker/sws.toml`: correct types for `.wasm` and workers, long caching for hashed files, `no-cache` for everything else. No tool needs cross-origin isolation headers.
 - **Port:** the server listens on port 80 inside the container. To change that, set `SERVER_PORT`, for example `-e SERVER_PORT=8080 -p 8080:8080` (from 1.1.2).
+- **Health check:** the image has no shell, but it includes `wget` for this (from 1.1.2): `["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:80/"]`. If you set `SERVER_PORT`, use that port.
 - **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`, and with the models as `X.Y.Z-ai`, `X.Y-ai` and `latest-ai` (starting with 1.1.1; 1.1.0 and earlier all include the models). Pull and restart to update. To stay on one version, use its tag, like `ghcr.io/techeretic/tinybench:1.0.0`; [Releases](https://github.com/techeretic/TinyBench.Tools/releases) lists them.
 - CI (`.github/workflows/docker.yml`) builds both images, starts each and runs the browser tests against it before publishing.
 
