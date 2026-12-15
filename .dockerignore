@@ -2,6 +2,7 @@
 # "New" badges and the What's new launch count.
 **/node_modules
 dist
+dist-langs
 .astro
 test-results
 playwright-report

@@ -1,0 +1,39 @@
+---
+// "This page is also available in Español": shown when the browser, or an earlier choice, prefers a
+// language that has this page. Never a redirect (docs/i18n.md). Each offer is in its own language.
+import { toolsConfig } from '@pshetye/tools/config';
+import { inLanguage, split, versionsOf } from '../lib/languages';
+import { t } from '../../design-system/components/text';
+const { language } = toolsConfig();
+const others = versionsOf(split(Astro.url.pathname).path).filter((v) => v.same && v.code !== language);
+const offers = others.map((v) => inLanguage(v.code, () => ({
+  ...v, label: t('language'), text: t('offer', { language: v.name }), open: t('offerOpen', { language: v.name }), close: t('offerClose'),
+})));
+---
+{offers.map((o) => (
+  <section class="tb-offer" lang={o.code} data-offer={o.code} aria-label={o.label} hidden>
+    <p>{o.text}</p>
+    <a class="btn" href={o.href} hreflang={o.code} data-lang-choice={o.code}>{o.open}</a>
+    <button type="button" class="btn ghost" data-offer-close>{o.close}</button>
+  </section>
+))}
+{offers.length > 0 && (
+  <script>
+    import { LANGUAGE } from '../../design-system/components/personal';
+    import { preferred } from '../lib/lang-match';
+    const here = document.documentElement.lang;
+    const offers = [...document.querySelectorAll<HTMLElement>('[data-offer]')];
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(LANGUAGE); } catch { /* blocked */ }
+    const want = preferred(saved ? [saved] : navigator.languages, [here, ...offers.map((o) => o.dataset.offer!)]);
+    const offer = offers.find((o) => o.dataset.offer === want);
+    if (offer) {
+      offer.hidden = false;
+      // Staying is a choice too: it isn't offered again.
+      offer.querySelector('[data-offer-close]')!.addEventListener('click', () => {
+        offer.hidden = true;
+        try { localStorage.setItem(LANGUAGE, here); } catch { /* blocked */ }
+      });
+    }
+  </script>
+)}

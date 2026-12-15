@@ -24,7 +24,14 @@ type Args<M> = keyof Values<M> extends never ? [] : [values: Values<M>];
 type Plain<C> = { [K in keyof C & string]: [Tags<Text<C[K]>>] extends [never] ? K : never }[keyof C & string];
 type Rich<C> = Exclude<keyof C & string, Plain<C>>;
 
+/** A piece of a message: plain text, or the text inside a tag. */
+export interface Part { tag?: string; text: string }
+
 export interface Translate<C extends Catalog> {
+  /** Not there at run time: lets helpers infer the messages. */
+  readonly catalog?: C;
+  /** Any message as pieces, for renderers of their own (the site's html()). */
+  parts(key: keyof C & string, values?: Record<string, string | number>): Part[];
   <K extends Plain<C>>(key: K, ...values: Args<C[K]>): string;
   /** A message with tags in it: each tag's text goes through the function of the same name. */
   rich<K extends Rich<C>>(key: K, tags: Record<Tags<Text<C[K]>>, (text: string) => ReactNode>, ...values: Args<C[K]>): ReactNode;
@@ -62,13 +69,15 @@ export function messages<const C extends Catalog>(id: string, en: C): Translate<
     return typeof m === 'string' ? m : m[plural(own ? lang() : 'en', v.n as number)] ?? m.other;
   };
   const t = (key: string, v: Given = {}) => fill(pick(key, v), v);
-  const rich = (key: string, tags: Record<string, (text: string) => ReactNode>, v: Given = {}) =>
-    // Split before filling in values, so a value (a file name, say) is never read as a tag.
-    createElement(Fragment, null, ...pick(key, v).split(/(<\w+>.*?<\/\w+>)/).map((part) => {
+  // Split before filling in values, so a value (a file name, say) is never read as a tag.
+  const parts = (key: string, v: Given = {}): Part[] =>
+    pick(key, v).split(/(<\w+>.*?<\/\w+>)/).filter(Boolean).map((part) => {
       const m = /^<(\w+)>(.*)<\/\1>$/.exec(part);
-      return m && tags[m[1]] ? tags[m[1]](fill(m[2], v)) : fill(part, v);
-    }));
-  return Object.assign(t, { rich }) as unknown as Translate<C>;
+      return m ? { tag: m[1], text: fill(m[2], v) } : { text: fill(part, v) };
+    });
+  const rich = (key: string, tags: Record<string, (text: string) => ReactNode>, v?: Given) =>
+    createElement(Fragment, null, ...parts(key, v).map((p) => (p.tag && tags[p.tag] ? tags[p.tag](p.text) : p.text)));
+  return Object.assign(t, { rich, parts }) as unknown as Translate<C>;
 }
 
 // ---------- Numbers, dates and lists ----------

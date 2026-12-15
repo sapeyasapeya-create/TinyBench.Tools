@@ -91,14 +91,18 @@
   }
 
   // Every [data-tb-sent] shows the count; every [data-tb-online] shows the connection.
-  const fmt = (n) => (n < 1000 ? `${n} ${n === 1 ? 'byte' : 'bytes'}` : n < 1e6 ? `${(n / 1e3).toFixed(1)} KB` : `${(n / 1e6).toFixed(1)} MB`);
+  // In the page's language, if it isn't English (src/i18n/en/scripts.ts, #tb-page).
+  const own = JSON.parse(document.getElementById('tb-page')?.textContent || '{}').messages?.scripts ?? {};
+  const s = (key, english) => own[key] ?? english;
+  const one = (n) => n.toLocaleString(document.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false });
+  const fmt = (n) => (n < 1000 ? `${n} ${n === 1 ? s('bytesOne', 'byte') : s('bytesOther', 'bytes')}` : n < 1e6 ? `${one(n / 1e3)} KB` : `${one(n / 1e6)} MB`);
   const paint = () => {
     document.querySelectorAll('[data-tb-sent]').forEach((el) => {
       el.textContent = fmt(state.bytes);
       el.closest('[data-tb-meter]')?.toggleAttribute('data-sent', state.bytes > 0);
     });
     document.querySelectorAll('[data-tb-online]').forEach((el) => {
-      el.textContent = navigator.onLine ? 'Online' : 'Offline, still working';
+      el.textContent = navigator.onLine ? s('online', 'Online') : s('offline', 'Offline, still working');
       el.closest('[data-tb-meter]')?.toggleAttribute('data-offline', !navigator.onLine);
     });
   };

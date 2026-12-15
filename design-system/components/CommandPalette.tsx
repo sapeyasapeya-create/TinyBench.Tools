@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { tools, categoryById, type ToolMeta } from '@pshetye/tools';
 import { toolHref, POPULAR } from './links';
 import { getRecent } from './personal';
+import { t as say } from './text';
 
 /** Rank tools for a query: name prefix > name contains > keyword > summary. Empty query = popular first. */
 export function searchTools(q: string, popular: string[] = []): ToolMeta[] {
@@ -56,11 +57,11 @@ export default function CommandPalette({ href = toolHref, popular = POPULAR, req
   };
 
   return (
-    <dialog ref={ref} className="tb-palette" aria-label="Search tools" onClick={(e) => e.target === ref.current && ref.current?.close()}>
+    <dialog ref={ref} className="tb-palette" aria-label={say('searchTools')} onClick={(e) => e.target === ref.current && ref.current?.close()}>
       <div className="tb-palette-input">
-        <label htmlFor="tb-q" className="tb-eyebrow">Find</label>
+        <label htmlFor="tb-q" className="tb-eyebrow">{say('find')}</label>
         <input id="tb-q" autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onInputKey}
-          placeholder="What do you need to do?" role="combobox" aria-expanded="true" aria-controls="tb-results"
+          placeholder={say('searchHint')} role="combobox" aria-expanded="true" aria-controls="tb-results"
           aria-activedescendant={results[sel] ? `tb-r-${results[sel].slug}` : undefined} autoComplete="off" spellCheck={false} />
         <span className="kbd">esc</span>
       </div>
@@ -75,17 +76,17 @@ export default function CommandPalette({ href = toolHref, popular = POPULAR, req
         ))}
         {!results.length && (
           <li className="tb-palette-item">
-            <span>No tool matches “{q}”.{request && <> <a href={request.url} target="_blank" rel="noopener noreferrer" data-testid="request-tool">Request a tool</a><small>{request.note}</small></>}</span>
+            <span>{say('noMatch', { q })}{request && <> <a href={request.url} target="_blank" rel="noopener noreferrer" data-testid="request-tool">{say('requestTool')}</a><small>{request.note}</small></>}</span>
           </li>
         )}
       </ul>
-      <div className="tb-palette-foot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span><span>/ or ⌘K opens this</span></div>
+      <div className="tb-palette-foot"><span>{say('keyMove')}</span><span>{say('keyOpen')}</span><span>{say('keyClose')}</span><span>{say('keySearch')}</span></div>
     </dialog>
   );
 }
 
 /** A button that opens the palette (header or side panel). */
-export function SearchButton({ label = 'Find a tool' }: { label?: string }) {
+export function SearchButton({ label = say('findTool') }: { label?: string }) {
   return (
     <button type="button" className="tb-search" onClick={() => window.dispatchEvent(new Event('tb:search'))}>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>

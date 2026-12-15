@@ -3,12 +3,15 @@
  * Every key TinyBench writes starts with "tb-"; the library's tools keep their own data
  * under "pa:" keys. Changes fire a "tb:storage" event so open components can refresh.
  */
+import { t } from './text';
+
 const FAV = 'tb-favorites';
 const RECENT = 'tb-recent';
 const REMEMBER = 'tb-remember-recent'; // 'off' turns history off
 export const SCHEME = 'tb-scheme';
+export const LANGUAGE = 'tb-lang'; // the language picked or kept: LanguagePicker.astro, LanguageOffer.astro
 const MAX_RECENT = 8;
-const CORE = new Set([FAV, RECENT, REMEMBER, SCHEME]);
+const CORE = new Set([FAV, RECENT, REMEMBER, SCHEME, LANGUAGE]);
 
 const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k: string, v: string | null) => {
@@ -65,9 +68,9 @@ export function exportData(): Backup {
 /** Restores a backup made by exportData. Returns how many entries were written. */
 export function importData(json: unknown): number {
   const b = json as Partial<Backup> | null;
-  if (b?.app !== 'TinyBench.Tools' || !b.data || typeof b.data !== 'object') throw new Error('This file is not a TinyBench.Tools backup.');
+  if (b?.app !== 'TinyBench.Tools' || !b.data || typeof b.data !== 'object') throw new Error(t('backupWrong'));
   const entries = Object.entries(b.data).filter(([k, v]) => ours(k) && typeof v === 'string' && v.length < 2_000_000);
-  for (const [k, v] of entries) { try { localStorage.setItem(k, v as string); } catch { throw new Error('This browser is out of storage space.'); } }
+  for (const [k, v] of entries) { try { localStorage.setItem(k, v as string); } catch { throw new Error(t('backupFull')); } }
   window.dispatchEvent(new Event('tb:storage'));
   return entries.length;
 }

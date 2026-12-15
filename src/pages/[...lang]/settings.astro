@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Settings from '../../components/Settings';
+import { toolsConfig } from '@pshetye/tools/config';
+import { messages } from '@pshetye/tools/i18n';
+import { versions, versionsOf } from '../../lib/languages';
+import en from '../../i18n/en/settings';
+export const getStaticPaths = () => versions('/settings/');
+const t = messages('settings', en);
+const { language } = toolsConfig();
+const all = versionsOf('/settings/').map(({ code, name, href }) => ({ code, name, href, current: code === language }));
+const languages = all.length > 1 ? all : undefined;
+---
+<Base title={t('title')} description={t('description')} messages={['settings']} noindex>
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">{t('heading')}</h1>
+    <p class="tb-lead">{t('lead')}</p>
+    <Settings client:only="react" languages={languages}>
+      <p slot="fallback" class="tool-loading tb-fill-screen">{t('loading')}</p>
+    </Settings>
+  </main>
+  <Footer />
+</Base>

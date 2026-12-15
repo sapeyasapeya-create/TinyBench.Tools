@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { SELF_HOSTED, SITE_MODELS } from '../../lib/build';
+import { tools } from '@pshetye/tools/registry';
+import { toolPath } from '../../../design-system/components/links';
+import { toolsConfig } from '@pshetye/tools/config';
+import { messages } from '@pshetye/tools/i18n';
+import { languages, versions } from '../../lib/languages';
+import { anchor, html, listHtml } from '../../lib/text';
+import en from '../../i18n/en/privacy';
+
+export const getStaticPaths = () => versions('/privacy/');
+const t = messages('privacy', en);
+const { language } = toolsConfig();
+// Tools that send requests to an address the user enters (#16): flagged `network` in the registry.
+const netTools = tools.filter((x) => x.network);
+const links = {
+  credits: '/credits/#models', analytics: '#analytics', settings: '/settings/',
+  cloudflare: { href: 'https://www.cloudflare.com/web-analytics/', target: '_blank', rel: 'noopener noreferrer' },
+};
+const models = !SITE_MODELS ? 'modelsHub' : SELF_HOSTED ? 'modelsServer' : 'modelsSite';
+---
+<Base title={t('title')} description={t('description')}>
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">{t('heading')}</h1>
+    {language !== 'en' && <p data-testid="english-counts" set:html={html(t, 'englishCounts', { links: { english: { href: '/privacy/', hreflang: 'en' } } })} />}
+    <p class="tb-lead" set:html={html(t, 'lead')} />
+    <p>{t('proof', { n: netTools.length })}</p>
+
+    <h2 class="tb-display sm" id="network">{t('network')}</h2>
+    <p>{t('networkLead')}</p>
+    <ul data-testid="network-tools">
+      <li set:html={html(t, 'networkTools', { raw: { tools: listHtml(netTools.map((x) => anchor(toolPath(x.slug), x.name))) } })} />
+      <li set:html={html(t, models, { links })} />
+      <li>{t('counter')}</li>
+      <li set:html={html(t, SELF_HOSTED ? 'visitsSelfHosted' : 'visits', { links })} />
+    </ul>
+    <h2 class="tb-display sm">{t('hosting')}</h2>
+    <p>{SELF_HOSTED ? t('hostingSelfHosted') : t('hostingText')}</p>
+    <h2 class="tb-display sm" id="analytics">{t('analytics')}</h2>
+    <p set:html={html(t, SELF_HOSTED ? 'analyticsSelfHosted' : 'analyticsText', { links })} />
+    <h2 class="tb-display sm" id="your-data">{t('kept')}</h2>
+    <ul>
+      <li>{languages.length > 1 ? t('keptChoicesLanguage') : t('keptChoices')}</li>
+      <li>{t('keptWork')}</li>
+      <li>{t('keptFile')}</li>
+      <li>{t('keptModels')}</li>
+      <li>{t('keptSite')}</li>
+    </ul>
+    <p set:html={html(t, 'manage', { links })} />
+    <p class="row"><button class="btn" id="erase" type="button">{t('erase')}</button> <span id="erased" class="ok" hidden>{t('erased')}</span></p>
+  </main>
+  <Footer />
+  <script>
+    import { clearKeptFiles } from '@pshetye/tools/lib/handoff';
+    import { clearModels } from '@pshetye/tools/lib/ai-models';
+    document.getElementById('erase')!.addEventListener('click', async () => {
+      await clearKeptFiles();
+      await clearModels();
+      Object.keys(localStorage).filter((k) => k.startsWith('pa:') || k.startsWith('tb-')).forEach((k) => localStorage.removeItem(k));
+      if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);
+      document.getElementById('erased')!.hidden = false;
+    });
+  </script>
+</Base>

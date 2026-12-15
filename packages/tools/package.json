@@ -26,6 +26,12 @@
       "default": "./src/flows/registry.js"
     },
     "./loaders": "./src/tools/loaders.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./i18n/languages.js": {
+      "types": "./src/i18n/languages.d.ts",
+      "default": "./src/i18n/languages.js"
+    },
+    "./i18n/test-language": "./src/i18n/test-language.ts",
     "./Tool": "./src/tools/Tool.tsx",
     "./components/*": "./src/components/*.tsx",
     "./lib/*": "./src/lib/*.ts",

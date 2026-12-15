@@ -1,0 +1,57 @@
+export default {
+  title: 'Settings · TinyBench.Tools',
+  description: 'Light or dark, favorites, history, offline copy and the data tools keep in this browser.',
+  heading: 'Settings',
+  lead: 'Everything here lives in this browser only. Nothing is synced or sent anywhere.',
+  loading: 'Loading settings…',
+  language: 'Language',
+
+  look: 'Look',
+  light: 'Light',
+  dark: 'Dark',
+  system: 'Match system',
+
+  favorites: 'Favorites',
+  clearFavorites: 'Clear favorites',
+  noFavorites: 'None yet. Press Favorite on any tool and it shows at the top of the side panel and on the home page.',
+
+  recent: 'Recently used',
+  remember: 'Remember the tools I open',
+  clearRecent: 'Clear history',
+  noRecent: 'Nothing yet.',
+
+  offline: 'Offline copy',
+  checking: 'Checking…',
+  offlineNone: 'Not set up in this browser yet. It\'s saved automatically after your first visit, then the tools work without a connection. AI tools and a few others also need a one-time download, the first time you use them.',
+  offlineAll: '<b>The whole site is saved for offline use.</b> The full copy is {size}.',
+  offlineSome: '<b>{have} of {total} files saved.</b> The full copy is {size}.',
+  offlineRest: 'Save the rest now',
+
+  data: 'Saved by tools',
+  what: 'What',
+  size: 'Size',
+  remove: 'Remove',
+  removeKey: 'Remove {key}',
+  noData: 'No tool has saved anything. Some do, for example a Markdown draft, invoice details or API requests, so they\'re there next time.',
+
+  models: 'Downloaded AI models',
+  model: 'Model',
+  version: 'version {version}',
+  delete: 'Delete',
+  deleteModel: 'Delete the {model}',
+  noModels: 'None. AI tools download their model the first time you use them, after you press Download, and keep it here so they work offline.',
+
+  backup: 'Back up and move',
+  backupText: 'Download your favorites, history and tool data as a file, and restore it in another browser.',
+  download: 'Download backup',
+  restore: 'Restore from a file',
+  restored: { one: 'Restored {n} item.', other: 'Restored {n} items.' },
+  notJson: 'That file is not valid JSON.',
+
+  erase: 'Erase everything',
+  eraseText: 'Removes favorites, history, tool data, downloaded AI models, your light or dark choice and the offline copy from this browser. Nothing else is affected: nothing was ever stored anywhere else.',
+  eraseAll: 'Erase all data',
+  eraseYes: 'Yes, erase it all',
+  cancel: 'Cancel',
+  erased: 'Everything this site stored in this browser is erased.',
+} as const;

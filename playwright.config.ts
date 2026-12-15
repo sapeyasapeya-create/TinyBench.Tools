@@ -5,6 +5,10 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = 4331;
 // TB_BASE_URL tests a running copy instead, e.g. the Docker image (TOOL-153).
 const EXTERNAL = process.env.TB_BASE_URL;
+// TB_LANGS=1 (npm run test:languages) builds the site with the test language into dist-langs/ and
+// tests that copy instead.
+const LANGS = process.env.TB_LANGS === '1';
+const LANGS_PORT = 4333;
 
 export default defineConfig({
   testDir: 'tests',
@@ -18,8 +22,11 @@ export default defineConfig({
   use: { baseURL: EXTERNAL ?? `http://localhost:${PORT}`, colorScheme: 'light', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   // Large test files for tests/top10 (TOOL-145), made once into tests/.fixtures/.
   globalSetup: './tests/top10/fixtures.ts',
-  projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 1000 } } },
+  projects: LANGS ? [
+    // No service worker: build-sw.mjs doesn't run on this build.
+    { name: 'languages', testDir: 'tests/languages', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 1000 }, baseURL: `http://localhost:${LANGS_PORT}`, serviceWorkers: 'block' } },
+  ] : [
+    { name: 'chromium', testIgnore: /languages\//, use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 1000 } } },
     // The top 10 tools in other browsers and on phones (TOOL-145). Not part of `npm test`, which
     // deploys run; `npm run test:browsers` runs them, and CI does so nightly (browsers.yml).
     { name: 'firefox', testMatch: /top10\/.*\.spec\.ts/, use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 1000 } } },
@@ -27,7 +34,12 @@ export default defineConfig({
     { name: 'iphone', testMatch: /top10\/.*\.spec\.ts/, use: { ...devices['iPhone 15'] } },
     { name: 'android', testMatch: /top10\/.*\.spec\.ts/, use: { ...devices['Pixel 7'] } },
   ],
-  webServer: EXTERNAL ? undefined : {
+  webServer: LANGS ? {
+    command: `npm run build:langs && npx astro preview --outDir dist-langs --port ${LANGS_PORT} --ignore-lock`,
+    url: `http://localhost:${LANGS_PORT}/`,
+    reuseExistingServer: false,
+    timeout: 600_000,
+  } : EXTERNAL ? undefined : {
     command: `npx astro preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,

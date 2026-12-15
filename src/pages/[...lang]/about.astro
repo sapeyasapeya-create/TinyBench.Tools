@@ -1,0 +1,73 @@
+---
+// About (TOOL-146): who built TinyBench, why, and how. English wording approved by the user 2026-12-08;
+// "Run it yourself" added for #15; network, code and "Why it's free" for #17; "free forever" for #18; "What's next" links the README roadmap (#26). "How it's built" rewritten for #14: TinyBench started as a test of the idea-to-app guide.
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { tools } from '@pshetye/tools/registry';
+import { messages } from '@pshetye/tools/i18n';
+import { GAMES_COUNT } from '../../lib/games';
+import { REPO_PUBLIC, REPO_URL, REQUEST_URL, SHOW_REQUEST } from '../../lib/repo';
+import { toolPath } from '../../../design-system/components/links';
+import { t as shell } from '../../../design-system/components/text';
+import { versions } from '../../lib/languages';
+import { anchor, html, listHtml } from '../../lib/text';
+import en from '../../i18n/en/about';
+
+export const getStaticPaths = () => versions('/about/');
+const t = messages('about', en);
+// Tools that send requests to an address the user enters (#16), named from the registry.
+const netTools = tools.filter((x) => x.network);
+const links = {
+  privacy: '/privacy/#network', credits: '/credits/',
+  guide: { href: 'https://prathamesh.dev/2026/12/07/idea-to-app-store-with-an-ai-agent/', 'data-testid': 'guide' },
+  blog: { href: 'https://prathamesh.dev', rel: 'me' },
+  selfhost: { href: '/self-host/', 'data-testid': 'about-selfhost' },
+  repo: { href: REPO_URL, 'data-testid': 'about-code' },
+  roadmap: { href: `${REPO_URL}#roadmap`, 'data-testid': 'about-roadmap' },
+  request: { href: REQUEST_URL, 'data-testid': 'request-tool' },
+};
+---
+<Base title={t('title')} description={t('description')}>
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">{t('heading')}</h1>
+    <p class="tb-lead">{t('lead')}</p>
+
+    <h2 class="tb-display sm">{t('why')}</h2>
+    <p>{t('whyText')}</p>
+
+    <h2 class="tb-display sm">{t('different')}</h2>
+    <ul>
+      <li set:html={html(t, 'differentDevice')} />
+      <li set:html={html(t, 'differentPlace')} />
+      <li set:html={html(t, 'differentInstall')} />
+    </ul>
+
+    <h2 class="tb-display sm">{t('network')}</h2>
+    <p data-testid="about-network" set:html={html(t, 'networkText', { links, raw: { tools: listHtml(netTools.map((x) => anchor(toolPath(x.slug), x.name))) } })} />
+
+    <h2 class="tb-display sm">{t('built')}</h2>
+    <p set:html={html(t, 'built1', { links })} />
+    <p>{t('built2')}</p>
+    <p set:html={html(t, 'built3', { links, values: { tools: tools.length, games: GAMES_COUNT } })} />
+
+    <h2 class="tb-display sm">{t('run')}</h2>
+    <p set:html={html(t, 'runText', { links })} />
+
+    <h2 class="tb-display sm">{t('code')}</h2>
+    <p set:html={html(t, REPO_PUBLIC ? 'codeText' : 'codeTextPrivate', { links })} />
+
+    <h2 class="tb-display sm">{t('free')}</h2>
+    <p>{t('freeText')}</p>
+    {REPO_PUBLIC && <>
+      <h2 class="tb-display sm">{t('next')}</h2>
+      <p set:html={html(t, 'nextText', { links })} />
+    </>}
+    {SHOW_REQUEST && <>
+      <h2 class="tb-display sm">{t('missing')}</h2>
+      <p><Fragment set:html={html(t, 'missingText', { links })} /> {shell('requestNote')}</p>
+    </>}
+  </main>
+  <Footer />
+</Base>

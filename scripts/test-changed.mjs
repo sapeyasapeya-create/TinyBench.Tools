@@ -148,6 +148,7 @@ function plan(changed) {
       if (f.startsWith(`${LIB}/bin/`) || f === `${LIB}/package.json`) { p.site.all = true; }
       continue;
     }
+    if (f.startsWith('tests/languages/')) { p.site.languages = true; continue; }
     if (/^tests\/[^/]+\.spec\.ts$/.test(f) || f === 'tests/top10/top10.spec.ts') { p.site.specs.add(f); continue; }
     if (f.startsWith('design-system/preview/') || f.startsWith('.github/') && !f.startsWith('.github/workflows/')) continue;
     // Anything else at the site level (pages, components, styles, scripts, public/, config, lockfile).
@@ -201,7 +202,8 @@ if (SUITES.includes('site')) {
   const top10 = new Set([...readFileSync(join(ROOT, 'tests/top10/top10.spec.ts'), 'utf8').matchAll(/test\(['`]([a-z0-9-]+):/g)].map((m) => m[1]));
   const offline = (grep) => ({ suite: 'site', label: `site: top-10 tools offline${grep ? ` (${grep.join(', ')})` : ''}`, cwd: '.', env: { TB_OFFLINE: '1' },
     cmd: ['npx', 'playwright', 'test', '--project=chromium', 'tests/top10', ...(grep ? ['--grep', `\\b(${grep.map(esc).join('|')})\\b`] : [])] });
-  if (s.all) runs.push({ suite: 'site', label: 'site: every test', cwd: '.', cmd: ['npx', 'playwright', 'test', '--project=chromium'] }, offline());
+  const languages = { suite: 'site', label: 'site: every page in the test language', cwd: '.', cmd: ['npm', 'run', 'test:languages'] };
+  if (s.all) runs.push({ suite: 'site', label: 'site: every test', cwd: '.', cmd: ['npx', 'playwright', 'test', '--project=chromium'] }, offline(), languages);
   else {
     const hit = [...s.slugs].filter((x) => top10.has(x));
     if (hit.length || s.specs.has('tests/top10/top10.spec.ts')) runs.push(offline(s.specs.has('tests/top10/top10.spec.ts') ? null : hit));
@@ -210,6 +212,7 @@ if (SUITES.includes('site')) {
       cmd: ['npx', 'playwright', 'test', '--project=chromium', 'tests/site.spec.ts', 'tests/launch.spec.ts', 'tests/top10', '--grep', `every tool page|\\b(${[...s.slugs].map(esc).join('|')})\\b`],
       env: { TB_TOOLS: [...s.slugs].join(',') },
     });
+    if (s.languages) runs.push(languages);
     if (s.specs.size) runs.push({ suite: 'site', label: `site: changed specs`, cwd: '.', cmd: ['npx', 'playwright', 'test', '--project=chromium', ...s.specs] });
   }
 }

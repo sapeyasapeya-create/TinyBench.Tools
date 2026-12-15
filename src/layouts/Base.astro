@@ -2,7 +2,12 @@
 import '../../design-system/index.css';
 import '../styles/site.css';
 import CommandPalette from '../../design-system/components/CommandPalette';
-import { REQUEST_NOTE, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
+import LanguageOffer from '../components/LanguageOffer.astro';
+import { toolsConfig } from '@pshetye/tools/config';
+import { t } from '../../design-system/components/text';
+import { prefixOf } from '@pshetye/tools/i18n/languages.js';
+import { pageData, split, versionsOf } from '../lib/languages';
+import { REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
 import InstallDialog from '../components/InstallDialog.astro';
 import { ogImageUrl } from '../lib/og';
 import { FEED_PATH } from '../data/whats-new';
@@ -21,13 +26,19 @@ interface Props {
   cat?: CategoryId | 'flows';
   jsonLd?: object;
   noindex?: boolean;
+  /** Message files this page's islands use, besides the shared ones. */
+  messages?: string[];
 }
-const { title, description, ogCard = 'default', cat, jsonLd, noindex } = Astro.props;
+const { title, description, ogCard = 'default', cat, jsonLd, noindex, messages = [] } = Astro.props;
+const { language } = toolsConfig();
+const data = pageData(language, ['shell', 'scripts', ...messages]);
+// For search engines: this page in each language that has it.
+const versions = noindex ? [] : versionsOf(split(Astro.url.pathname).path).filter((v) => v.same);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = ogImageUrl(ogCard, Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,8 +47,11 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     <script is:inline defer src="/install.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
+    {data && <script is:inline type="application/json" id="tb-page" set:html={data} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {versions.length > 1 && versions.map((v) => <link rel="alternate" hreflang={v.code} href={new URL(v.href, Astro.site)} />)}
+    {versions.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(versions[0].href, Astro.site)} />}
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={title} />
@@ -58,7 +72,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href={`${prefixOf(language)}/manifest.webmanifest`} />
     <link rel="alternate" type="application/atom+xml" title="TinyBench.Tools: what's new" href={FEED_PATH} />
     <script is:inline>
       // Light/dark before first paint: the saved choice, else the system setting.
@@ -70,10 +84,11 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class={cat ? `cat-${cat}` : undefined}>
-    <a class="skip-link" href="#content">Skip to content</a>
+    <a class="skip-link" href="#content">{t('skip')}</a>
     <slot />
-    <CommandPalette client:idle request={SHOW_REQUEST ? { url: REQUEST_URL, note: REQUEST_NOTE } : undefined} />
+    <CommandPalette client:idle request={SHOW_REQUEST ? { url: REQUEST_URL, note: t('requestNote') } : undefined} />
     <InstallDialog />
+    <LanguageOffer />
     <script>
       // A file dropped on the home page is kept 10 minutes (TOOL-103); delete it once it's older.
       import { purgeExpiredFiles } from '@pshetye/tools/lib/handoff';
@@ -85,8 +100,8 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
       const sync = () => {
         const dark = root.dataset.scheme === 'dark';
         document.querySelectorAll<HTMLButtonElement>('[data-scheme-toggle]').forEach((b) => {
-          b.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-          b.querySelector('.tb-scheme-label')!.textContent = dark ? 'Light' : 'Dark';
+          b.setAttribute('aria-label', dark ? b.dataset.toLight! : b.dataset.toDark!);
+          b.querySelector('.tb-scheme-label')!.textContent = dark ? b.dataset.light! : b.dataset.dark!;
         });
       };
       sync();

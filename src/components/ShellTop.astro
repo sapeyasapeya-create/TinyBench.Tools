@@ -1,21 +1,26 @@
 ---
 // Thin bar above the content on side-panel pages: where you are, and the scheme switch.
+import { link } from '../../design-system/components/links';
+import { t } from '../../design-system/components/text';
+import LanguagePicker from './LanguagePicker.astro';
 import SchemeButton from './SchemeButton.astro';
 import InstallButton from './InstallButton.astro';
 import StarButton from './StarButton.astro';
 import FavButton from '../../design-system/components/FavButton';
+/** `href` is the page's English path. */
 interface Props { crumbs: { href?: string; label: string }[]; fav?: string }
 const { crumbs, fav } = Astro.props;
 ---
 <div class="tb-topbar">
-  <nav class="tb-crumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a>
-    {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
+  <nav class="tb-crumbs" aria-label={t('breadcrumb')}>
+    <a {...link('/')}>{t('home')}</a>
+    {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a {...link(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
   </nav>
   <div class="tb-header-actions">
     {fav && <FavButton client:load slug={fav} />}
     <StarButton />
     <InstallButton />
+    <LanguagePicker />
     <SchemeButton />
   </div>
 </div>

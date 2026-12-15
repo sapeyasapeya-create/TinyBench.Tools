@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Footer from '../../../components/Footer.astro';
+import ShellTop from '../../../components/ShellTop.astro';
+import SidePanel from '../../../../design-system/components/SidePanel';
+import { liveCategories, toolsIn, type Category } from '@pshetye/tools/registry';
+import { toolPath, categoryPath, link } from '../../../../design-system/components/links';
+import { newSlugs } from '../../../lib/added';
+import { t as shell } from '../../../../design-system/components/text';
+import { messages } from '@pshetye/tools/i18n';
+import { versions } from '../../../lib/languages';
+import en from '../../../i18n/en/category';
+import { breadcrumbs } from '../../../lib/jsonld';
+
+export function getStaticPaths() {
+  return liveCategories.flatMap((c) => versions(categoryPath(c.id), { id: c.id }, { category: c }));
+}
+const t = messages('category', en);
+const { category } = Astro.props as { category: Category };
+const list = toolsIn(category.id);
+const jsonLd = { '@context': 'https://schema.org', ...breadcrumbs(category) };
+import OfflineMark from '../../../components/OfflineMark.astro';
+---
+<Base title={t('title', { category: category.name })} description={t('description', { blurb: category.blurb, n: list.length })} cat={category.id} jsonLd={jsonLd}>
+  <div class="tb-shell">
+    <SidePanel client:idle open={category.id} newSlugs={newSlugs} />
+    <div class="tb-main">
+      <ShellTop crumbs={[{ label: category.name }]} />
+      <main id="content">
+        <section class={`tb-band cat-${category.id}`}>
+          <div class="tb-container tb-band-inner">
+            <div>
+              <span class="tb-eyebrow">{shell('toolCount', { n: list.length })}</span>
+              <h1 class="tb-display lg">{category.name}</h1>
+            </div>
+            <p>{category.blurb}</p>
+          </div>
+        </section>
+        <div class="tb-container tb-section">
+          <ul class="tb-tool-list">
+            {list.map((x) => (
+              <li><a {...link(toolPath(x.slug))}><b>{x.name}<OfflineMark tool={x} />{newSlugs.includes(x.slug) && <span class="tb-new">{shell('isNew')}</span>}</b><span>{x.summary}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </div>
+</Base>

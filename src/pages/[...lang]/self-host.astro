@@ -1,0 +1,54 @@
+---
+// Self-host (#15): run the whole site from the container image. Every fact matches the README's
+// Self-host section; change both together.
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { tools } from '@pshetye/tools/registry';
+import { messages } from '@pshetye/tools/i18n';
+import { REPO_URL } from '../../lib/repo';
+import { versions } from '../../lib/languages';
+import { html } from '../../lib/text';
+import en from '../../i18n/en/self-host';
+
+export const getStaticPaths = () => versions('/self-host/');
+const t = messages('self-host', en);
+const IMAGE = 'ghcr.io/techeretic/tinybench';
+const links = {
+  compose: `${REPO_URL}/blob/main/docker-compose.yml`,
+  releases: `${REPO_URL}/releases`,
+  repo: { href: REPO_URL, 'data-testid': 'selfhost-source' },
+  credits: '/credits/',
+};
+const raw = { image: IMAGE };
+---
+<Base title={t('title')} description={t('description', { n: tools.length })}>
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">{t('heading')}</h1>
+    <p class="tb-lead">{t('lead')}</p>
+
+    <h2 class="tb-display sm" id="start">{t('start')}</h2>
+    <pre class="tb-code"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}</code></pre>
+    <p set:html={html(t, 'startText', { links })} />
+    <pre class="tb-code"><code>docker compose up -d</code></pre>
+
+    <h2 class="tb-display sm" id="ai">{t('ai')}</h2>
+    <p set:html={html(t, 'aiText', { raw })} />
+
+    <h2 class="tb-display sm" id="https">{t('https')}</h2>
+    <p set:html={html(t, 'httpsText')} />
+
+    <h2 class="tb-display sm" id="updates">{t('updates')}</h2>
+    <p set:html={html(t, 'updatesText', { links, raw })} />
+
+    <h2 class="tb-display sm" id="offline">{t('offline')}</h2>
+    <p set:html={html(t, 'offlineText')} />
+
+    <h2 class="tb-display sm" id="build">{t('build')}</h2>
+    <pre class="tb-code"><code>docker build -t tinybench .</code></pre>
+    <p set:html={html(t, 'buildModels')} />
+    <p set:html={html(t, 'license', { links })} />
+  </main>
+  <Footer />
+</Base>

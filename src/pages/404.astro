@@ -1,19 +1,55 @@
 ---
+// The host serves this one file for every missing address, so the address picks the language: the
+// script shows that language's text, and a link to the English page if there is one.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SearchButton } from '../../design-system/components/CommandPalette';
+import { t as shell } from '../../design-system/components/text';
+import { messages } from '@pshetye/tools/i18n';
+import { prefixOf } from '@pshetye/tools/i18n/languages.js';
+import { englishPages, inLanguage, translations } from '../lib/languages';
+import en from '../i18n/en/not-found';
+const t = messages('not-found', en);
+const others = translations.map(({ code }) => inLanguage(code, () => ({
+  code, home: `${prefixOf(code)}/`, title: t('title'), heading: t('heading'), text: t('text'), all: t('allTools'), notYet: t('notYet'), inEnglish: t('inEnglish'), search: shell('findTool'),
+})));
 ---
-<Base title="Not found · TinyBench.Tools" description="Page not found." noindex>
+<Base title={t('title')} description={t('description')} noindex>
   <Header />
   <main id="content" class="tb-container tb-notfound">
     <p class="tb-display xl">404</p>
-    <div>
-      <h1 class="tb-display sm">Nothing on this bench.</h1>
-      <p>That page doesn't exist. Search for the tool you wanted, or go back to the start.</p>
+    <div data-missing="/">
+      <h1 class="tb-display sm">{t('heading')}</h1>
+      <p>{t('text')}</p>
       <div class="tb-hero-search"><SearchButton client:load /></div>
-      <a class="tb-arrow-link" href="/">All tools</a>
+      <a class="tb-arrow-link" href="/">{t('allTools')}</a>
     </div>
+    {others.map((o) => (
+      <div data-missing={o.home} data-title={o.title} lang={o.code} hidden>
+        <h1 class="tb-display sm">{o.heading}</h1>
+        <p data-no-page>{o.text}</p>
+        <p data-not-yet hidden>{o.notYet} <a hreflang="en" data-english>{o.inEnglish}</a></p>
+        <div class="tb-hero-search"><SearchButton client:load label={o.search} /></div>
+        <a class="tb-arrow-link" href={o.home}>{o.all}</a>
+      </div>
+    ))}
+    {others.length > 0 && <script is:inline define:vars={{ englishPages }}>
+      const blocks = [...document.querySelectorAll('[data-missing]')];
+      const own = blocks.slice(1).find((b) => location.pathname.startsWith(b.dataset.missing));
+      if (own) {
+        blocks[0].hidden = true;
+        own.hidden = false;
+        document.documentElement.lang = own.lang;
+        document.title = own.dataset.title;
+        const path = location.pathname.slice(own.dataset.missing.length - 1).replace(/\/?$/, '/');
+        if (englishPages.includes(path)) {
+          own.querySelector('[data-no-page]').hidden = true;
+          own.querySelector('[data-not-yet]').hidden = false;
+          own.querySelector('[data-english]').href = path;
+        }
+      }
+    </script>}
   </main>
   <Footer />
 </Base>

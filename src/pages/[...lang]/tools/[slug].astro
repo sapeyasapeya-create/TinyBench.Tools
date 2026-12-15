@@ -1,21 +1,26 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Footer from '../../components/Footer.astro';
-import ShellTop from '../../components/ShellTop.astro';
-import ToolHost from '../../components/ToolHost';
-import UploadMeter from '../../components/UploadMeter.astro';
-import heights from '../../data/tool-heights.json';
-import SidePanel from '../../../design-system/components/SidePanel';
-import ToolBand from '../../../design-system/components/ToolBand';
+import Base from '../../../layouts/Base.astro';
+import Footer from '../../../components/Footer.astro';
+import ShellTop from '../../../components/ShellTop.astro';
+import ToolHost from '../../../components/ToolHost';
+import UploadMeter from '../../../components/UploadMeter.astro';
+import heights from '../../../data/tool-heights.json';
+import SidePanel from '../../../../design-system/components/SidePanel';
+import ToolBand from '../../../../design-system/components/ToolBand';
 import { tools, toolsIn, categoryById, type ToolMeta } from '@pshetye/tools/registry';
-import { toolHref, categoryHref } from '../../../design-system/components/links';
-import { newSlugs } from '../../lib/added';
-import { breadcrumbs, webApplication } from '../../lib/jsonld';
-import { offlineText, tier } from '../../lib/offline';
+import { toolPath, categoryPath, link } from '../../../../design-system/components/links';
+import { messages } from '@pshetye/tools/i18n';
+import { versions } from '../../../lib/languages';
+import en from '../../../i18n/en/tool';
+import { t as shell } from '../../../../design-system/components/text';
+import { newSlugs } from '../../../lib/added';
+import { breadcrumbs, faqPage, webApplication } from '../../../lib/jsonld';
+import { offlineText, tier } from '../../../lib/offline';
 
 export function getStaticPaths() {
-  return tools.map((t) => ({ params: { slug: t.slug }, props: { tool: t } }));
+  return tools.flatMap((x) => versions(toolPath(x.slug), { slug: x.slug }, { tool: x }));
 }
+const t = messages('tool', en);
 const { tool } = Astro.props as { tool: ToolMeta };
 const cat = categoryById.get(tool.category)!;
 const more = toolsIn(tool.category).filter((t) => t.slug !== tool.slug).slice(0, 5);
@@ -24,56 +29,56 @@ const jsonLd = {
   '@graph': [
     webApplication(tool),
     breadcrumbs(cat, tool),
-    ...(tool.faq?.length ? [{ '@type': 'FAQPage', mainEntity: tool.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+    ...faqPage(tool.faq),
   ],
 };
 // Space the tool takes once loaded (npm run measure), kept free while its code loads.
 const h = (heights as Record<string, { phone: number; wide: number }>)[tool.slug];
 const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` : undefined;
 ---
-<Base title={`${tool.name}: free, private, no upload · TinyBench.Tools`} description={tool.description} cat={tool.category} ogCard={tool.slug} jsonLd={jsonLd}>
+<Base title={t('title', { tool: tool.name })} description={tool.description} cat={tool.category} ogCard={tool.slug} jsonLd={jsonLd}>
   <div class="tb-shell">
     <SidePanel client:idle current={tool.slug} open={tool.category} newSlugs={newSlugs} />
     <div class="tb-main">
-      <ShellTop crumbs={[{ href: categoryHref(cat.id), label: cat.name }, { label: tool.name }]} fav={tool.slug} />
+      <ShellTop crumbs={[{ href: categoryPath(cat.id), label: cat.name }, { label: tool.name }]} fav={tool.slug} />
       <main id="content">
-        <ToolBand tool={tool} categoryHref={categoryHref(cat.id)} />
+        <ToolBand tool={tool} />
         <div class="tb-container tb-tool-grid">
           <div class="tool-root" style={reserve}>
             <ToolHost client:only="react" slug={tool.slug}>
-              <div class="tool-loading" slot="fallback">Loading tool…</div>
+              <div class="tool-loading" slot="fallback">{shell('loadingTool')}</div>
             </ToolHost>
           </div>
           <aside class="tb-ruled">
             <div>
-              <h2 class="tb-eyebrow">How it works</h2>
+              <h2 class="tb-eyebrow">{t('how')}</h2>
               <ol>{tool.howTo.map((s) => <li>{s}</li>)}</ol>
             </div>
             <div>
-              <h2 class="tb-eyebrow">Privacy</h2>
+              <h2 class="tb-eyebrow">{t('privacy')}</h2>
               <UploadMeter />
             </div>
             <div>
-              <h2 class="tb-eyebrow">Offline</h2>
+              <h2 class="tb-eyebrow">{t('offline')}</h2>
               <p class="tb-offline-note" data-testid="offline-note" data-offline={tier(tool)}>{offlineText(tool)}</p>
             </div>
             {tool.faq && tool.faq.length > 0 && (
               <div>
-                <h2 class="tb-eyebrow">Questions</h2>
+                <h2 class="tb-eyebrow">{t('questions')}</h2>
                 {tool.faq.map((f) => (<details class="tb-faq"><summary>{f.q}</summary><p>{f.a}</p></details>))}
               </div>
             )}
             {more.length > 0 && (
               <div>
-                <h2 class="tb-eyebrow">More {cat.name} tools</h2>
-                {more.map((t) => <a class="tb-arrow-link" href={toolHref(t.slug)}>{t.name}</a>)}
+                <h2 class="tb-eyebrow">{t('more', { category: cat.name })}</h2>
+                {more.map((x) => <a class="tb-arrow-link" {...link(toolPath(x.slug))}>{x.name}</a>)}
               </div>
             )}
           </aside>
         </div>
         {tool.about && (
           <section class="tb-container tb-section tb-tool-about" data-testid="tool-about" aria-labelledby="tool-about-h">
-            <h2 id="tool-about-h" class="tb-display sm">About {tool.name}</h2>
+            <h2 id="tool-about-h" class="tb-display sm">{t('about', { tool: tool.name })}</h2>
             {tool.about.map((p) => <p>{p}</p>)}
           </section>
         )}

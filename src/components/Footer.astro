@@ -1,31 +1,32 @@
 ---
 import { tools, liveCategories } from '@pshetye/tools/registry';
-import { categoryHref } from '../../design-system/components/links';
+import { categoryPath, link } from '../../design-system/components/links';
+import { t } from '../../design-system/components/text';
 import { GAMES_URL } from '../lib/games';
 import { FEED_PATH } from '../data/whats-new';
-import { REPO_PUBLIC, REPO_URL, REQUEST_NOTE, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
+import { REPO_PUBLIC, REPO_URL, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
 ---
 <footer class="tb-footer">
   <div class="tb-container tb-footer-inner">
     <div>
-      <a class="tb-wordmark" href="/">TinyBench<span class="tb-dot">.</span>Tools</a>
-      <p>{tools.length} tools that run in your browser. Nothing is uploaded, nothing to install, and they keep working offline.</p>
+      <a class="tb-wordmark" {...link('/')}>TinyBench<span class="tb-dot">.</span>Tools</a>
+      <p>{t('footer', { n: tools.length })}</p>
     </div>
-    <nav aria-label="Categories">
-      {liveCategories.map((c) => <a href={categoryHref(c.id)}>{c.name}</a>)}
-      <a href="/flows/">Flows</a>
+    <nav class="tb-footer-cats" aria-label={t('categories')}>
+      {liveCategories.map((c) => <a {...link(categoryPath(c.id))}>{c.name}</a>)}
+      <a {...link('/flows/')}>{t('flows')}</a>
     </nav>
-    <nav aria-label="Site">
-      <a href="/privacy/">Privacy</a>
-      <a href="/about/">About</a>
-      <a href="/credits/">Credits</a>
-      <a href="/self-host/">Self-host</a>
-      {REPO_PUBLIC && <a href={REPO_URL}>Source code</a>}
-      {SHOW_REQUEST && <a href={REQUEST_URL} title={REQUEST_NOTE} data-testid="request-tool">Request a tool</a>}
-      <a href="/whats-new/">What's new</a>
-      <a href={FEED_PATH}>Feed</a>
-      <a href={GAMES_URL}>Games on prathamesh.tools</a>
-      <a href="https://prathamesh.dev" rel="me">Made by Prathamesh Shetye</a>
+    <nav aria-label={t('site')}>
+      <a {...link('/privacy/')}>{t('privacy')}</a>
+      <a {...link('/about/')}>{t('about')}</a>
+      <a {...link('/credits/')}>{t('credits')}</a>
+      <a {...link('/self-host/')}>{t('selfHost')}</a>
+      {REPO_PUBLIC && <a href={REPO_URL}>{t('sourceCode')}</a>}
+      {SHOW_REQUEST && <a href={REQUEST_URL} title={t('requestNote')} data-testid="request-tool">{t('requestTool')}</a>}
+      <a {...link('/whats-new/')}>{t('whatsNew')}</a>
+      <a {...link(FEED_PATH)}>{t('feed')}</a>
+      <a href={GAMES_URL}>{t('games')}</a>
+      <a href="https://prathamesh.dev" rel="me">{t('madeBy')}</a>
     </nav>
   </div>
 </footer>

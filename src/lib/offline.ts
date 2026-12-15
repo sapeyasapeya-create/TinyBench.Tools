@@ -1,6 +1,9 @@
 // Each tool's offline tier (#21), from the registry's `network` and `offline` marks.
 // scripts/offline-tiers.mjs keeps `offline` in step with the code's import graph.
 import { tools, type ToolMeta } from '@pshetye/tools/registry';
+import { messages } from '@pshetye/tools/i18n';
+import { t as shell } from '../../design-system/components/text';
+import en from '../i18n/en/tool';
 
 /** ready: works offline once the site is saved. partly: the same, except one feature needs a
  * one-time download. download: the tool's main job needs a one-time download first. online: it
@@ -13,21 +16,20 @@ export function tier(t: ToolMeta): Tier {
   return t.offline.for ? 'partly' : 'download';
 }
 
+const tool = messages('tool', en);
 /** One sentence for the tool page. */
 export function offlineText(t: ToolMeta): string {
   switch (tier(t)) {
-    case 'online': return 'Needs a connection to reach the address you enter. A server on your own machine works with no internet.';
-    case 'download': return `Works offline after a one-time download of ${t.offline!.needs}.`;
-    case 'partly': return `Works offline. ${t.offline!.for} needs a one-time download of ${t.offline!.needs}.`;
-    default: return 'Works offline. The site saves itself for offline use on your first visit.';
+    case 'online': return tool('offlineOnline');
+    case 'download': return tool('offlineDownload', { needs: t.offline!.needs });
+    case 'partly': return tool('offlinePartly', { feature: t.offline!.for!, needs: t.offline!.needs });
+    default: return tool('offlineReady');
   }
 }
 
 /** Shown as a mark in tool lists; tools that are simply ready get none. */
-export const MARK: Partial<Record<Tier, string>> = {
-  download: 'Needs a one-time download to work offline',
-  online: 'Needs a connection',
-};
+export const mark = (t: Tier): string | undefined =>
+  t === 'download' ? shell('markDownload') : t === 'online' ? shell('markOnline') : undefined;
 
 export const counts = {
   total: tools.length,

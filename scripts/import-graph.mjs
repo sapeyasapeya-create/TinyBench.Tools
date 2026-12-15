@@ -27,6 +27,8 @@ const ALIAS = [
   ['@pshetye/tools/registry', `${LIB_SRC}/tools/registry`],
   ['@pshetye/tools/loaders', `${LIB_SRC}/tools/loaders`],
   ['@pshetye/tools/config', `${LIB_SRC}/config`],
+  ['@pshetye/tools/i18n/', `${LIB_SRC}/i18n/`],
+  ['@pshetye/tools/i18n', `${LIB_SRC}/i18n/index`],
   ['@pshetye/tools/Tool', `${LIB_SRC}/tools/Tool`],
   ['@pshetye/tools', `${LIB_SRC}/index`],
 ];

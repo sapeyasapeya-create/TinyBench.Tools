@@ -1,0 +1,90 @@
+---
+// One flow's page: like a tool page, in the Flows section.
+import Base from '../../../layouts/Base.astro';
+import Footer from '../../../components/Footer.astro';
+import ShellTop from '../../../components/ShellTop.astro';
+import ToolHost from '../../../components/ToolHost';
+import UploadMeter from '../../../components/UploadMeter.astro';
+import heights from '../../../data/tool-heights.json';
+import SidePanel from '../../../../design-system/components/SidePanel';
+import { liveFlows, type FlowMeta } from '@pshetye/tools/flows';
+import { link } from '../../../../design-system/components/links';
+import { messages } from '@pshetye/tools/i18n';
+import { versions } from '../../../lib/languages';
+import toolEn from '../../../i18n/en/tool';
+import { faqPage, flowApplication, trail } from '../../../lib/jsonld';
+import en from '../../../i18n/en/flows';
+import { newSlugs } from '../../../lib/added';
+
+export function getStaticPaths() {
+  return liveFlows.flatMap((f) => versions(`/flows/${f.slug}/`, { slug: f.slug }, { flow: f }));
+}
+const t = messages('flows', en);
+const tool = messages('tool', toolEn);
+const { flow } = Astro.props as { flow: FlowMeta };
+const others = liveFlows.filter((f) => f.slug !== flow.slug);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    flowApplication(flow),
+    trail([{ name: t('flows'), href: link('/flows/').href }, { name: flow.name, href: link(`/flows/${flow.slug}/`).href }]),
+    ...faqPage(flow.faq),
+  ],
+};
+const h = (heights as Record<string, { phone: number; wide: number }>)[flow.slug];
+const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` : undefined;
+---
+<Base title={tool('title', { tool: flow.name })} description={flow.description ?? flow.summary} cat="flows" jsonLd={jsonLd}>
+  <div class="tb-shell">
+    <SidePanel client:idle current={flow.slug} open="flows" newSlugs={newSlugs} />
+    <div class="tb-main">
+      <ShellTop crumbs={[{ href: '/flows/', label: t('flows') }, { label: flow.name }]} />
+      <main id="content">
+        <section class="tb-band cat-flows">
+          <div class="tb-container tb-band-inner">
+            <div>
+              <a class="tb-eyebrow" {...link('/flows/')}>{t('flows')}</a>
+              <h1 class="tb-display lg">{flow.name}</h1>
+            </div>
+            <p>{flow.summary}</p>
+          </div>
+        </section>
+        <div class="tb-container tb-tool-grid">
+          <div class="tool-root" style={reserve}>
+            <ToolHost client:only="react" slug={flow.slug}>
+              <div class="tool-loading" slot="fallback">{t('loading')}</div>
+            </ToolHost>
+          </div>
+          <aside class="tb-ruled">
+            {flow.howTo && (
+              <div>
+                <h2 class="tb-eyebrow">{tool('how')}</h2>
+                <ol>{flow.howTo.map((s) => <li>{s}</li>)}</ol>
+              </div>
+            )}
+            <div>
+              <h2 class="tb-eyebrow">{tool('privacy')}</h2>
+              <UploadMeter />
+            </div>
+            <div>
+              <h2 class="tb-eyebrow">{tool('offline')}</h2>
+              <p class="tb-offline-note" data-testid="offline-note">{t('offline')}</p>
+            </div>
+            {flow.faq && flow.faq.length > 0 && (
+              <div>
+                <h2 class="tb-eyebrow">{tool('questions')}</h2>
+                {flow.faq.map((f) => (<details class="tb-faq"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+              </div>
+            )}
+            <div>
+              <h2 class="tb-eyebrow">{t('moreFlows')}</h2>
+              {others.map((f) => <a class="tb-arrow-link" {...link(`/flows/${f.slug}/`)}>{f.name}</a>)}
+              <a class="tb-arrow-link" {...link('/flows/')}>{t('allFlows')}</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </div>
+</Base>

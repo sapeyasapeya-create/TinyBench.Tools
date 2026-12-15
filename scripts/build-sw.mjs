@@ -8,6 +8,7 @@
 // The cache name is a hash of the file list + contents, so each deploy
 // gets a fresh cache and old ones are deleted on activate.
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 
@@ -33,6 +34,12 @@ async function walk(dir) {
     else out.push(p);
   }
   return out;
+}
+
+// The test language (docs/i18n.md) is for `npm run build:langs`, never for a release.
+if (existsSync(join(DIST, 'en-xa'))) {
+  console.error('sw.js: dist/ has pages in the test language (en-XA). Build without PUBLIC_TB_TEST_LANG.');
+  process.exit(1);
 }
 
 const hash = createHash('sha256');

@@ -79,13 +79,13 @@ test.describe('message helper', () => {
   });
 });
 
-test('nothing in the library or the site uses the test language', () => {
+test('only the site\'s test build uses the test language', () => {
   const root = fileURLToPath(new URL('../../../', import.meta.url));
   const uses = ['packages/tools/src', 'src', 'design-system/components'].flatMap((dir) =>
     (readdirSync(root + dir, { recursive: true }) as string[])
       .filter((f) => /\.(tsx?|js|astro)$/.test(f) && !f.endsWith('i18n/test-language.ts'))
       .filter((f) => /from '[^']*test-language'|import\([^)]*test-language/.test(readFileSync(`${root}${dir}/${f}`, 'utf8'))));
-  expect(uses).toEqual([]);
+  expect(uses).toEqual(['lib/languages.ts']); // at build time only: nothing a browser loads
 });
 
 test.describe('formats on an English page', () => {

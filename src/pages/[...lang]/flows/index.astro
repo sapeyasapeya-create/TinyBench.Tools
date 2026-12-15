@@ -1,0 +1,50 @@
+---
+// The Flows section: ready-made chains of tools that run on many files at once (PR #52).
+// Flows are not tools: they are listed here, not in the tool count or the categories.
+import Base from '../../../layouts/Base.astro';
+import Footer from '../../../components/Footer.astro';
+import ShellTop from '../../../components/ShellTop.astro';
+import SidePanel from '../../../../design-system/components/SidePanel';
+import { flows, liveFlows } from '@pshetye/tools/flows';
+import { newSlugs } from '../../../lib/added';
+import { link } from '../../../../design-system/components/links';
+import { messages } from '@pshetye/tools/i18n';
+import { versions } from '../../../lib/languages';
+import { trail } from '../../../lib/jsonld';
+import en from '../../../i18n/en/flows';
+import { REPO_URL } from '../../../lib/repo';
+export const getStaticPaths = () => versions('/flows/');
+const t = messages('flows', en);
+const jsonLd = { '@context': 'https://schema.org', ...trail([{ name: t('flows'), href: link('/flows/').href }]) };
+---
+<Base title={t('title')} description={t('blurb')} cat="flows" jsonLd={jsonLd}>
+  <div class="tb-shell">
+    <SidePanel client:idle open="flows" newSlugs={newSlugs} />
+    <div class="tb-main">
+      <ShellTop crumbs={[{ label: t('flows') }]} />
+      <main id="content">
+        <section class="tb-band cat-flows">
+          <div class="tb-container tb-band-inner">
+            <div>
+              <span class="tb-eyebrow">{t('count', { n: liveFlows.length })}</span>
+              <h1 class="tb-display lg">{t('flows')}</h1>
+            </div>
+            <p>{t('blurb')}</p>
+          </div>
+        </section>
+        <div class="tb-container tb-section">
+          <ul class="tb-tool-list" data-testid="flow-list">
+            {flows.map((f) => (
+              <li>
+                {f.status === 'live'
+                  ? <a {...link(`/flows/${f.slug}/`)}><b>{f.name}</b><span>{f.summary}<br /><small class="tb-flow-steps">{f.steps.join(' → ')}</small></span></a>
+                  : <a href={`${REPO_URL}/issues/${f.issue}`} data-planned><b>{f.name}<span class="tb-new">{t('comingSoon')}</span></b><span>{f.summary}<br /><small class="tb-flow-steps">{t('follow')}</small></span></a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </div>
+</Base>
