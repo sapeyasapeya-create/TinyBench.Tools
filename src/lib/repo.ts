@@ -12,6 +12,10 @@ export const SHOW_STAR = REPO_PUBLIC && !APP;
 export const REQUEST_URL = `${REPO_URL}/discussions/new?category=ideas`;
 export const SHOW_REQUEST = REPO_PUBLIC && !APP;
 
+/** On translated pages (docs/translating.md): a form with the page filled in, and the guide. */
+export const mistakeUrl = (page: string) => `${REPO_URL}/issues/new?template=translation-mistake.yml&page=${encodeURIComponent(page)}`;
+export const TRANSLATING_URL = `${REPO_URL}/blob/main/docs/translating.md`;
+
 let stars: Promise<number | null> | undefined;
 /**
  * The star count, read once per build from the code host's API (CI passes GITHUB_TOKEN so the

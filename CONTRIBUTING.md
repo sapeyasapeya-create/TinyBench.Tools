@@ -7,6 +7,7 @@ Thanks for helping. TinyBench is a set of small, private tools that run entirely
 - [Add a tool](#add-a-tool)
 - [Run the checks](#run-the-checks)
 - [Open a pull request](#open-a-pull-request)
+- [Translations](#translations)
 - [Other kinds of changes](#other-kinds-of-changes)
 - [License of your contribution](#license-of-your-contribution)
 
@@ -142,6 +143,12 @@ The library's tests run against its built playground, so rebuild (`npm run build
 Once merged, the tool is live on tinybench.tools within about half an hour, and a maintainer adds it to the What's new page with your name if you'd like credit.
 
 Keep a pull request to **one tool or one change**. Smaller ones are reviewed faster.
+
+## Translations
+
+You can fix a translation on GitHub's website, without setting anything up: **[docs/translating.md](docs/translating.md)** shows which file to edit, how to open the pull request, the word list for each language, and how to see your change. Only want to point out a mistake? [Report it](https://github.com/techeretic/TinyBench.Tools/issues/new?template=translation-mistake.yml).
+
+[docs/translation-status.md](docs/translation-status.md) lists what is translated and reviewed.
 
 ## Other kinds of changes
 

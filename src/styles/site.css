@@ -88,6 +88,8 @@ html:not([data-scheme]) [data-install] { display: none; }
 /* Footer */
 .tb-footer { margin-top: var(--space-10); border-top: var(--tb-rule) solid var(--color-text); background: var(--color-text); color: var(--color-bg); }
 .tb-footer a { color: var(--color-bg); }
+/* "Translated by AI", on translated pages until a person has reviewed them */
+.tb-translated { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-block: 0; padding-block: var(--space-4); border-bottom: var(--border-w) solid var(--color-text-muted); }
 .tb-footer .tb-wordmark { color: var(--color-bg); }
 .tb-footer-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: var(--tb-gutter); padding-block: var(--space-8); }
 .tb-footer-inner p { margin: var(--space-3) 0 0; max-width: 30rem; }

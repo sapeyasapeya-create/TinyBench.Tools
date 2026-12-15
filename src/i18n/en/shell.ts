@@ -30,6 +30,11 @@ export default {
   offerOpen: 'Read it in {language}',
   offerClose: 'Not now',
 
+  // Shown on translated pages that no person has reviewed yet.
+  byAi: 'This page was translated by AI, and no person has checked it yet.',
+  reportMistake: 'Report a mistake',
+  fixMistake: 'Fix it yourself',
+
   favorites: 'Favorites',
   favorite: 'Favorite',
   favorited: 'Favorited',

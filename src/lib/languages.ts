@@ -15,6 +15,7 @@ import { categoryPath, toolPath } from '../../design-system/components/links';
 
 const english = byId(import.meta.glob<Catalog>('../i18n/en/*.ts', { eager: true, import: 'default' }));
 const translated = import.meta.glob<Catalog>(['../i18n/*/*.json', '!**/status.json'], { eager: true, import: 'default' });
+const statuses = import.meta.glob<Record<string, Record<string, string>>>(['../i18n/*/status.json', '../../packages/tools/src/i18n/*/status.json'], { eager: true, import: 'default' });
 const toolFiles = Object.keys(import.meta.glob('../../packages/tools/src/i18n/*/*.json'));
 /** Library text that Settings shows outside a tool: file sizes and model names. No site file has these names. */
 const shared = byId(import.meta.glob<Catalog>('../../packages/tools/src/i18n/en/{ui,model-names}.ts', { eager: true, import: 'default' }));
@@ -96,6 +97,18 @@ export const versions = <P extends Record<string, string> = Record<never, string
   languages.filter((l) => hasPage(l.code, path)).map((l) => ({ params: { ...params, lang: prefixOf(l.code).slice(1) || undefined } as P & { lang: string | undefined } }));
 
 // ---------- The page being built ----------
+
+/** Has a person read this page in its language? Its own text and, for a tool, the tool's. English is. */
+export function reviewed(pathname: string): boolean {
+  const { code, path } = split(pathname);
+  if (code === 'en') return true;
+  const status = Object.assign({}, ...Object.entries(statuses).filter(([f]) => f.includes(`/i18n/${code}/`)).map(([, s]) => s)) as Record<string, Record<string, string>>;
+  const [, kind, id] = path.split('/');
+  const states = (file: string, start = '') => Object.entries(status[file] ?? {}).filter(([k]) => k.startsWith(start)).map(([, v]) => v);
+  const own = kind === 'tools' || (kind === 'flows' && id) ? [...states('registry', `${kind}.${id}.`), ...states(id)]
+    : kind === 'category' ? states('registry', `categories.${id}.`) : states(FILES[path] ?? 'shell');
+  return own.length > 0 && own.every((s) => s.startsWith('reviewed:'));
+}
 
 /** The language of an address, and the same page's English path. */
 export function split(pathname: string): { code: string; path: string } {

@@ -65,6 +65,14 @@ test.describe('built pages', () => {
     expect(html).not.toContain('id="tb-page"');
   });
 
+  test('translated pages say AI translated them, and where to report a mistake', () => {
+    const own = readFileSync(`${DIST}/en-xa/tools/merge-pdf/index.html`, 'utf8');
+    expect(own).toContain('data-testid="by-ai"');
+    expect(own).toContain(`template=translation-mistake.yml&amp;page=${encodeURIComponent('https://tinybench.tools/en-xa/tools/merge-pdf/')}`);
+    expect(existsSync('.github/ISSUE_TEMPLATE/translation-mistake.yml')).toBe(true);
+    expect(readFileSync(`${DIST}/tools/merge-pdf/index.html`, 'utf8')).not.toContain('by-ai');
+  });
+
   test('sitemap lists each version with the others', () => {
     const xml = readFileSync(`${DIST}/sitemap-0.xml`, 'utf8');
     const entry = (url: string) => xml.split('<url>').find((u) => u.includes(`<loc>${url}</loc>`))!;

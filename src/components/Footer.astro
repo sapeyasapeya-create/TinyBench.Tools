@@ -5,9 +5,17 @@ import { categoryPath, link } from '../../design-system/components/links';
 import { t } from '../../design-system/components/text';
 import { GAMES_URL } from '../lib/games';
 import { FEED_PATH } from '../data/whats-new';
-import { REPO_PUBLIC, REPO_URL, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
+import { REPO_PUBLIC, REPO_URL, REQUEST_URL, SHOW_REQUEST, TRANSLATING_URL, mistakeUrl } from '../lib/repo';
+import { reviewed } from '../lib/languages';
+const page = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <footer class="tb-footer">
+  {!reviewed(Astro.url.pathname) && (
+    <p class="tb-container tb-translated" data-testid="by-ai">
+      {t('byAi')}
+      {SHOW_REQUEST && <><a href={mistakeUrl(page)}>{t('reportMistake')}</a> <a href={TRANSLATING_URL} hreflang="en">{t('fixMistake')}</a></>}
+    </p>
+  )}
   <div class="tb-container tb-footer-inner">
     <div>
       <a class="tb-wordmark" {...link('/')}>TinyBench<span class="tb-dot">.</span>Tools</a>

@@ -1,0 +1,32 @@
+name: Translation review
+description: For maintainers. Asks fluent speakers to check one category in one language.
+title: "Review <language>: <category>"
+labels: [i18n, help wanted]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: pages
+    attributes:
+      label: Pages to read
+      description: Privacy and security text first. Add the file next to each page.
+      value: |
+        - [ ] https://tinybench.tools/es/privacy/ (`src/i18n/es/privacy.json`)
+        - [ ] https://tinybench.tools/es/tools/merge-pdf/ (`packages/tools/src/i18n/es/merge-pdf.json` and `registry.json`)
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How to help
+      value: |
+        Do you speak this language fluently? Read one or more of the pages next to the English version.
+
+        - **Something is wrong or sounds unnatural:** fix it on GitHub's website ([guide](https://github.com/techeretic/TinyBench.Tools/blob/main/docs/translating.md)), or write it here.
+        - **It's fine:** say which page you read. That is a review too, and the page will stop saying that nobody has checked it.
+
+        One page is already a help.

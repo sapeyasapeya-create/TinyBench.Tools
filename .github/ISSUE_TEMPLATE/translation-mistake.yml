@@ -1,0 +1,28 @@
+name: Translation mistake
+description: Something on a translated page is wrong or sounds unnatural.
+title: "Translation: "
+labels: [i18n]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in your own language. Want to fix it yourself? The [guide](https://github.com/techeretic/TinyBench.Tools/blob/main/docs/translating.md) shows how, in the browser.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Its address, like https://tinybench.tools/es/tools/merge-pdf/
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does it say now?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
+      description: If you're not sure, say what sounds wrong.
+    validations:
+      required: true

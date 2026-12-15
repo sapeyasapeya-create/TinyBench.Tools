@@ -4,6 +4,7 @@
 //   npm run translations                        what is done, partly done or out of date, per language
 //   npm run translations -- es                  one language, tool by tool
 //   npm run translations -- --check             mistakes in message files; fails if there are any
+//   npm run translations -- --status             writes docs/translation-status.md; --check says if it's old
 //   npm run translations -- --stamp es --as draft [--only merge-pdf,registry:tools.merge-pdf]
 //
 // --stamp records in status.json what each message was translated from (a hash of the English) and
@@ -189,6 +190,26 @@ export function stamp(en, { texts, status }, state, only) {
   return out;
 }
 
+// ---------- Status page ----------
+
+const STATUS_PAGE = join(ROOT, 'docs/translation-status.md');
+/** What is translated, for people on GitHub. */
+export function statusPage(en, codes) {
+  const names = { 'not started': '', draft: 'translated', checked: 'translated and checked by AI', reviewed: 'reviewed by a person' };
+  const body = codes.map((code) => {
+    const t = translation(code);
+    const rows = report(en, t).map((r) => {
+      const c = count(r.states);
+      const state = c.missing || r.converted === false ? (c.missing === r.states.length ? 'not started' : 'partly') : STATES.find((s) => r.states.some((x) => x === s || (x === 'outdated' && s === 'draft'))) ?? 'draft';
+      return { ...r, state: names[state] ?? 'partly translated' };
+    }).filter((r) => r.state);
+    const { name } = LANGUAGES.find((l) => l.code === code);
+    const live = LANGUAGES.find((l) => l.code === code).live ? '' : ' Not on the site yet.';
+    return `## ${name} (\`${code}\`)\n\n${rows.filter((r) => r.state !== 'partly translated' && r.kind === 'tool').length} tools are translated.${live}\n\n| Page or tool | |\n| --- | --- |\n${rows.map((r) => `| ${r.name} | ${r.state} |`).join('\n')}\n`;
+  });
+  return `# Translation status\n\nWritten by \`npm run translations -- --status\`. Want to help? Start with [the guide](translating.md).\n\n${body.join('\n') || 'No translations yet. Spanish is first ([#69](https://github.com/techeretic/TinyBench.Tools/issues/69)).\n'}`;
+}
+
 // ---------- Command line ----------
 
 async function main(args) {
@@ -203,8 +224,11 @@ async function main(args) {
     for (const [place, files] of Object.entries(next)) if (Object.keys(files).length) writeFileSync(join(DIRS[place], code, 'status.json'), `${JSON.stringify(files, null, 2)}\n`);
     return;
   }
+  if (args.includes('--status')) { writeFileSync(STATUS_PAGE, statusPage(en, codes)); return; }
   if (args.includes('--check')) {
     const problems = codes.flatMap((c) => check(en, c, translation(c)));
+    // Not a mistake: new English text must never wait for this.
+    if (readFileSync(STATUS_PAGE, 'utf8') !== statusPage(en, codes)) console.log('docs/translation-status.md is old: run "npm run translations -- --status".');
     for (const p of problems) console.error(`✘ ${p}`);
     console.log(problems.length ? `${problems.length} problems.` : `Translations: no mistakes in ${codes.length} languages.`);
     process.exitCode = problems.length ? 1 : 0;
