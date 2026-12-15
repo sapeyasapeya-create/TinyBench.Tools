@@ -3,3 +3,6 @@
 export const APP = import.meta.env.PUBLIC_TB_APP === '1';
 export const SELF_HOSTED = import.meta.env.PUBLIC_TB_SELFHOST === '1';
 export const ANALYTICS = import.meta.env.PROD && !APP && !SELF_HOSTED;
+// The small self-host image (#57) leaves out the 'site' AI models (PUBLIC_TB_SITE_MODELS=0): its AI tools
+// download them from TinyBench's copies on the model-hosting service, only when asked, like the large ones.
+export const SITE_MODELS = import.meta.env.PUBLIC_TB_SITE_MODELS !== '0';

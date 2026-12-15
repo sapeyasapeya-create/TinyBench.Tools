@@ -16,6 +16,13 @@ export interface ToolsConfig {
   assetBase: string;
   /** URL of another tool or a site page, for links inside tools. */
   href: (target: HrefTarget) => string;
+  /**
+   * Whether the site serves the 'site' AI models itself (`${assetBase}models/…`, copied by
+   * `tools-assets`). When false (a build without them, like the small self-host image, #57),
+   * they download like 'hub' models: from TinyBench's copy on the model-hosting service, then
+   * the original, and only after the person asks.
+   */
+  siteModels: boolean;
 }
 
 const defaults: ToolsConfig = {
@@ -23,6 +30,7 @@ const defaults: ToolsConfig = {
   origin: 'https://tinybench.tools',
   assetBase: '/',
   href: (t) => ('tool' in t ? `/tools/${t.tool}/` : `/${t.page}/`),
+  siteModels: true,
 };
 
 let current: ToolsConfig = { ...defaults };

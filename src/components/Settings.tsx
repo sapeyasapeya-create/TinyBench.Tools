@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import '../lib/tools-config';
 import { toolBySlug, type ToolMeta } from '@pshetye/tools';
 import { Segmented, downloadBlob, formatBytes } from '@pshetye/tools/components/ui';
 import {

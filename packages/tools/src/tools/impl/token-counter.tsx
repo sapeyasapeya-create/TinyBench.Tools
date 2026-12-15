@@ -1,7 +1,7 @@
 // Token Counter (TOOL-121): counts tokens in text or chat messages for several tokenizer families,
 // exactly as their published tokenizers do. Shows how much of common context windows it fills, a
 // cost from prices you enter yourself (none are built in), and the tokens themselves, colored.
-// Tokenizer files (4–10 MB each) download once from this site; counting runs in a worker.
+// Tokenizer files (4–10 MB each) download once from this site (or the model hub in a build without models, #57); counting runs in a worker.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Checkbox, Dropzone, ErrorText, Field, IconButton, Meter, Note, Row, Segmented, Stack, Stat, StatGrid } from '../../components/ds';

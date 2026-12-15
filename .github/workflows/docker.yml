@@ -1,5 +1,7 @@
 # Self-hosted image (TOOL-153): build, start the container and test it, then publish
 # amd64 + arm64 to ghcr.io/techeretic/tinybench on release tags (v*) and manual runs.
+# Two variants (#57): the default image without the AI models (X.Y.Z, X.Y, latest), and the
+# -ai image that serves them itself (X.Y.Z-ai, X.Y-ai, latest-ai).
 # Pushes to main that change the Docker files only build and test.
 name: Docker
 
@@ -19,7 +21,16 @@ env:
 
 jobs:
   image:
+    name: image${{ matrix.suffix }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suffix: ''
+            models: '0'
+          - suffix: '-ai'
+            models: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -33,14 +44,15 @@ jobs:
           context: .
           load: true
           tags: tinybench:test
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          build-args: MODELS=${{ matrix.models }}
+          cache-from: type=gha,scope=image${{ matrix.suffix }}
+          cache-to: type=gha,scope=image${{ matrix.suffix }},mode=max
       - name: Start the container
         run: |
           docker run -d --name tinybench --read-only -p 8080:80 tinybench:test
           for i in $(seq 1 30); do curl -fsS http://localhost:8080/ > /dev/null && break; sleep 1; done
           curl -fsS http://localhost:8080/tools/merge-pdf/ | grep -q '<h1'
-          echo "Image size: $(docker image inspect tinybench:test --format '{{.Size}}' | awk '{printf "%.1f MB", $1/1048576}')"
+          echo "Image size (unpacked; the download is smaller): $(docker image inspect tinybench:test --format '{{.Size}}' | awk '{printf "%.1f MB", $1/1048576}')"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
@@ -59,6 +71,7 @@ jobs:
         env:
           CI: true
           TB_BASE_URL: http://localhost:8080
+          TB_SITE_MODELS: ${{ matrix.models }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
@@ -80,6 +93,7 @@ jobs:
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
           images: ${{ env.IMAGE }}
+          flavor: suffix=${{ matrix.suffix }},onlatest=true
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -93,16 +107,17 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-      # The published image works as the README says: docker run -p 8080:80 ghcr.io/techeretic/tinybench
+          build-args: MODELS=${{ matrix.models }}
+          cache-from: type=gha,scope=image${{ matrix.suffix }}
+      # The published image works as the README says: docker run -p 8080:80 ghcr.io/techeretic/tinybench[:latest-ai]
       - if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
         name: Run the published image (amd64 and arm64)
         run: |
           docker rm -f tinybench
-          docker buildx imagetools inspect ${{ env.IMAGE }} | grep 'Platform:'
+          docker buildx imagetools inspect ${{ env.IMAGE }}:latest${{ matrix.suffix }} | grep 'Platform:'
           # --platform fails if the image has no variant for it, so each run proves that variant.
           for arch in amd64 arm64; do
-            docker run -d --name tb-$arch --platform linux/$arch --pull always -p 8080:80 ${{ env.IMAGE }}
+            docker run -d --name tb-$arch --platform linux/$arch --pull always -p 8080:80 ${{ env.IMAGE }}:latest${{ matrix.suffix }}
             ok=""
             for i in $(seq 1 30); do curl -fsS http://localhost:8080/tools/merge-pdf/ | grep -q 'Merge PDF' && ok=1 && break; sleep 1; done
             [ -n "$ok" ] || { docker logs tb-$arch; exit 1; }
