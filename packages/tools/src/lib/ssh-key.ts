@@ -54,7 +54,8 @@ export function randomart(hash: Uint8Array, title: string): string {
   }
   const sx = 8, sy = 4;
   const center = (s: string) => { const pad = W - s.length; return s.length >= W ? s.slice(0, W) : '-'.repeat(Math.floor(pad / 2)) + s + '-'.repeat(pad - Math.floor(pad / 2)); };
-  const rows = field.map((r, ry) => '|' + r.map((v, rx) => (rx === sx && ry === sy ? 'S' : rx === x && ry === y ? 'E' : sym[v])).join('') + '|');
+  // A walk that ends where it started shows E, as ssh-keygen does.
+  const rows = field.map((r, ry) => '|' + r.map((v, rx) => (rx === x && ry === y ? 'E' : rx === sx && ry === sy ? 'S' : sym[v])).join('') + '|');
   return [`+${center(`[${title}]`)}+`, ...rows, `+${center('[SHA256]')}+`].join('\n');
 }
 

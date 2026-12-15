@@ -1,5 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chmodSync, readFileSync } from 'node:fs';
+import { randomart } from '../src/lib/ssh-key';
 import { test, expect, openTool, download } from './helpers';
 
 // Present if it runs at all (it has no harmless version flag, so ignore the exit code).
@@ -51,4 +52,11 @@ test('ssh key generator: each key is new, and changing type clears the old one',
   await expect(pub).not.toHaveText(first!);
   await page.getByRole('radio', { name: 'RSA 4096' }).click();
   await expect(pub).toHaveCount(0);
+});
+
+test('randomart that ends where it started shows E', () => {
+  // Each byte is four diagonal steps: 00 up-left, 11 down-right. 0b11001100 goes out and back twice.
+  const art = randomart(new Uint8Array(32).fill(0b11001100), 'ED25519 256').split('\n');
+  expect(art[5][9]).toBe('E');
+  expect(art.slice(1, -1).join('')).not.toContain('S');
 });
