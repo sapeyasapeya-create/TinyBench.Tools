@@ -135,7 +135,7 @@ export const tools = [
     summary: 'Make PDFs smaller for email and uploads.',
     description: 'Reduce PDF file size in your browser. Choose lossless cleanup, or strong compression that re-renders pages as optimized images.',
     keywords: ['compress', 'reduce', 'shrink', 'smaller', 'pdf size', 'optimize'],
-    howTo: ['Add a PDF.', 'Pick a compression level.', 'Compare sizes and download.'],
+    howTo: ['Add a PDF.', 'Pick a compression level.', 'Click Compress PDF, compare the sizes and download.'],
     about: [
       'Compress PDF makes a PDF smaller so it fits under an email or upload limit. Pick one of four levels and compare the new size with the original before you download. If the result is not smaller, the tool says so, and you can keep the original.',
       'Lossless rewrites the file’s structure and keeps everything: text stays selectable, links and form fields keep working. Savings are usually small. Balanced, Strong and Extreme turn each page into an image at 150, 110 or 72 DPI. That is what shrinks scans and photo-heavy PDFs the most, but the text is no longer selectable and links and form fields are removed. You can also convert the pages to grayscale for an even smaller file.',
@@ -409,7 +409,7 @@ export const tools = [
     summary: 'Convert images between PNG, JPEG, and WebP.',
     description: 'Convert images between PNG, JPEG, and WebP right in your browser, in batches.',
     keywords: ['image', 'convert', 'png', 'jpg', 'jpeg', 'webp', 'format'],
-    howTo: ['Drop images.', 'Pick an output format.', 'Download the converted files.'],
+    howTo: ['Pick an output format.', 'Drop images.', 'Download the converted files.'],
     about: [
       'Image Converter turns images into PNG, JPEG or WebP, one at a time or a whole batch. It reads any format your browser can open, which usually includes PNG, JPEG, WebP, GIF, BMP, AVIF and SVG. Pick the format, drop the files and download them, separately or all at once.',
       'Choose WebP for the web: it is usually much smaller than JPEG or PNG at the same quality. Choose JPEG for the widest support, and PNG when you need sharp edges or transparency. JPEG has no transparency, so transparent areas get the background color you pick. Converting also leaves out the photo’s hidden details, such as the location.',
@@ -1038,7 +1038,7 @@ export const tools = [
     summary: 'Resize images by pixels or percentage, in batches.',
     description: 'Resize one or many images to exact pixel dimensions or a percentage, keeping the aspect ratio. Download singly or as a ZIP.',
     keywords: ['resize', 'scale', 'image', 'dimensions', 'width', 'height', 'smaller', 'batch'],
-    howTo: ['Drop images.', 'Set a width, height, or percentage.', 'Download the resized images.'],
+    howTo: ['Drop images.', 'Set a width, height, or percentage.', 'Click Resize, then download the result.'],
     about: [
       'Image Resizer changes the size of one image or a whole batch. Set a width or a height and the other side follows the aspect ratio, fit the images inside a box, scale them by a percentage from 5 to 200%, or stretch them to exact dimensions. Smaller images are never made larger unless you allow it.',
       'You can keep each image’s format or save as JPEG, PNG or WebP, with a quality slider for JPEG and WebP. Download the images one at a time, or all of them at once as a ZIP. Photos are turned the right way up from their orientation tag, and the resized copies leave out hidden details like the location.',
