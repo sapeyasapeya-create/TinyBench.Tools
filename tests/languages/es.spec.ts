@@ -20,7 +20,7 @@ test('every page is in Spanish and fits a small phone', async ({ page }) => {
 
 test('privacy page says the English version counts, and pages say AI translated them', async ({ page }) => {
   await page.goto('/es/privacy/');
-  await expect(page.getByTestId('english-counts')).toContainText('vale la versión en inglés');
+  await expect(page.getByTestId('english-counts')).toContainText('prevalece la versión en inglés');
   await expect(page.getByTestId('by-ai')).toContainText('tradujo una IA');
   await expect(page.getByTestId('by-ai').getByRole('link')).toHaveCount(2);
 });
@@ -50,7 +50,7 @@ test('json-formatter explains a mistake, and base64 and passwords work', async (
 });
 
 test('search finds tools by Spanish words', async ({ page }) => {
-  await page.goto('/es/');
+  await page.goto('/es/', { waitUntil: 'networkidle' }); // the shortcut works once the page's code has loaded
   await page.keyboard.press('/');
   await page.keyboard.type('juntar pdf');
   await expect(page.getByRole('option').first()).toContainText('Merge PDF');

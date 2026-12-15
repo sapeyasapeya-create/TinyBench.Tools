@@ -35,6 +35,8 @@ January 2027, tool names stay in English too, because some are about to change.
 
 ## Good to know
 
-- Write "archivo", not "fichero", and "computadora" only where "dispositivo" doesn't work: both are regional.
+- Write "archivo", not "fichero", which is regional.
 - Titles and buttons have one capital letter, at the start: "Unir archivos PDF".
-- Decimals: leave the number to the page. Numbers in text follow 1.234,5.
+- Avoid "computadora" and "ordenador": write "dispositivo", or "versión de escritorio" for the desktop app.
+- A meter for passwords shows "fortaleza", not "seguridad", which promises more.
+- Decimals: leave the number to the page. In text, write four digits without a separator (2048).
