@@ -1,5 +1,8 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { chmodSync, readFileSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
+import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { randomart } from '../src/lib/ssh-key';
 import { test, expect, openTool, download } from './helpers';
 
@@ -59,4 +62,16 @@ test('randomart that ends where it started shows E', () => {
   const art = randomart(new Uint8Array(32).fill(0b11001100), 'ED25519 256').split('\n');
   expect(art[5][9]).toBe('E');
   expect(art.slice(1, -1).join('')).not.toContain('S');
+});
+
+// Rare drawings (a walk that ends on its start, or crosses one spot 14 times) need many keys to show up.
+test('3000 drawings match ssh-keygen', () => {
+  test.skip(!hasKeygen, 'ssh-keygen not installed');
+  const field = (b: Buffer) => { const n = Buffer.alloc(4); n.writeUInt32BE(b.length); return Buffer.concat([n, b]); };
+  const blobs = Array.from({ length: 3000 }, () => Buffer.concat([field(Buffer.from('ssh-ed25519')), field(randomBytes(32))]));
+  const file = join(mkdtempSync(join(tmpdir(), 'tb-ssh-')), 'keys.pub');
+  writeFileSync(file, blobs.map((b) => `ssh-ed25519 ${b.toString('base64')} x\n`).join(''));
+  const lines = execFileSync('ssh-keygen', ['-lv', '-f', file], { encoding: 'utf8', maxBuffer: 1e8 }).trim().split('\n');
+  const different = blobs.filter((b, i) => lines.slice(i * 12 + 1, i * 12 + 12).join('\n') !== randomart(createHash('sha256').update(b).digest(), 'ED25519 256'));
+  expect(different.length).toBe(0);
 });

@@ -48,7 +48,7 @@ export function randomart(hash: Uint8Array, title: string): string {
     for (let i = 0; i < 4; i++) {
       x = Math.max(0, Math.min(W - 1, x + (b & 1 ? 1 : -1)));
       y = Math.max(0, Math.min(H - 1, y + (b & 2 ? 1 : -1)));
-      if (field[y][x] < sym.length - 2) field[y][x]++;
+      if (field[y][x] < sym.length - 1) field[y][x]++;
       b >>= 2;
     }
   }
