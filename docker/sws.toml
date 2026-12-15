@@ -1,7 +1,7 @@
 # static-web-server settings for the self-hosted image (TOOL-153).
 [general]
 host = "::"
-port = 80
+# No port here: a value in this file would override SERVER_PORT. The server's default is 80.
 root = "/public"
 page404 = "/public/404.html"
 log-level = "warn"

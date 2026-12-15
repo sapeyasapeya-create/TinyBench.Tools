@@ -52,6 +52,12 @@ jobs:
           docker run -d --name tinybench --read-only -p 8080:80 tinybench:test
           for i in $(seq 1 30); do curl -fsS http://localhost:8080/ > /dev/null && break; sleep 1; done
           curl -fsS http://localhost:8080/tools/merge-pdf/ | grep -q '<h1'
+          # SERVER_PORT moves the port inside the container, as a non-root user too (app catalogs rely on it).
+          docker run -d --name tinybench-port --read-only --cap-drop ALL --user 568:568 -e SERVER_PORT=8123 -p 8081:8123 tinybench:test
+          ok=""
+          for i in $(seq 1 30); do curl -fsS http://localhost:8081/tools/merge-pdf/ | grep -q '<h1' && ok=1 && break; sleep 1; done
+          [ -n "$ok" ] || { docker logs tinybench-port; exit 1; }
+          docker rm -f tinybench-port
           echo "Image size (unpacked; the download is smaller): $(docker image inspect tinybench:test --format '{{.Size}}' | awk '{printf "%.1f MB", $1/1048576}')"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
