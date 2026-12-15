@@ -29,9 +29,9 @@ const raw = { image: IMAGE };
     <p class="tb-lead">{t('lead')}</p>
 
     <h2 class="tb-display sm" id="start">{t('start')}</h2>
-    <pre class="tb-code"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}</code></pre>
+    <pre class="tb-code" tabindex="0"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}</code></pre>
     <p set:html={html(t, 'startText', { links })} />
-    <pre class="tb-code"><code>docker compose up -d</code></pre>
+    <pre class="tb-code" tabindex="0"><code>docker compose up -d</code></pre>
 
     <h2 class="tb-display sm" id="ai">{t('ai')}</h2>
     <p set:html={html(t, 'aiText', { raw })} />
@@ -46,7 +46,7 @@ const raw = { image: IMAGE };
     <p set:html={html(t, 'offlineText')} />
 
     <h2 class="tb-display sm" id="build">{t('build')}</h2>
-    <pre class="tb-code"><code>docker build -t tinybench .</code></pre>
+    <pre class="tb-code" tabindex="0"><code>docker build -t tinybench .</code></pre>
     <p set:html={html(t, 'buildModels')} />
     <p set:html={html(t, 'license', { links })} />
   </main>

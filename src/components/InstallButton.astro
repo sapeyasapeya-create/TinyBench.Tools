@@ -1,11 +1,11 @@
 ---
-// Install button (TOOL-144); wired up by public/install.js. Hidden until that script shows it,
-// and never in the macOS app, which is already an app.
+// Install button (TOOL-144); wired up by public/install.js. Hidden by site.css where the site
+// already runs as an app, and never in the macOS app, which is already an app.
 import { t } from '../../design-system/components/text';
 const app = import.meta.env.PUBLIC_TB_APP === '1';
 ---
 {!app && (
-  <button type="button" class="btn tb-install-btn" data-install hidden title={t('installTitle')}>
+  <button type="button" class="btn tb-install-btn" data-install title={t('installTitle')}>
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" /></svg>
     <span>{t('install')}</span>
   </button>

@@ -57,11 +57,12 @@ npm run new-tool -- <slug> --name "Tool Name" --category <category>
 - `category`: one of `pdf`, `developer`, `text`, `design`, `images`, `utilities`, `security`, `media`, `ai`.
 - `--icon <name>` (optional): an icon from `packages/tools/src/lib/icons.ts`. It defaults to the category's icon; add a new one there if none fits (24×24, stroke paths only).
 
-This creates three things, and the result already works and passes its test:
+This creates four things, and the result already works and passes its test:
 
 | File | What to do with it |
 | --- | --- |
 | `packages/tools/src/tools/impl/<slug>.tsx` | The tool: a React component, exported as default. Replace the example (it upper-cases text) with your tool. |
+| `packages/tools/src/i18n/en/<slug>.ts` | Everything people read in the tool. Use it as `t('key')`, so the tool can be translated ([how](docs/i18n.md#messages)). |
 | `packages/tools/src/tools/registry.js` | Its entry, at the end of `tools`. Fill in every `TODO` line (below). |
 | `packages/tools/tests/<slug>.spec.ts` | Its test. Make it test the tool's main job. |
 
@@ -114,6 +115,7 @@ These are what CI runs on your pull request. Run them before you push:
 
 ```sh
 npm run typecheck:tools && npm run check:ds         # types and design-system rules
+npm run check:text                                  # text is in message files, ready to translate
 npm run test:changed                                # builds, then only the tests your change can affect
 ```
 

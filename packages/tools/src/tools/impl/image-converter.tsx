@@ -27,7 +27,7 @@ export default function ImageConverter() {
     const other: File[] = [];
     for (const f of files.filter((x) => x.type.startsWith('image/') || /\.(heic|heif|avif|bmp|gif|ico|svg)$/i.test(x.name) || kindOf(x) === 'raw')) {
       try {
-        if (kindOf(f) === 'raw') throw new Error('raw');
+        if (kindOf(f) === 'raw') throw new Error('raw'); // text-ok: caught below
         const { blob } = await reencode(f, format, quality, 0, bg);
         out.push({ name: renameExt(f.name, EXT[format]), blob, url: URL.createObjectURL(blob) });
       } catch {

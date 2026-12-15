@@ -45,6 +45,8 @@ jobs:
           restore-keys: tools-models-
       - run: npm run typecheck:tools
       - run: npm run check:ds
+      # No English outside message files, and no mistakes in translations (docs/i18n.md).
+      - run: npm run check:text && npm run translations -- --check
       # The test browser and its system packages, cached between runs (#20, scripts/ci-browser.sh).
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:

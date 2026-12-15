@@ -2,3 +2,9 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/geist-mono';
+
+/* Stand-ins for the moment before the fonts arrive: the device's own Arial, stretched to the same
+   widths and line heights, so lines don't wrap differently and the page doesn't jump (#67). */
+@font-face { font-family: 'Inter Stand-in'; src: local('Arial'), local('Liberation Sans'); font-weight: 100 500; size-adjust: 105.8%; ascent-override: 91.6%; descent-override: 22.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); font-weight: 600 900; size-adjust: 100.4%; ascent-override: 96.5%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: 'Space Grotesk Stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); font-weight: 300 700; size-adjust: 101.1%; ascent-override: 97.3%; descent-override: 28.9%; line-gap-override: 0%; }

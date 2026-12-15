@@ -34,6 +34,7 @@
     "measure": "node --experimental-strip-types scripts/measure-tools.mjs",
     "new-tool": "node scripts/new-tool.mjs",
     "typecheck:tools": "npm run typecheck -w @pshetye/tools",
+    "check:text": "node packages/tools/scripts/check-text.mjs",
     "check:ds": "npm run check:ds -w @pshetye/tools",
     "build:tools": "npm run build -w @pshetye/tools",
     "test:tools": "npm test -w @pshetye/tools",

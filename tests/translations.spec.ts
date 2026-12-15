@@ -99,7 +99,7 @@ test.describe('translation files', () => {
       'site/nowhere.json': { a: 'b' },
       'site/home.json': { search: 'Buscar herramientas', step1: '<b>Abre</b> una <i>herramienta</i>', title: '', nope: 'x' },
       'site/settings.json': { restored: { one: 'Se restauró {n}.', few: '{n}' }, light: { other: 'Claro' }, deleteModel: 'Borrar {model} {model}' },
-      'tools/registry.json': { tools: { 'merge-pdf': { name: 'Unir', faq: ['privacidad'] }, nope: { name: 'x' } } },
+      'tools/registry.json': { tools: { 'merge-pdf': { faq: ['privacidad'] }, nope: { name: 'x' } } },
       'site/status.json': { home: { search: 'perfect' } },
     }));
     expect(mistakes).toEqual([
@@ -118,6 +118,16 @@ test.describe('translation files', () => {
     ]);
     const good = { 'site/settings.json': { restored: { one: 'Se restauró un elemento.', many: '{n} de elementos.', other: '{n} elementos.' } }, 'tools/registry.json': { tools: { 'merge-pdf': merge }, faq: { privacy } } };
     expect(check(en, 'es', spanish(good))).toEqual([]);
+  });
+
+  test('a tool is called the same everywhere', async () => {
+    const en = await english();
+    const names = { 'tools/registry.json': { tools: { 'unlock-pdf': { name: 'Desbloquear PDF' } } } };
+    const locked = (text: string) => check(en, 'es', spanish({ ...names, 'tools/pdf.json': { locked: text } }));
+    expect(locked('Quita antes la contraseña con Desbloquear PDF.')).toEqual([]);
+    for (const wrong of ['Quita antes la contraseña con Unlock PDF.', 'Quita antes la contraseña.']) {
+      expect(locked(wrong)).toEqual(['es/pdf.json locked: "Unlock PDF" is called "Desbloquear PDF" in this language']);
+    }
   });
 
   test('complete, partly done and out of date', async () => {
@@ -144,6 +154,17 @@ test.describe('translation files', () => {
     expect(row(es, 'slug-generator', changed)).toMatch(/^out of date \(1 of/);
     es.status = stamp(changed, es, 'draft');
     expect(es.status.tools.registry['tools.slug-generator.name']).toMatch(/^draft:/);
+  });
+
+  test('plain text is found wherever a person would read it, and nowhere else', async () => {
+    const { plainText } = await import('../packages/tools/scripts/check-text.mjs');
+    const found = (code: string) => plainText('x.tsx', code).map((p: { text: string }) => p.text);
+    for (const code of ['<p>Drop a file</p>', '<p>{busy ? `Reading ${n}` : t("a")}</p>', '<input placeholder="Find" />', '<b aria-label={on ? "Hide" : t("a")} />', "x = [{ value: 'a', label: 'Width' }]", "throw new Error('Too big')", "setError('Too big')", '<p>{n} files</p>']) {
+      expect(found(code), code).toHaveLength(1);
+    }
+    for (const code of ['<p>{t("drop")}</p>', '<p className="muted small">{n} × {m}</p>', "x = [{ value: 'png', label: 'PNG' }]", '<p>→ {a}</p>', "throw new Error('raw'); // text-ok: caught below", "const s = 'Hello world'", '<option value="jpg">JPEG</option>']) {
+      expect(found(code), code).toEqual([]);
+    }
   });
 
   test('flat names', () => {

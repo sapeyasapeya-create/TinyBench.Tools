@@ -19,7 +19,7 @@ From the TinyBench.Tools repo root:
 
 ```sh
 export PATH=$HOME/.nvm/versions/node/v22.23.5/bin:$PATH   # Node >= 22.23.4 locally
-npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run test:tools
+npm run typecheck:tools && npm run check:ds && npm run check:text && npm run build:tools && npm run test:tools
 npx astro check && npm run build && npm test               # the site, which uses the library
 ```
 

@@ -15,6 +15,8 @@
 //   selects the whole suite.
 // - Selected tools run their own spec files, the accessibility scan and the site's per-tool checks,
 //   limited to those tools through TB_TOOLS (see selected() in each tests/helpers.ts).
+// - A translation (src/i18n/<language>/*.json, here or in the library) runs the message check and
+//   the language suite. English text (src/i18n/en/*.ts) counts as code of the tools that use it.
 // - A changed spec file runs itself. Docs (*.md, docs/, LICENSE, NOTICE) run nothing. Anything else
 //   at the site level runs the whole site suite.
 // When unsure it runs more, never less. The daily CI run tests everything, so a miss shows up there.
@@ -119,7 +121,9 @@ function plan(changed) {
     if (DOCS(f) || DOCKER_ONLY(f)) continue;
     if (f.startsWith(`${LIB}/`)) {
       if (/^packages\/tools\/tests\/[^/]+\.spec\.ts$/.test(f)) { p.tools.specs.add(f); continue; }
-      if (f === `${LIB}/scripts/check-ds.mjs`) continue; // a check of its own, not a test input
+      if (/^packages\/tools\/scripts\/(check-ds\.mjs|check-text\.mjs|text-todo\.json)$/.test(f)) continue; // checks of their own, not test inputs
+      // A translation: the message check and every page in the language, never the English tests.
+      if (/^packages\/tools\/src\/i18n\/[\w-]+\/[\w-]+\.json$/.test(f)) { p.site.languages = true; p.site.specs.add('tests/translations.spec.ts'); continue; }
       if (f.startsWith(IMPL) && f.endsWith('.tsx')) {
         if (!existsSync(join(ROOT, f))) { p.tools.all = p.site.all = true; why.push(`${f} removed`); continue; }
         p.tools.slugs.add(slugOf(f)); p.site.slugs.add(slugOf(f)); continue;
@@ -148,6 +152,7 @@ function plan(changed) {
       if (f.startsWith(`${LIB}/bin/`) || f === `${LIB}/package.json`) { p.site.all = true; }
       continue;
     }
+    if (/^src\/i18n\/[\w-]+\/[\w-]+\.json$/.test(f)) { p.site.languages = true; p.site.specs.add('tests/translations.spec.ts'); continue; }
     if (f.startsWith('tests/languages/')) { p.site.languages = true; continue; }
     if (/^tests\/[^/]+\.spec\.ts$/.test(f) || f === 'tests/top10/top10.spec.ts') { p.site.specs.add(f); continue; }
     if (f.startsWith('design-system/preview/') || f.startsWith('.github/') && !f.startsWith('.github/workflows/')) continue;

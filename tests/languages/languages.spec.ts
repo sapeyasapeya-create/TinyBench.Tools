@@ -16,6 +16,9 @@ const LEFT = `/tools/${left.slug}/`;
 // Text that is the same in every language.
 const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', 'English', '⌘K', 'esc', 'TinyBench.Tools', ', and' /* Intl's own list wording */]);
 
+/** The 10 tools whose own text is translated too (tests/top10). */
+const TOP10 = [...new Set([...readFileSync('tests/top10/top10.spec.ts', 'utf8').matchAll(/test\(['`]([a-z0-9-]+):/g)].map((m) => m[1]))];
+
 test.describe('built pages', () => {
   test('every English page has a version, except Credits and What\'s new', () => {
     const en = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html') && !/^(en-xa|og)\//.test(f)).map((f) => `/${f.replace(/index\.html$/, '')}`);
@@ -71,6 +74,18 @@ test.describe('built pages', () => {
       expect(entry(url)).toContain('hreflang="x-default" href="https://tinybench.tools/about/"');
     }
     expect(entry('https://tinybench.tools/credits/')).not.toContain('hreflang');
+  });
+
+  test('every hreflang link leads to a page that links back', () => {
+    const files = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => /(^|\/)index\.html$/.test(f));
+    const links = new Map(files.map((f) => {
+      const html = readFileSync(`${DIST}/${f}`, 'utf8');
+      const own = `https://tinybench.tools/${f.replace(/index\.html$/, '')}`;
+      return [own, [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => m[2])];
+    }));
+    const wrong = [...links].flatMap(([from, to]) => to.filter((u) => !links.get(u)?.includes(from)).map((u) => `${from} -> ${u}`));
+    expect([...links.values()].filter((l) => l.length).length).toBeGreaterThan(200);
+    expect(wrong).toEqual([]);
   });
 
   test('the installed app has its own start page and stays one app', () => {
@@ -262,7 +277,43 @@ test.describe('404', () => {
   });
 });
 
-for (const path of ['/', '/category/ai/', '/tools/merge-pdf/', '/flows/', '/flows/image-flows/', '/settings/', '/privacy/', '/about/', '/self-host/']) {
+const KINDS = ['/', '/category/ai/', '/tools/merge-pdf/', '/flows/', '/flows/image-flows/', '/settings/', '/privacy/', '/about/', '/self-host/'];
+for (const scheme of ['light', 'dark'] as const) {
+  test(`contrast and accessibility with longer text: ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 412, height: 900 });
+    const found: string[] = [];
+    for (const path of KINDS) {
+      await page.goto(`/en-xa${path}`, { waitUntil: 'networkidle' });
+      const { violations } = await new AxeBuilder({ page }).exclude('.tb-wordmark').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      found.push(...violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`));
+    }
+    expect(found).toEqual([]);
+  });
+}
+
+// Tool pages reserve a tool's height while its code loads (src/data/tool-heights.json, measured in
+// English). Longer text must not push the rest of the page down much once the tool is there.
+for (const width of [412, 1350]) {
+  test(`tool pages don't jump with longer text, ${width} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.addInitScript(() => {
+      (window as any).shift = 0;
+      new PerformanceObserver((l) => { for (const e of l.getEntries() as any[]) if (!e.hadRecentInput) (window as any).shift += e.value; }).observe({ type: 'layout-shift', buffered: true });
+    });
+    const shifts: Record<string, number> = {};
+    for (const slug of TOP10) {
+      await page.goto(`/en-xa/tools/${slug}/`, { waitUntil: 'networkidle' });
+      await expect(page.locator('.tool-root button, .tool-root input').first()).toBeAttached();
+      await expect(page.locator('.tool-root')).toContainText('~'); // the tool itself is in the test language
+      await page.waitForTimeout(300);
+      shifts[slug] = await page.evaluate(() => (window as any).shift);
+    }
+    expect(Object.entries(shifts).filter(([, v]) => v > 0.1)).toEqual([]); // 0.1 is the limit for a good page
+  });
+}
+
+for (const path of KINDS) {
   test(`fits a phone: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 412, height: 900 });
     await page.goto(`/en-xa${path}`, { waitUntil: 'networkidle' });

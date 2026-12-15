@@ -25,8 +25,7 @@
         : [s('menu', 'Open the browser menu (⋮ or …).'), s('menuInstall', 'Choose Install TinyBench, or Cast, save and share → Install page as app.'), s('menuHave', 'If you don\'t see it, TinyBench may already be installed: look in your apps.')];
 
   document.addEventListener('DOMContentLoaded', () => {
-    if (installed()) return; // already running as an app: buttons stay hidden
-    buttons().forEach((b) => (b.hidden = false));
+    if (installed()) return hide(); // already running as an app
     document.addEventListener('click', async (e) => {
       if (!e.target.closest?.('[data-install]')) return;
       if (deferred) {

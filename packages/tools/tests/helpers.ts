@@ -229,5 +229,5 @@ export async function plainEnglish(page: Page, allowed: (string | RegExp)[] = []
     return out;
   });
   const names = [/\S+\.(pdf|jpg|png|webp|txt|zip|dng)/g, 'JPEG', 'PNG', 'WebP', ...allowed];
-  return [...new Set(texts.filter((x) => names.reduce<string>((s, n) => s.replaceAll(typeof n === 'string' ? n : new RegExp(n.source, 'g'), ''), x).match(/[a-z]*[aeiouycnAEIOUYCN][a-z]*/i)))];
+  return [...new Set(texts.filter((x) => names.reduce<string>((s, n) => s.replaceAll(typeof n === 'string' ? n : new RegExp(n, n.flags.replace('g', '') + 'g'), ''), x).match(/[a-z]*[aeiouycnAEIOUYCN][a-z]*/i)))];
 }

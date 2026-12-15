@@ -3,8 +3,8 @@
 //
 //   npm run new-tool -- <slug> --name "Tool Name" --category <category> [--icon <icon>]
 //
-// Writes packages/tools/src/tools/impl/<slug>.tsx and packages/tools/tests/<slug>.spec.ts, and
-// adds the entry at the end of `tools` in packages/tools/src/tools/registry.js. See CONTRIBUTING.md.
+// Writes packages/tools/src/tools/impl/<slug>.tsx, its text in packages/tools/src/i18n/en/<slug>.ts
+// and packages/tools/tests/<slug>.spec.ts, and adds the entry at the end of `tools` in packages/tools/src/tools/registry.js. See CONTRIBUTING.md.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,8 +33,9 @@ const icon = opt('icon') ?? cat.icon;
 if (!icons.has(icon)) fail(`unknown icon "${icon}": pick one from packages/tools/src/lib/icons.ts, or add yours there`);
 
 const implFile = join(lib, `src/tools/impl/${slug}.tsx`);
+const textFile = join(lib, `src/i18n/en/${slug}.ts`);
 const testFile = join(lib, `tests/${slug}.spec.ts`);
-for (const f of [implFile, testFile]) if (existsSync(f)) fail(`${f} already exists`);
+for (const f of [implFile, textFile, testFile]) if (existsSync(f)) fail(`${f} already exists`);
 
 const component = name.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toUpperCase()).replace(/^(\d)/, 'Tool$1');
 const id = slug.split('-').map((w) => w[0]).join('');
@@ -43,6 +44,10 @@ const q = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 // A starting point that already works: text in, a result out, copy. Replace the transform and the UI.
 writeFileSync(implFile, `import { useMemo, useState } from 'react';
 import { CopyButton, Field, Grid2, Note, Output, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/${slug}';
+
+const t = messages('${slug}', en);
 
 // TODO: the tool's real work. Keep it a plain function so tests (and you) can reason about it.
 function transform(input: string): string {
@@ -56,29 +61,43 @@ export default function ${component}() {
   return (
     <Stack>
       <Grid2>
-        <Field label="Input" htmlFor="${id}-in">
+        <Field label={t('input')} htmlFor="${id}-in">
           <textarea id="${id}-in" value={input} onChange={(e) => setInput(e.target.value)} />
         </Field>
-        <Field label="Result">
+        <Field label={t('result')}>
           <Output data-testid="${id}-out">{output}</Output>
         </Field>
       </Grid2>
       <Row>
         <CopyButton text={output} />
       </Row>
-      <Note>Everything happens in your browser: nothing you type is sent anywhere.</Note>
+      <Note>{t('private')}</Note>
     </Stack>
   );
 }
 `);
 
-writeFileSync(testFile, `import { test, expect, openTool } from './helpers';
+// Everything people read is here, so the tool can be translated (docs/i18n.md).
+writeFileSync(textFile, `export default {
+  input: 'Input',
+  result: 'Result',
+  private: 'Everything happens in your browser: nothing you type is sent anywhere.',
+} as const;
+`);
+
+writeFileSync(testFile, `import { test, expect, openInTestLanguage, openTool, plainEnglish } from './helpers';
 
 // TODO: test the tool's main job, including an edge case or two.
 test('${slug}: turns the input into the result', async ({ page }) => {
   await openTool(page, '${slug}');
   await page.getByLabel('Input').fill('abc');
   await expect(page.getByTestId('${id}-out')).toHaveText('ABC');
+});
+
+// Visit every screen here, errors too: text that isn't in src/i18n/en/${slug}.ts shows up as plain English.
+test('${slug}: every word is in its message file', async ({ page }) => {
+  await openInTestLanguage(page, '${slug}');
+  expect(await plainEnglish(page, [/Hello from .*/i])).toEqual([]);
 });
 `);
 
@@ -103,6 +122,7 @@ writeFileSync(regFile, reg.slice(0, end) + '\n' + entry + reg.slice(end));
 
 console.log(`Created ${name} (${slug}) in ${cat.name}:
   the tool        packages/tools/src/tools/impl/${slug}.tsx
+  its text        packages/tools/src/i18n/en/${slug}.ts
   its entry       packages/tools/src/tools/registry.js (at the end of the list)
   its test        packages/tools/tests/${slug}.spec.ts
 

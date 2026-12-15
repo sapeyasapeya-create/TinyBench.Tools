@@ -85,7 +85,7 @@ test('only the site\'s test build uses the test language', () => {
     (readdirSync(root + dir, { recursive: true }) as string[])
       .filter((f) => /\.(tsx?|js|astro)$/.test(f) && !f.endsWith('i18n/test-language.ts'))
       .filter((f) => /from '[^']*test-language'|import\([^)]*test-language/.test(readFileSync(`${root}${dir}/${f}`, 'utf8'))));
-  expect(uses).toEqual(['lib/languages.ts']); // at build time only: nothing a browser loads
+  expect(uses).toEqual(['i18n/load.ts', 'lib/languages.ts']); // load.ts: in the test build only, which build-sw.mjs checks
 });
 
 test.describe('formats on an English page', () => {

@@ -20,6 +20,8 @@ function load(language: string, id: string): Promise<void> {
 export async function withMessages<T>(id: string, code: () => Promise<T>): Promise<T> {
   const { language } = toolsConfig();
   if (language === 'en') return code();
+  // The site's test build (npm run build:langs). The condition is false in a release, so this isn't in it.
+  if (import.meta.env.PUBLIC_TB_TEST_LANG === '1' && language === 'en-XA') (await import('./test-language')).useTestLanguage();
   const first = load(language, id);
   const m = await code();
   // The code has now named every message file it uses, shared parts included.

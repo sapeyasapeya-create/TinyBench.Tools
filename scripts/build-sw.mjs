@@ -51,8 +51,8 @@ async function walk(dir) {
 }
 
 // The test language (docs/i18n.md) is for `npm run build:langs`, never for a release.
-if (RELEASE && existsSync(join(DIST, 'en-xa'))) {
-  console.error('sw.js: dist/ has pages in the test language (en-XA). Build without PUBLIC_TB_TEST_LANG.');
+if (RELEASE && (existsSync(join(DIST, 'en-xa')) || (await readdir(join(DIST, '_astro'))).some((f) => f.startsWith('test-language')))) {
+  console.error('sw.js: dist/ has the test language (en-XA). Build without PUBLIC_TB_TEST_LANG.');
   process.exit(1);
 }
 

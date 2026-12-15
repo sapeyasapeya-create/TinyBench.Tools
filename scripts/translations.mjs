@@ -108,6 +108,11 @@ const marks = (s) => [...s.matchAll(/\{\w+\}|<\/?\w+>/g)].map((m) => m[0]).sort(
 /** Mistakes in a language's files, as readable lines. Missing messages aren't mistakes: they stay English. */
 export function check(en, code, { texts, status }) {
   const problems = [];
+  // Tools with a translated name of two words or more. Messages that mention one must use that name.
+  const renamed = tools.flatMap((t) => {
+    const own = texts.tools?.registry?.[`tools.${t.slug}.name`];
+    return own && own !== t.name && t.name.includes(' ') ? [[t.name, own]] : [];
+  });
   const forms = new Intl.PluralRules(code).resolvedOptions().pluralCategories.sort();
   for (const place of Object.keys(texts)) {
     for (const [id, own] of Object.entries(texts[place])) {
@@ -123,6 +128,11 @@ export function check(en, code, { texts, status }) {
         if (kind(m) === 'plural') {
           if (!m.other) problems.push(`${where(key)}: a plural needs "other"`);
           for (const f of Object.keys(m)) if (!forms.includes(f)) problems.push(`${where(key)}: this language has no plural form "${f}" (it has ${forms.join(', ')})`);
+        }
+        const text = (x) => JSON.stringify(x).toLowerCase();
+        for (const [name, own] of renamed) {
+          if (key.endsWith('.name') || key.endsWith('.keywords') || !text(from).includes(name.toLowerCase())) continue;
+          if (text(m).includes(name.toLowerCase()) || !text(m).includes(own.toLowerCase())) problems.push(`${where(key)}: "${name}" is called "${own}" in this language`);
         }
         if (kind(m) === 'question') { for (const f of ['q', 'a']) if (!m[f]) problems.push(`${where(key)}: no "${f}"`); continue; }
         if (kind(m) === 'list') {

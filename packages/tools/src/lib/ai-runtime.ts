@@ -174,7 +174,7 @@ export class ModelSession {
 
   close() {
     this.worker.postMessage({ type: 'close' });
-    for (const p of this.pending.values()) p.reject(new Error('Closed.'));
+    for (const p of this.pending.values()) p.reject(new Error('Closed.')); // text-ok: nobody is waiting any more
     this.pending.clear();
   }
 }
@@ -199,7 +199,7 @@ export interface ModelState {
 
 export function useModel(id: string): ModelState {
   const spec = modelSpec(id);
-  if (!spec) throw new Error(`Unknown AI model "${id}". Register it with registerModels().`);
+  if (!spec) throw new Error(`Unknown AI model "${id}". Register it with registerModels().`); // text-ok: for developers
   const total = modelBytes(spec);
   const [s, setS] = useState<Pick<ModelState, 'status' | 'loaded' | 'backend' | 'message'>>({ status: 'checking', loaded: 0 });
   const job = useRef<DownloadHandle | null>(null);
