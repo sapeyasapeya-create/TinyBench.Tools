@@ -30,8 +30,9 @@ every page.
 | AI model | modelo de IA |
 | Nothing is uploaded. | No se sube nada. |
 
-The name **TinyBench.Tools** and the names of formats (PDF, JSON, WebP) stay as they are. Until
-January 2027, tool names stay in English too, because some are about to change.
+The name **TinyBench.Tools** and the names of formats (PDF, JSON, WebP) stay as they are.
+Tool names are what people would search for: "Unir PDF". A tool without a Spanish page yet keeps its
+English name.
 
 ## Good to know
 

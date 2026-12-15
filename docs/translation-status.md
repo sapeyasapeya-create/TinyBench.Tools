@@ -26,13 +26,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf | translated and checked by AI |
 | ui | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
-| merge-pdf | translated and checked by AI |
-| compress-pdf | translated and checked by AI |
-| json-formatter | translated and checked by AI |
-| base64 | translated and checked by AI |
-| image-compressor | translated and checked by AI |
-| image-converter | translated and checked by AI |
-| qr-code-generator | translated and checked by AI |
-| password-generator | translated and checked by AI |
-| image-resizer | translated and checked by AI |
-| pdf-to-text | translated and checked by AI |
+| merge-pdf | translated |
+| compress-pdf | translated |
+| json-formatter | translated |
+| base64 | translated |
+| image-compressor | translated |
+| image-converter | translated |
+| qr-code-generator | translated |
+| password-generator | translated |
+| image-resizer | translated |
+| pdf-to-text | translated |

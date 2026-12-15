@@ -32,7 +32,7 @@ test('merge-pdf joins two files', async ({ page }) => {
     { name: 'a.pdf', mimeType: 'application/pdf', buffer: await pdf() }, { name: 'b.pdf', mimeType: 'application/pdf', buffer: await pdf() },
   ]);
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Unir los PDF' }).click();
+  await page.getByRole('button', { name: 'Unir PDF' }).click();
   const file = await download;
   expect(file.suggestedFilename()).toBe('unido.pdf');
   expect((await PDFDocument.load(readFileSync((await file.path())!))).getPageCount()).toBe(2);
@@ -53,5 +53,5 @@ test('search finds tools by Spanish words', async ({ page }) => {
   await page.goto('/es/', { waitUntil: 'networkidle' }); // the shortcut works once the page's code has loaded
   await page.keyboard.press('/');
   await page.keyboard.type('juntar pdf');
-  await expect(page.getByRole('option').first()).toContainText('Merge PDF');
+  await expect(page.getByRole('option').first()).toContainText('Unir PDF');
 });
