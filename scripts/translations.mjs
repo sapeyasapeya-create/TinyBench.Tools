@@ -132,7 +132,8 @@ export function check(en, code, { texts, status }) {
         const text = (x) => JSON.stringify(x).toLowerCase();
         for (const [name, own] of renamed) {
           if (key.endsWith('.name') || key.endsWith('.keywords') || !text(from).includes(name.toLowerCase())) continue;
-          if (text(m).includes(name.toLowerCase()) || !text(m).includes(own.toLowerCase())) problems.push(`${where(key)}: "${name}" is called "${own}" in this language`);
+          // Descriptions may say "this tool" instead; a button or an error must give the name.
+          if (text(m).includes(name.toLowerCase()) || (id !== 'registry' && !text(m).includes(own.toLowerCase()))) problems.push(`${where(key)}: "${name}" is called "${own}" in this language`);
         }
         if (kind(m) === 'question') { for (const f of ['q', 'a']) if (!m[f]) problems.push(`${where(key)}: no "${f}"`); continue; }
         if (kind(m) === 'list') {
