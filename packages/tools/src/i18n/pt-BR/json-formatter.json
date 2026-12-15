@@ -1,0 +1,13 @@
+{
+  "spaces": {
+    "one": "{n} espaço",
+    "other": "{n} espaços"
+  },
+  "tab": "Tabulação",
+  "minify": "Minificar",
+  "sortKeys": "Ordenar chaves",
+  "validate": "Validar com um esquema",
+  "input": "Entrada",
+  "output": "Saída",
+  "outputValid": "Saída <ok>· JSON válido</ok>"
+}

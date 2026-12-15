@@ -191,8 +191,12 @@ html:not([data-scheme]) [data-install] { display: none; }
 .tb-in-english { font-weight: 500; }
 .tb-offer p { flex: 1 1 100%; margin: 0; font-weight: 600; }
 /* A link from a translated page to one that is only in English. */
-/* Other languages have longer words in the big heading: "herramientas" must fit 320 px. */
-@media (max-width: 400px) { html:not([lang='en']) .tb-hero h1 { font-size: min(var(--tb-display-xl), 14vw); } }
+/* Other languages have longer words: "herramientas" and "Desenvolvimento" must fit 320 px. */
+@media (max-width: 420px) {
+  html:not([lang='en']) .tb-hero h1 { font-size: min(var(--tb-display-xl), 14vw); }
+  html:not([lang='en']) .tb-display.lg { font-size: min(var(--tb-display-lg), 12vw); }
+  html:not([lang='en']) .tb-bento .tb-block .tb-block-name { font-size: min(var(--tb-display-lg), 8vw); }
+}
 html:not([lang='en']) a[hreflang='en']:not([data-lang-choice])::after { content: ' (EN)'; margin-left: 0.2em; font-size: 0.8em; font-weight: 500; opacity: 0.8; }
 @media (max-width: 600px) {
   /* The menu spans the row of buttons, wherever this one wrapped to. */

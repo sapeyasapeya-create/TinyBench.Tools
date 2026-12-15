@@ -30,10 +30,12 @@ every page.
 | AI model | modelo de IA |
 | Nothing is uploaded. | Nada é enviado. |
 
-The name **TinyBench.Tools** and the names of formats (PDF, JSON, WebP) stay as they are. Until
-January 2027, tool names stay in English too, because some are about to change.
+The name **TinyBench.Tools** and the names of formats (PDF, JSON, WebP) stay as they are.
+Tool names are what people would search for in this language. A tool without a translated page yet keeps
+its English name.
 
 ## Good to know
 
 - Brazilian words, not European ones: "arquivo" (not "ficheiro"), "tela" (not "ecrã"), "baixar" (not "transferir").
 - For uploads, "enviar" reads better than "fazer upload". Where "enviar" could mean "send a message", write "enviar para um servidor".
+- "QR Code" is the everyday name, not "código QR". "Senha" is a password, "frase-senha" a passphrase.

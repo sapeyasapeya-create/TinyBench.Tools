@@ -14,14 +14,14 @@ const pages = () => (readdirSync(`${DIST}/en-xa`, { recursive: true }) as string
 const left = tools.find((t) => t.slug === 'video-to-gif')!;
 const LEFT = `/tools/${left.slug}/`;
 // Text that is the same in every language.
-const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', 'English', 'Español', '⌘K', 'esc', 'TinyBench.Tools', ', and' /* Intl's own list wording */]);
+const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', 'English', 'Español', 'Português (Brasil)', '⌘K', 'esc', 'TinyBench.Tools', ', and' /* Intl's own list wording */]);
 
 /** The 10 tools whose own text is translated too (tests/top10). */
 const TOP10 = [...new Set([...readFileSync('tests/top10/top10.spec.ts', 'utf8').matchAll(/test\(['`]([a-z0-9-]+):/g)].map((m) => m[1]))];
 
 test.describe('built pages', () => {
   test('every English page has a version, except Credits and What\'s new', () => {
-    const en = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html') && !/^(en-xa|es|og)\//.test(f)).map((f) => `/${f.replace(/index\.html$/, '')}`);
+    const en = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html') && !/^(en-xa|es|pt-br|og)\//.test(f)).map((f) => `/${f.replace(/index\.html$/, '')}`);
     expect(en.filter((p) => !pages().includes(p)).sort()).toEqual(['/credits/', LEFT, '/whats-new/']);
   });
 
@@ -30,31 +30,31 @@ test.describe('built pages', () => {
     const problems: string[] = [];
     for (const path of pages()) {
       const html = readFileSync(`${DIST}/en-xa${path}index.html`, 'utf8');
-      const es = existsSync(`${DIST}/es${path}index.html`);
-      const found = await page.evaluate(({ html, path, same, LEFT, es }) => {
+      const own = ['es', 'pt-BR'].filter((c) => existsSync(`${DIST}/${c.toLowerCase()}${path}index.html`));
+      const found = await page.evaluate(({ html, path, same, LEFT, own }) => {
         const out: string[] = [];
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const want = (what: string, got: unknown, exp: unknown) => { if (got !== exp) out.push(`${what}: ${got}, not ${exp}`); };
         want('lang', doc.documentElement.lang, 'en-XA');
         want('canonical', doc.querySelector('link[rel=canonical]')?.getAttribute('href'), `https://tinybench.tools/en-xa${path}`);
         const alternates = [...doc.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => `${l.getAttribute('hreflang')} ${l.getAttribute('href')}`).join('; ');
-        want('alternates', alternates, doc.querySelector('meta[name=robots]') ? '' : [`en https://tinybench.tools${path}`, ...(es ? [`es https://tinybench.tools/es${path}`] : []), `en-XA https://tinybench.tools/en-xa${path}`, `x-default https://tinybench.tools${path}`].join('; '));
+        want('alternates', alternates, doc.querySelector('meta[name=robots]') ? '' : [`en https://tinybench.tools${path}`, ...own.map((c) => `${c} https://tinybench.tools/${c.toLowerCase()}${path}`), `en-XA https://tinybench.tools/en-xa${path}`, `x-default https://tinybench.tools${path}`].join('; '));
         for (const a of doc.querySelectorAll('a[href^="/"]')) {
           const href = a.getAttribute('href')!;
           if (href.startsWith('/en-xa/')) continue;
-          if (a.hasAttribute('data-lang-choice') && href.startsWith('/es/')) continue;
+          if (a.hasAttribute('data-lang-choice') && /^\/(es|pt-br)\//.test(href)) continue;
           const marked = a.getAttribute('hreflang')?.toLowerCase() === 'en';
           if (!marked || !(a.hasAttribute('data-lang-choice') || /^\/(credits|whats-new)\//.test(href) || href === LEFT || (path === '/privacy/' && href === '/privacy/'))) out.push(`link to English: ${href}`);
         }
         // Text left in plain English: the test language puts an accent in nearly every word.
         const plain = (s: string) => !/~\]\s*$/.test(s) && /[a-z]{2}/i.test(s) && !/[^\x00-\x7f‘-”…·→⌘—–]/.test(s) && !same.includes(s.trim());
-        doc.querySelectorAll('script, style, code, pre, [lang="en"], [lang="es"], head, .kbd').forEach((el) => el.remove());
+        doc.querySelectorAll('script, style, code, pre, [lang="en"], [lang="es"], [lang="pt-BR"], head, .kbd').forEach((el) => el.remove());
         const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
         while (walk.nextNode()) { const s = walk.currentNode.textContent!; if (plain(s)) out.push(`plain English: ${s.trim().slice(0, 80)}`); }
         for (const el of doc.body.querySelectorAll('[aria-label], [title], [placeholder]')) for (const n of ['aria-label', 'title', 'placeholder']) { const s = el.getAttribute(n); if (s && plain(s)) out.push(`plain English ${n}: ${s}`); }
         if (plain(doc.title)) out.push(`plain English title: ${doc.title}`);
         return out;
-      }, { html, path, same: [...same], LEFT, es });
+      }, { html, path, same: [...same], LEFT, own });
       problems.push(...found.map((p) => `${path} ${p}`));
     }
     expect([...new Set(problems)]).toEqual([]);
@@ -139,7 +139,7 @@ test.describe('picker', () => {
     await expect(own).toBeHidden();
     await expect(summary).toBeFocused();
     await page.keyboard.press('Enter');
-    for (let i = 0; i < 3; i++) await page.keyboard.press('Tab'); // English, Español, the test language
+    for (let i = 0; i < 4; i++) await page.keyboard.press('Tab'); // English, Español, Português, the test language
     await page.keyboard.press('Enter');
     await page.waitForURL('**/en-xa/tools/merge-pdf/');
     expect(await savedLanguage(page)).toBe('en-XA');

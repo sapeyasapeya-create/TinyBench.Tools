@@ -1,0 +1,15 @@
+{
+  "onePage": "A página {page} não tem camada de texto: provavelmente é uma imagem digitalizada. Leia com OCR, neste dispositivo:",
+  "manyPages": {
+    "other": "{n} páginas não têm camada de texto: provavelmente são imagens digitalizadas. Leia com OCR, neste dispositivo:"
+  },
+  "language": "Idioma do documento",
+  "readOne": "Ler a página digitalizada com OCR",
+  "readMany": {
+    "other": "Ler {n} páginas digitalizadas com OCR"
+  },
+  "progress": "Progresso do OCR",
+  "starting": "Iniciando o leitor de texto…",
+  "reading": "Lendo a página {page} ({done} de {total})…",
+  "noData": "Não há dados de reconhecimento para “{language}”."
+}

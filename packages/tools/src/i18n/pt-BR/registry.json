@@ -1,0 +1,474 @@
+{
+  "categories": {
+    "pdf": {
+      "name": "PDF",
+      "blurb": "Junte, divida, gire, numere, comprima e converta PDFs com privacidade."
+    },
+    "developer": {
+      "name": "Desenvolvimento",
+      "blurb": "Formatadores, conversores e decodificadores para o trabalho diário de desenvolvimento."
+    },
+    "text": {
+      "name": "Texto",
+      "blurb": "Conte, limpe e transforme textos."
+    },
+    "design": {
+      "name": "Design",
+      "blurb": "Cores, gradientes, sombras e verificações de acessibilidade."
+    },
+    "images": {
+      "name": "Imagens",
+      "blurb": "Comprima, redimensione, recorte e converta imagens sem enviá-las."
+    },
+    "utilities": {
+      "name": "Utilitários",
+      "blurb": "Conversores, calculadoras e geradores de códigos."
+    },
+    "security": {
+      "name": "Segurança",
+      "blurb": "Senhas, hashes e criptografia, tudo no seu dispositivo."
+    },
+    "media": {
+      "name": "Áudio e vídeo",
+      "blurb": "Grave, corte e converta áudio e vídeo no seu dispositivo."
+    },
+    "ai": {
+      "name": "IA",
+      "blurb": "Rode modelos de IA no seu próprio dispositivo, converse com qualquer modelo usando sua própria chave e teste servidores de IA."
+    }
+  },
+  "faq": {
+    "privacy": {
+      "q": "Meus dados são enviados para algum lugar?",
+      "a": "Não. Esta ferramenta funciona inteiramente no seu navegador. Nada do que você insere ou abre é enviado para um servidor."
+    },
+    "offline": {
+      "q": "Funciona sem conexão?",
+      "a": "Sim. Depois que o site é carregado no seu navegador, ele continua funcionando sem conexão. Se você instalar o TinyBench como app, fica fácil voltar a ele."
+    },
+    "scripts": {
+      "q": "Posso usar hindi, chinês, árabe ou outros idiomas?",
+      "a": "Sim. Textos simples em inglês usam a fonte padrão do PDF. Outras escritas (devanágari e outras da Índia, chinês, japonês, coreano, árabe, hebraico, tailandês, cirílico, grego e mais) usam Noto Sans, e só as partes da fonte de que seu texto precisa são baixadas, na primeira vez. Emojis não são aceitos."
+    },
+    "network": {
+      "q": "Esta ferramenta envia meus dados para algum lugar?",
+      "a": "Só para onde você apontar. As requisições vão direto do seu navegador para o endereço que você digita. Não há proxy, nada é registrado e nada é enviado para outro lugar nem em segundo plano. Este é o único tipo de ferramenta deste site que usa a rede, porque essa é a função dela."
+    },
+    "aiRecordings": {
+      "q": "Minhas gravações são enviadas para um serviço de IA?",
+      "a": "Não. O modelo de IA roda dentro do seu navegador, no seu próprio dispositivo. Na primeira vez que você usa a ferramenta, ela baixa o arquivo do modelo uma única vez, do endereço mostrado na página, e o guarda neste navegador. Depois disso, a ferramenta funciona sem conexão. Suas gravações nunca são enviadas para lugar nenhum. Você pode excluir os modelos guardados em Configurações."
+    },
+    "aiDocuments": {
+      "q": "Meus documentos são enviados para um serviço de IA?",
+      "a": "Não. O modelo de IA roda dentro do seu navegador, no seu próprio dispositivo. Na primeira vez que você usa a ferramenta, ela baixa o arquivo do modelo uma única vez, do endereço mostrado na página, e o guarda neste navegador. Depois disso, a ferramenta funciona sem conexão. Seus documentos nunca são enviados para lugar nenhum. Você pode excluir os modelos guardados em Configurações."
+    },
+    "aiPhotos": {
+      "q": "Minhas fotos são enviadas para um serviço de IA?",
+      "a": "Não. O modelo de IA roda dentro do seu navegador, no seu próprio dispositivo. Na primeira vez que você usa a ferramenta, ela baixa o arquivo do modelo uma única vez, do endereço mostrado na página, e o guarda neste navegador. Depois disso, a ferramenta funciona sem conexão. Suas fotos nunca são enviadas para lugar nenhum. Você pode excluir os modelos guardados em Configurações."
+    },
+    "aiImages": {
+      "q": "Minhas imagens são enviadas para um serviço de IA?",
+      "a": "Não. O modelo de IA roda dentro do seu navegador, no seu próprio dispositivo. Na primeira vez que você usa a ferramenta, ela baixa o arquivo do modelo uma única vez, do endereço mostrado na página, e o guarda neste navegador. Depois disso, a ferramenta funciona sem conexão. Suas imagens nunca são enviadas para lugar nenhum. Você pode excluir os modelos guardados em Configurações."
+    }
+  },
+  "offline": {
+    "ready": "Funciona sem conexão. Na sua primeira visita, o site se salva automaticamente para uso sem conexão.",
+    "online": "Precisa de conexão para acessar o endereço que você digita. Um servidor no seu próprio dispositivo funciona sem internet.",
+    "aiModel": "Funciona sem conexão depois de um único download de um modelo de IA.",
+    "aiPairs": "Funciona sem conexão depois de um único download de um modelo de IA para cada par de idiomas.",
+    "aiSearch": "Funciona sem conexão depois de um único download de um modelo de busca com IA.",
+    "tokenizer": "Funciona sem conexão depois de um único download do tokenizador que você escolher.",
+    "pdfEncryption": "Funciona sem conexão depois de um único download do mecanismo de criptografia de PDF.",
+    "textRecognition": "Funciona sem conexão depois de um único download dos dados de reconhecimento de texto do seu idioma.",
+    "photoDecoders": "Funciona sem conexão depois de um único download dos decodificadores de HEIC e RAW.",
+    "aiNames": "Funciona sem conexão. Para encontrar nomes, lugares e organizações, é preciso baixar uma única vez um modelo de IA.",
+    "aiVoices": "Funciona sem conexão. Para as vozes naturais, é preciso baixar uma única vez um modelo de IA.",
+    "aiStudio": "Funciona sem conexão. Para a qualidade de estúdio, é preciso baixar uma única vez um modelo de IA.",
+    "aiOrRaw": "Funciona sem conexão. Para o modo de IA e as fotos RAW de câmera, é preciso baixar uma única vez um modelo de IA ou o decodificador de RAW.",
+    "avif": "Funciona sem conexão. Para salvar em AVIF, é preciso baixar uma única vez o codificador de AVIF.",
+    "scannedPages": "Funciona sem conexão. Para ler páginas digitalizadas, é preciso baixar uma única vez os dados de reconhecimento de texto do seu idioma."
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Juntar PDF",
+      "summary": "Junte vários PDFs em um só, na ordem que quiser.",
+      "description": "Junte vários arquivos PDF em um único documento. Mude a ordem antes de juntar. Seus arquivos nunca saem do seu dispositivo.",
+      "keywords": [
+        "juntar pdf",
+        "unir pdf",
+        "mesclar pdf",
+        "combinar pdf",
+        "agrupar pdf",
+        "vários pdfs em um só"
+      ],
+      "howTo": [
+        "Adicione dois ou mais arquivos PDF.",
+        "Arraste ou use as setas para colocá-los em ordem.",
+        "Clique em Juntar PDF e baixe o resultado."
+      ],
+      "about": [
+        "Esta ferramenta junta dois ou mais arquivos PDF em um único documento, na ordem que você escolher. Adicione quantos arquivos quiser, arraste cada um para o lugar certo ou use as setas e clique em Juntar PDF. As páginas são copiadas como estão, então o texto continua selecionável e nada é comprimido de novo nem perde nitidez.",
+        "A maioria dos sites que juntam PDFs de graça pede que você envie os arquivos para o servidor deles primeiro. É preciso confiar muito no site quando se trata de um contrato, um extrato bancário ou um formulário médico. Aqui, os arquivos são juntados dentro do seu navegador, no seu próprio dispositivo. Eles nunca são enviados, e o contador desta página mostra 0 bytes enviados enquanto você a usa, então você mesmo pode conferir.",
+        "Cada arquivo mostra o número de páginas assim que é adicionado, para você ver o que vai juntar. Um arquivo que não pode ser lido aparece marcado, para você removê-lo antes. PDFs protegidos precisam ter a senha removida primeiro, com o Unlock PDF. Os marcadores dos arquivos originais não passam para o arquivo final."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Existe limite de tamanho?",
+          "a": "Só a memória do seu dispositivo. Arquivos muito grandes (centenas de MB) podem ficar lentos no celular."
+        },
+        {
+          "q": "Posso juntar PDFs sem enviá-los?",
+          "a": "Sim, é assim que esta ferramenta funciona. Seu navegador lê os arquivos e cria o PDF final no seu dispositivo. Nada é enviado para um servidor, como mostra o contador de 0 bytes nesta página."
+        },
+        "offline",
+        {
+          "q": "Funciona no celular?",
+          "a": "Sim, em qualquer navegador recente para celular. Arquivos grandes demoram mais no celular, e os muito grandes (centenas de MB) podem esgotar a memória dele. Para esses, é melhor usar um computador."
+        }
+      ]
+    },
+    "compress-pdf": {
+      "name": "Comprimir PDF",
+      "summary": "Reduza o tamanho dos seus PDFs para enviar por e-mail ou por um formulário.",
+      "description": "Reduza o tamanho de um PDF no seu navegador. Escolha uma limpeza sem perda ou uma compressão forte, que transforma as páginas em imagens otimizadas.",
+      "keywords": [
+        "comprimir pdf",
+        "reduzir pdf",
+        "diminuir tamanho pdf",
+        "compactar pdf",
+        "pdf menor",
+        "otimizar pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Escolha um nível de compressão.",
+        "Clique em Comprimir PDF, compare os tamanhos e baixe o resultado."
+      ],
+      "about": [
+        "Esta ferramenta ajuda a reduzir o tamanho de um arquivo PDF para enviá-lo por e-mail ou por um formulário com limite. Escolha um dos quatro níveis e compare o novo tamanho com o original antes de baixar. Se o resultado não for menor, a ferramenta avisa e você pode ficar com o original.",
+        "Sem perda reescreve a estrutura do arquivo e mantém tudo: o texto continua selecionável, e os links e campos de formulário continuam funcionando. A economia costuma ser pequena. Equilibrado, Forte e Extremo transformam cada página em uma imagem de 150, 110 ou 72 DPI. É o que mais reduz digitalizações e PDFs com muitas fotos, mas o texto deixa de ser selecionável, e os links e campos de formulário são removidos. Você também pode converter as páginas para tons de cinza e deixar o arquivo ainda menor.",
+        "Muitos sites de compressão enviam seu PDF para o servidor deles e devolvem o resultado. Este faz todo o trabalho no seu navegador, então o arquivo nunca sai do seu dispositivo, e o contador da página mostra 0 bytes enviados. Isso importa para documentos como holerites, contratos e documentos de identidade digitalizados."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Por que não consigo selecionar o texto depois de uma compressão forte?",
+          "a": "A compressão forte transforma cada página em uma imagem. É isso que deixa digitalizações e PDFs com muitas imagens bem menores. Use o nível Sem perda para manter o texto selecionável."
+        },
+        {
+          "q": "Que nível devo escolher?",
+          "a": "Comece com Equilibrado para digitalizações e fotos: as páginas continuam legíveis quando impressas. Use Forte ou Extremo se precisar de um arquivo bem menor e só for ler na tela. Use Sem perda para documentos de texto em que os links e o texto selecionável importam."
+        },
+        {
+          "q": "Posso comprimir um PDF sem enviá-lo?",
+          "a": "Sim. A compressão acontece no seu navegador, então o PDF nunca sai do seu dispositivo. O contador de 0 bytes nesta página mostra que nada é enviado."
+        },
+        "offline"
+      ]
+    },
+    "pdf-to-text": {
+      "name": "Extrair texto de PDF",
+      "summary": "Passe um PDF para texto, página por página.",
+      "description": "Extraia a camada de texto de um PDF como texto simples, com marcas de página, pronto para copiar ou baixar. Funciona com PDFs de texto selecionável.",
+      "keywords": [
+        "pdf para texto",
+        "extrair texto de pdf",
+        "copiar texto de pdf",
+        "converter pdf em txt",
+        "pdf em texto",
+        "txt",
+        "ocr"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Leia o texto extraído ou busque nele.",
+        "Copie o texto ou baixe um arquivo .txt."
+      ],
+      "about": [
+        "Esta ferramenta extrai o texto de um PDF e mostra onde cada página começa. Você pode ler, buscar, copiar ou salvar o texto como arquivo .txt. É útil para citar um relatório, reaproveitar o texto de um folheto ou passar um documento para outra ferramenta.",
+        "A maioria dos PDFs criados no computador tem uma camada de texto, e a ferramenta a lê diretamente. PDFs digitalizados são fotos de páginas, sem camada de texto. Quando algumas páginas não têm texto, a ferramenta oferece lê-las com reconhecimento de texto (OCR), no seu dispositivo. Escolha o idioma do documento. Os dados de reconhecimento dele são baixados uma única vez, no primeiro uso desse idioma. Eles têm entre cerca de 0,4 e 8 MB, dependendo de qual dos 35 idiomas você escolher. Depois disso, você também pode ler páginas digitalizadas sem conexão.",
+        "Tudo acontece no seu navegador. Seu PDF nunca é enviado, por isso a ferramenta serve para documentos particulares, como extratos e cartas, e o contador da página mostra 0 bytes enviados. O layout é simplificado: o resultado é texto simples na ordem de leitura, sem fontes, colunas nem tabelas."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Por que falta uma parte do texto?",
+          "a": "Uma página sem camada de texto é uma imagem, em geral uma digitalização. Use o reconhecimento de texto que a ferramenta oferece para essas páginas e confira se o idioma está certo."
+        },
+        {
+          "q": "Ela lê PDFs digitalizados?",
+          "a": "Sim. Para páginas sem camada de texto, a ferramenta oferece o reconhecimento de texto (OCR), que roda no seu dispositivo. Os dados do idioma são baixados uma única vez, no primeiro uso, e depois ficam guardados neste navegador."
+        },
+        {
+          "q": "Posso converter um PDF em texto sem enviá-lo?",
+          "a": "Sim. O texto é extraído no seu navegador, então o PDF nunca sai do seu dispositivo. O contador de 0 bytes nesta página mostra que nada é enviado."
+        }
+      ]
+    },
+    "image-compressor": {
+      "name": "Comprimir imagens",
+      "summary": "Reduza o tamanho de arquivos JPEG, PNG e WebP no seu navegador.",
+      "description": "Comprima imagens no seu dispositivo. Ajuste a qualidade e defina as dimensões máximas. Compare os tamanhos dos arquivos antes de baixar.",
+      "keywords": [
+        "comprimir imagem",
+        "reduzir tamanho de imagem",
+        "diminuir foto",
+        "compactar imagem",
+        "otimizar imagem",
+        "comprimir foto",
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+      ],
+      "howTo": [
+        "Solte uma ou mais imagens.",
+        "Ajuste a qualidade e a largura ou altura máxima.",
+        "Baixe os arquivos comprimidos."
+      ],
+      "about": [
+        "Esta ferramenta reduz o tamanho de arquivos JPEG, PNG e WebP para um site, um e-mail ou um formulário com limite de tamanho. Solte uma imagem ou várias de uma vez, mova o controle de qualidade e defina uma largura ou altura máxima. Os novos tamanhos aparecem ao lado dos originais antes do download.",
+        "A qualidade importa mais em JPEG e WebP: entre 70 e 80%, a imagem costuma parecer igual à original e ocupa bem menos espaço. PNG não perde qualidade, então esse controle não muda nada nele. Para economizar bastante, converta para WebP ou JPEG ou reduza as dimensões. Salvar a foto de novo também deixa de fora os dados ocultos (EXIF), como a câmera e o lugar onde ela foi tirada.",
+        "O trabalho acontece no seu navegador, então suas fotos nunca são enviadas. Muitos sites de compressão enviam cada imagem para o servidor deles e a devolvem. Aqui, o contador da página mostra 0 bytes enviados, e você pode desligar o Wi-Fi e continuar."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Posso comprimir imagens sem enviá-las?",
+          "a": "Sim. Seu navegador codifica as imagens de novo no seu dispositivo, então elas nunca saem dele. O contador de 0 bytes nesta página mostra que nada é enviado."
+        },
+        {
+          "q": "Ela remove a localização das fotos?",
+          "a": "Sim. As cópias comprimidas são salvas sem os dados ocultos da foto (EXIF), incluindo a localização do GPS. O arquivo original no seu dispositivo não muda."
+        },
+        "offline"
+      ]
+    },
+    "image-converter": {
+      "name": "Converter imagens",
+      "summary": "Converta imagens entre PNG, JPEG e WebP.",
+      "description": "Converta imagens entre PNG, JPEG e WebP no seu navegador, várias de uma vez.",
+      "keywords": [
+        "converter imagem",
+        "mudar formato de imagem",
+        "png para jpg",
+        "jpg para png",
+        "webp para jpg",
+        "png",
+        "jpg",
+        "jpeg",
+        "webp"
+      ],
+      "howTo": [
+        "Escolha o formato de saída.",
+        "Solte as imagens.",
+        "Baixe os arquivos convertidos."
+      ],
+      "about": [
+        "Esta ferramenta converte imagens para PNG, JPEG ou WebP, uma por uma ou várias de uma vez. Ela lê qualquer formato que seu navegador consiga abrir, o que costuma incluir PNG, JPEG, WebP, GIF, BMP, AVIF e SVG. Escolha o formato, solte os arquivos e baixe-os separadamente ou todos juntos.",
+        "Escolha WebP para a web: costuma ocupar bem menos que JPEG ou PNG com a mesma qualidade. Escolha JPEG para ter a maior compatibilidade, e PNG quando precisar de bordas nítidas ou transparência. JPEG não tem transparência, então as áreas transparentes recebem a cor de fundo que você escolher. A cópia convertida também não inclui os dados ocultos da foto, como a localização.",
+        "Fotos HEIC de celular e arquivos RAW de câmera precisam de decodificadores que a maioria dos navegadores não tem. Quando a ferramenta não consegue ler uma foto, ela oferece abri-la no HEIC & RAW Converter. Os arquivos nunca saem do seu dispositivo em nenhuma das duas ferramentas: nada é enviado, e o contador da página mostra 0 bytes enviados."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Posso converter imagens sem enviá-las?",
+          "a": "Sim. A conversão acontece no seu navegador, no seu dispositivo, então as imagens nunca saem dele. O contador de 0 bytes nesta página mostra que nada é enviado."
+        },
+        {
+          "q": "Ela converte fotos HEIC de celular?",
+          "a": "Só se o seu navegador conseguir ler HEIC, e só alguns conseguem. Caso contrário, a ferramenta oferece abrir as fotos no HEIC & RAW Converter, que traz seu próprio decodificador, baixado uma única vez."
+        },
+        "offline"
+      ]
+    },
+    "image-resizer": {
+      "name": "Redimensionar imagens",
+      "summary": "Mude as dimensões de imagens em pixels ou porcentagem, várias de uma vez.",
+      "description": "Redimensione uma ou várias imagens para dimensões exatas em pixels ou para uma porcentagem, mantendo a proporção. Baixe uma por uma ou em um ZIP.",
+      "keywords": [
+        "redimensionar imagem",
+        "mudar tamanho de imagem",
+        "diminuir imagem",
+        "aumentar imagem",
+        "dimensões",
+        "largura",
+        "altura",
+        "pixels"
+      ],
+      "howTo": [
+        "Solte as imagens.",
+        "Defina uma largura, uma altura ou uma porcentagem.",
+        "Clique em Redimensionar e baixe o resultado."
+      ],
+      "about": [
+        "Esta ferramenta muda a largura e a altura de uma ou várias imagens de uma vez. Defina a largura ou a altura, e a outra dimensão acompanha para manter a proporção. Você também pode encaixar as imagens em uma caixa, ajustar a escala de 5 a 200% ou esticá-las até dimensões exatas. Imagens pequenas nunca são ampliadas, a menos que você permita.",
+        "Você pode manter o formato de cada imagem ou salvar como JPEG, PNG ou WebP, com controle de qualidade para JPEG e WebP. Baixe as imagens uma por uma ou todas juntas em um ZIP. A ferramenta gira as fotos conforme a informação de orientação de cada uma, e as cópias não incluem dados ocultos, como a localização.",
+        "Tudo acontece no seu dispositivo. As imagens nunca são enviadas para um servidor, como fazem muitos sites desse tipo, e o contador da página mostra 0 bytes enviados. Fotos grandes, como as de 20 megapixels de um celular, também funcionam. Em um celular mais antigo, muitas de uma vez podem demorar um pouco."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Posso redimensionar imagens sem enviá-las?",
+          "a": "Sim. Seu navegador faz isso no seu dispositivo, então elas nunca saem dele. O contador de 0 bytes nesta página mostra que nada é enviado."
+        },
+        {
+          "q": "Posso redimensionar várias imagens de uma vez?",
+          "a": "Sim. Solte quantas quiser. Todas recebem as mesmas configurações. Clique em “Baixar tudo (ZIP)” para salvá-las em um único arquivo ZIP."
+        },
+        "offline"
+      ]
+    },
+    "json-formatter": {
+      "name": "Formatar JSON",
+      "summary": "Formate, valide e minifique JSON.",
+      "description": "Deixe o JSON fácil de ler, valide e minifique. Veja onde estão os erros, ordene as chaves e escolha o recuo.",
+      "keywords": [
+        "json",
+        "formatar json",
+        "validar json",
+        "minificar json",
+        "json formatter",
+        "organizar json",
+        "visualizar json"
+      ],
+      "howTo": [
+        "Cole seu JSON na entrada.",
+        "Escolha o tamanho do recuo ou Minificar.",
+        "Copie o resultado. Os erros mostram a linha e a coluna."
+      ],
+      "about": [
+        "Esta ferramenta formata um documento JSON para facilitar a leitura ou o reduz a uma só linha. Cole o JSON e escolha recuo de 2 espaços, 4 espaços ou tabulações, ou Minificar. Ela verifica o JSON enquanto você digita: quando algo está errado, diz o que é e onde, com a linha e a coluna, para você achar a vírgula ou as aspas que faltam.",
+        "Ordenar chaves coloca as chaves de cada objeto em ordem alfabética, o que facilita comparar duas versões. Quando o JSON é válido, você pode copiar o resultado ou enviá-lo ao JSON Schema Validator para verificá-lo com um esquema. A entrada segue o JSON padrão: comentários e vírgulas no final são erros, como na maioria dos programas que leem JSON.",
+        "Respostas de API e arquivos de configuração costumam conter tokens, chaves e dados pessoais. Muitos formatadores online enviam o que você cola para o servidor deles. Este formata no seu navegador, então nada do que você cola sai do seu dispositivo, e o contador da página mostra 0 bytes enviados."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "É seguro colar chaves de API ou dados particulares?",
+          "a": "O JSON é formatado no seu navegador e nunca é enviado para lugar nenhum, como mostra o contador de 0 bytes nesta página. Mesmo assim, é uma boa prática trocar qualquer chave que você tenha compartilhado fora de um gerenciador de senhas."
+        },
+        {
+          "q": "Por que aparece que meu JSON é inválido?",
+          "a": "As causas mais comuns são uma vírgula faltando, uma vírgula sobrando no final, aspas simples no lugar de duplas ou comentários, que o JSON padrão não permite. O erro mostra a linha e a coluna que você deve conferir."
+        },
+        "offline"
+      ]
+    },
+    "base64": {
+      "name": "Codificar e decodificar Base64",
+      "summary": "Codifique e decodifique Base64, com suporte completo a Unicode.",
+      "description": "Converta texto em Base64 e Base64 em texto, também na variante segura para URL. Trata corretamente os caracteres Unicode.",
+      "keywords": [
+        "base64",
+        "codificar base64",
+        "decodificar base64",
+        "base64 para texto",
+        "texto para base64",
+        "btoa",
+        "atob",
+        "url"
+      ],
+      "howTo": [
+        "Escolha Codificar ou Decodificar.",
+        "Digite ou cole o texto.",
+        "Copie o resultado."
+      ],
+      "about": [
+        "Esta ferramenta codifica texto em Base64 e decodifica Base64 para recuperar o texto original. Base64 escreve qualquer dado só com letras, números e alguns símbolos, para que ele possa passar por e-mail, URLs, JSON e cabeçalhos HTTP. Ele aparece em URLs de dados, em cabeçalhos de autenticação básica e nas partes de um JWT.",
+        "O texto é codificado primeiro como UTF-8, então acentos, escritas não latinas e emojis são preservados na ida e na volta, o que a função btoa do próprio navegador não consegue fazer. Ative Seguro para URL para usar - e _ no lugar de + e / e deixar de fora o preenchimento =, como fazem as URLs e os JWTs. A decodificação aceita os dois tipos, com ou sem preenchimento, e avisa se a entrada não é Base64 válido ou não resulta em texto.",
+        "Base64 é uma codificação, não criptografia: qualquer pessoa pode decodificá-lo, então ele não esconde nada. Se você precisa proteger um texto, use o Encrypt / Decrypt. O que você cola fica no seu navegador e nunca é enviado para um servidor. O contador da página mostra 0 bytes enviados."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Base64 é criptografia?",
+          "a": "Não. Base64 só muda a forma como os dados são escritos, e qualquer pessoa pode decodificá-lo. Para manter um texto em segredo, use o Encrypt / Decrypt, que usa uma senha."
+        },
+        {
+          "q": "O que é Base64 seguro para URL?",
+          "a": "Uma variante que usa - e _ no lugar de + e / e que geralmente deixa de fora o preenchimento =, para que o resultado possa ir em uma URL ou em um nome de arquivo sem caracteres de escape. Os JWTs usam essa variante."
+        },
+        "offline"
+      ]
+    },
+    "password-generator": {
+      "name": "Gerador de senhas",
+      "summary": "Gere senhas e frases-senha aleatórias e fortes.",
+      "description": "Gere senhas com um gerador aleatório criptograficamente seguro, ou frases-senha feitas de palavras, com uma estimativa de entropia.",
+      "keywords": [
+        "gerador de senhas",
+        "senha forte",
+        "senha segura",
+        "senha aleatória",
+        "criar senha",
+        "gerar senha",
+        "frase-senha"
+      ],
+      "howTo": [
+        "Escolha o comprimento e os tipos de caracteres, ou selecione Frase-senha.",
+        "Clique em Outra se quiser uma diferente.",
+        "Copie a senha."
+      ],
+      "about": [
+        "Esta ferramenta gera senhas aleatórias ou frases-senha com palavras sorteadas. Para uma senha, escolha um comprimento de 6 a 128 caracteres e os tipos que quer usar: minúsculas, maiúsculas, números e símbolos. Cada tipo escolhido aparece pelo menos uma vez, e você pode deixar de fora caracteres parecidos, como I, l, 1, O e 0. Uma frase-senha tem de 3 a 12 palavras curtas e comuns em inglês, unidas por um separador, e é mais fácil de digitar e lembrar.",
+        "O medidor de força mostra a entropia em bits, calculada a partir do comprimento e do conjunto de caracteres ou palavras. Cada palavra soma 8 bits. Como orientação, para uma conta online, 64 bits ou mais é forte, e 100 bits ou mais é muito forte. A senha inicial, de 20 caracteres, tem cerca de 130 bits.",
+        "As senhas vêm do gerador aleatório criptográfico do seu navegador, a mesma fonte usada para chaves de criptografia, e não de uma sequência previsível. Elas são criadas no seu dispositivo e nunca são enviadas para lugar nenhum nem guardadas, como mostra o contador da página. Salve a senha em um gerenciador de senhas antes de fechar a página."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "As senhas são mesmo aleatórias?",
+          "a": "Elas usam o gerador aleatório criptográfico do navegador (crypto.getRandomValues)."
+        },
+        {
+          "q": "É seguro gerar senhas online?",
+          "a": "Aqui, sim: a senha é criada no seu navegador, no seu dispositivo, e nunca é enviada para um servidor nem guardada. O contador de 0 bytes nesta página mostra que nada é enviado, e funciona do mesmo jeito com o Wi-Fi desligado."
+        },
+        {
+          "q": "Senha ou frase-senha?",
+          "a": "Uma frase-senha de 5 palavras ou mais é mais fácil de digitar e lembrar, e continua forte. Use uma senha longa e aleatória quando um gerenciador de senhas a preencher para você."
+        },
+        "offline"
+      ]
+    },
+    "qr-code-generator": {
+      "name": "Gerador de QR Code",
+      "summary": "Crie QR Codes para links, textos e Wi-Fi em PNG ou SVG.",
+      "description": "Gere QR Codes para URLs, textos ou redes Wi-Fi, com as cores que quiser, e baixe em PNG ou SVG.",
+      "keywords": [
+        "qr code",
+        "gerador de qr code",
+        "criar qr code",
+        "qr code wifi",
+        "gerar qr code",
+        "código qr",
+        "svg",
+        "png"
+      ],
+      "howTo": [
+        "Digite um link ou texto, ou preencha os dados do Wi-Fi.",
+        "Ajuste o tamanho e as cores.",
+        "Baixe o PNG ou o SVG."
+      ],
+      "about": [
+        "Este gerador cria um QR Code para um link, um texto ou uma rede Wi-Fi. Para o Wi-Fi, digite o nome da rede, escolha o tipo de segurança e digite a senha. Quem ler o código com o celular poderá se conectar sem digitar nada. Escolha as cores, o tamanho do PNG, de 128 a 2048 pixels, e o nível de correção de erros, e baixe um PNG ou um SVG.",
+        "Com mais correção de erros, o código ainda pode ser lido quando uma parte está danificada, suja ou coberta por um logotipo, mas o desenho fica mais denso. Média serve para a maioria dos usos. Escolha Alta para impressos que podem sofrer desgaste. Use SVG para impressão e placas, porque ele fica nítido em qualquer tamanho. Mantenha um bom contraste entre as cores, com a escura sobre um fundo claro, para que qualquer celular consiga ler.",
+        "Os códigos são estáticos: o que você digita fica guardado no próprio desenho. Não há redirecionamento pelo servidor de terceiros, então os códigos nunca expiram, não podem ser desativados e ninguém rastreia quem os lê. A senha do seu Wi-Fi e seus links ficam no seu dispositivo enquanto você cria o código. Nada é enviado, como mostra o contador da página."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Estes QR Codes expiram?",
+          "a": "Não. O link ou texto fica guardado no próprio código, sem serviço de redirecionamento no meio, então o código funciona enquanto existir aquilo para onde ele aponta."
+        },
+        {
+          "q": "É seguro colocar a senha do meu Wi-Fi?",
+          "a": "O código é criado no seu navegador, e a senha nunca é enviada para lugar nenhum. Mas qualquer pessoa que leia o código pode ver a senha, então mostre-o só para quem você daria a senha."
+        },
+        "offline"
+      ]
+    }
+  }
+}

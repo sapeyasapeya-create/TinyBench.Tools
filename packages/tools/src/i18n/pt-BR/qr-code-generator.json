@@ -1,0 +1,23 @@
+{
+  "link": "Link / texto",
+  "wifi": "Wi-Fi",
+  "linkLabel": "Link ou texto",
+  "ssid": "Nome da rede (SSID)",
+  "security": "Segurança",
+  "none": "Nenhuma",
+  "password": "Senha",
+  "hidden": "Rede oculta",
+  "foreground": "Cor do código",
+  "background": "Fundo",
+  "correction": "Correção de erros",
+  "low": "Baixa (7%)",
+  "medium": "Média (15%)",
+  "quartile": "Média-alta (25%)",
+  "high": "Alta (30%)",
+  "size": "Tamanho do PNG: {pixels} px",
+  "preview": "Prévia do QR Code",
+  "empty": "Digite algo para codificar",
+  "downloadPng": "Baixar PNG",
+  "downloadSvg": "Baixar SVG",
+  "fileName": "qr-code"
+}

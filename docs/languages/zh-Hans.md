@@ -30,8 +30,9 @@ every page.
 | AI model | AI 模型 |
 | Nothing is uploaded. | 不会上传任何内容。 |
 
-The name **TinyBench.Tools** and the names of formats (PDF, JSON, WebP) stay as they are. Until
-January 2027, tool names stay in English too, because some are about to change.
+The name **TinyBench.Tools** and the names of formats (PDF, JSON, WebP) stay as they are.
+Tool names are what people would search for in this language. A tool without a translated page yet keeps
+its English name.
 
 ## Good to know
 
