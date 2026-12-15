@@ -4,31 +4,40 @@
 // catalog model (ai-catalog.js, ocr-<code>-v1), downloaded once after the notice and kept in
 // this browser like the AI models.
 import type { OCRClient, TextItem } from 'tesseract-wasm';
-import { assetUrl } from '../config';
+import { assetUrl, toolsConfig } from '../config';
 import { modelFile, modelSpec, registerModels } from './ai-models';
+import { OCR_NAMES, ocrLanguageName } from './model-name';
+export { ocrLanguageName };
+import { messages, locale } from '../i18n';
+import en from '../i18n/en/ocr';
 import { ocrPacks } from './ai-catalog.js';
 
-/** Language names for the engine's codes. */
-const NAMES: Record<string, string> = {
-  ara: 'Arabic', bul: 'Bulgarian', ces: 'Czech', chi_sim: 'Chinese (simplified)', chi_tra: 'Chinese (traditional)', dan: 'Danish',
-  deu: 'German', ell: 'Greek', eng: 'English', fas: 'Persian', fin: 'Finnish', fra: 'French', heb: 'Hebrew', hin: 'Hindi',
-  hrv: 'Croatian', hun: 'Hungarian', hye: 'Armenian', ind: 'Indonesian', ita: 'Italian', jpn: 'Japanese', kor: 'Korean',
-  nld: 'Dutch', nor: 'Norwegian', pol: 'Polish', por: 'Portuguese', ron: 'Romanian', rus: 'Russian', slk: 'Slovak',
-  spa: 'Spanish', srp: 'Serbian', swe: 'Swedish', tha: 'Thai', tur: 'Turkish', ukr: 'Ukrainian', vie: 'Vietnamese',
-};
+const t = messages('ocr', en);
 
 export interface OcrLanguage { code: string; name: string; model: string }
 
 export const OCR_LANGUAGES: OcrLanguage[] = ocrPacks
-  .map(([code]) => ({ code, name: NAMES[code] ?? code, model: `ocr-${code}-v1` }))
+  .map(([code]) => ({ code, name: OCR_NAMES[code] ?? code, model: `ocr-${code}-v1` }))
   .sort((a, b) => (a.code === 'eng' ? -1 : b.code === 'eng' ? 1 : a.name.localeCompare(b.name)));
+
+/** For a menu: in the order of the page's language, with the page's own language first. */
+export function ocrLanguages(): OcrLanguage[] {
+  if (toolsConfig().language === 'en') return OCR_LANGUAGES;
+  const own = packFor(toolsConfig().language);
+  return OCR_LANGUAGES.map((l) => ({ ...l, name: ocrLanguageName(l.code) })).sort((a, b) => Number(b.code === own) - Number(a.code === own) || a.name.localeCompare(b.name, locale()));
+}
 
 // The notice names the language: "the French text recognition data (1.1 MB)".
 registerModels(...OCR_LANGUAGES.map((l) => ({ ...modelSpec(l.model)!, name: `${l.name} text recognition data` })));
 
-/** A browser-language guess at the most useful pack, English otherwise. */
+/** A guess at the most useful pack: the page's language, or on an English page the browser's. */
 export function defaultOcrLanguage(): string {
-  const tag = (typeof navigator !== 'undefined' ? navigator.language : 'en').toLowerCase();
+  const page = toolsConfig().language;
+  return packFor(page !== 'en' ? page : typeof navigator !== 'undefined' ? navigator.language : 'en');
+}
+
+function packFor(language: string): string {
+  const tag = language.toLowerCase();
   const two: Record<string, string> = { ar: 'ara', bg: 'bul', cs: 'ces', da: 'dan', de: 'deu', el: 'ell', fa: 'fas', fi: 'fin', fr: 'fra', he: 'heb', hi: 'hin', hr: 'hrv', hu: 'hun', hy: 'hye', id: 'ind', it: 'ita', ja: 'jpn', ko: 'kor', nl: 'nld', nb: 'nor', no: 'nor', pl: 'pol', pt: 'por', ro: 'ron', ru: 'rus', sk: 'slk', es: 'spa', sr: 'srp', sv: 'swe', th: 'tha', tr: 'tur', uk: 'ukr', vi: 'vie' };
   if (tag.startsWith('zh')) return /tw|hk|hant/.test(tag) ? 'chi_tra' : 'chi_sim';
   return two[tag.slice(0, 2)] ?? 'eng';
@@ -42,7 +51,7 @@ export class OcrEngine {
 
   static async open(language: string): Promise<OcrEngine> {
     const spec = modelSpec(`ocr-${language}-v1`);
-    if (!spec) throw new Error(`No recognition data for "${language}".`);
+    if (!spec) throw new Error(t('noData', { language }));
     const { OCRClient } = await import('tesseract-wasm');
     const client = new OCRClient({ workerURL: new URL(assetUrl('vendor/tesseract/tesseract-worker.js'), location.href).href });
     try {

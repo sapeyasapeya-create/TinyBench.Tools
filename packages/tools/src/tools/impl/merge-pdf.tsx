@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import SortableList from '../../components/SortableList';
-import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
+import { downloadBlob, Dropzone, formatBytes, MARKS, tu } from '../../components/ui';
 import { loadPdfLib, pdfBlob } from '../../lib/pdf';
 import { Button, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/merge-pdf';
+
+const t = messages('merge-pdf', en);
 
 interface Item { id: number; file: File; pages?: number; error?: string }
 let nextId = 1;
@@ -39,7 +43,7 @@ export default function MergePdf() {
       }
       const blob = pdfBlob(await out.save());
       setResult(blob);
-      downloadBlob(blob, 'merged.pdf');
+      downloadBlob(blob, t('fileName'));
     } catch (e) {
       setError((e as Error).message);
     }
@@ -51,7 +55,7 @@ export default function MergePdf() {
 
   return (
     <Stack>
-      <Dropzone accept="application/pdf,.pdf" onFiles={add}>Drop PDF files here, or <u>browse</u>. Add as many as you like.</Dropzone>
+      <Dropzone accept="application/pdf,.pdf" onFiles={add}>{t.rich('drop', MARKS)}</Dropzone>
       {items.length > 0 && (
         <SortableList
           items={items}
@@ -60,7 +64,7 @@ export default function MergePdf() {
           render={(it, i) => (
             <div>
               <div className="break"><span className="muted">{i + 1}.</span> {it.file.name}</div>
-              <div className="small muted">{formatBytes(it.file.size)}{it.pages ? ` · ${it.pages} page${it.pages > 1 ? 's' : ''}` : ''}{it.error && <span className="error"> · {it.error}</span>}</div>
+              <div className="small muted">{formatBytes(it.file.size)}{it.pages ? ` · ${tu('pages', { n: it.pages })}` : ''}{it.error && <span className="error"> · {it.error}</span>}</div>
             </div>
           )}
         />
@@ -68,12 +72,12 @@ export default function MergePdf() {
       {error && <p className="error">{error}</p>}
       {items.length > 0 && (
         <Row>
-          <span className="muted">{valid.length} file{valid.length === 1 ? '' : 's'} · {totalPages} pages</span>
-          <Button variant="primary" disabled={busy || valid.length < 2 || valid.length !== items.length} onClick={merge}>{busy ? 'Merging…' : 'Merge PDFs'}</Button>
-          {result && <Button onClick={() => downloadBlob(result, 'merged.pdf')}>Download again ({formatBytes(result.size)})</Button>}
+          <span className="muted">{tu('files', { n: valid.length })} · {tu('pages', { n: totalPages })}</span>
+          <Button variant="primary" disabled={busy || valid.length < 2 || valid.length !== items.length} onClick={merge}>{busy ? t('merging') : t('merge')}</Button>
+          {result && <Button onClick={() => downloadBlob(result, t('fileName'))}>{t('again', { size: formatBytes(result.size) })}</Button>}
         </Row>
       )}
-      {items.some((i) => i.error) && <p className="muted small">Remove files that can’t be read to continue.</p>}
+      {items.some((i) => i.error) && <p className="muted small">{t('unreadable')}</p>}
     </Stack>
   );
 }

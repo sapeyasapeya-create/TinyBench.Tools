@@ -1,0 +1,155 @@
+// The tools whose text is all in message files (#64), in the test language: every screen a person
+// can get to has no plain English left, nothing is cut off on a phone, and the tool still works.
+import type { Page } from '@playwright/test';
+import { expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
+
+const file = (name: string) => FIXTURES + name;
+const broken = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
+const add = (page: Page, files: string | string[] | typeof broken) => page.locator('input[type=file]').first().setInputFiles(files);
+const button = (page: Page, name: string | RegExp) => page.locator('.tool-root').getByRole('button', { name }).first();
+
+/** No plain English, and no sideways scrolling, on the screen as it is now. */
+async function clean(page: Page, ...allowed: (string | RegExp)[]) {
+  expect(await plainEnglish(page, allowed)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'fits the width').toBeLessThanOrEqual(0);
+}
+
+test.use({ viewport: { width: 412, height: 900 } });
+
+test('base64', async ({ page }) => {
+  await openInTestLanguage(page, 'base64');
+  await clean(page, 'Base64');
+  await page.getByRole('radio').nth(1).click();
+  await page.locator('textarea').first().fill('%%%');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, 'Base64');
+});
+
+test('merge-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'merge-pdf');
+  await clean(page);
+  await add(page, [file('alpha.pdf'), file('beta.pdf')]);
+  await expect(page.locator('.tool-root li')).toHaveCount(2);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Mérgé PDFs/).click()]);
+  expect(d.suggestedFilename()).toMatch(/mérgéd\.pdf/);
+  await clean(page);
+  await add(page, file('locked.pdf'));
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+  await page.locator('.tool-root li').nth(2).getByRole('button').last().click();
+  await add(page, broken);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+});
+
+test('compress-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'compress-pdf');
+  await clean(page);
+  await add(page, file('text.pdf'));
+  for (const level of [1, 0]) {
+    await page.locator('button.panel').nth(level).click();
+    await button(page, /Çómpréss PDF/).click();
+    await expect(page.locator('.savings')).toBeVisible();
+    await clean(page);
+  }
+});
+
+test('image-compressor', async ({ page }) => {
+  await openInTestLanguage(page, 'image-compressor');
+  await clean(page);
+  await add(page, [file('landscape.jpg'), file('blocks.png')]);
+  await expect(page.locator('.savings')).toBeVisible();
+  // A table of files scrolls sideways inside its own box.
+  await clean(page);
+});
+
+test('image-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'image-converter');
+  await page.getByRole('radio', { name: 'JPEG' }).click();
+  await clean(page, 'JPG');
+  await add(page, file('blocks.png'));
+  await expect(page.locator('table.list tr')).toHaveCount(1);
+  await add(page, { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('x') });
+  await expect(page.locator('.error')).toBeVisible();
+  await add(page, { name: 'photo.dng', mimeType: '', buffer: Buffer.from('x') });
+  await expect(page.getByTestId('ic-elsewhere')).toBeVisible();
+  await clean(page, 'JPG');
+});
+
+test('image-resizer', async ({ page }) => {
+  await openInTestLanguage(page, 'image-resizer');
+  await clean(page);
+  await add(page, [file('landscape.jpg'), file('blocks.png')]);
+  await expect(page.locator('table.list tr')).toHaveCount(2);
+  for (const i of [2, 3, 4]) { await page.getByRole('radio').nth(i).click(); await clean(page); }
+  await button(page, /Résízé 2/).click();
+  await expect(button(page, /Sávé/)).toBeVisible();
+  await clean(page);
+  await add(page, { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('x') });
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+});
+
+test('json-formatter', async ({ page }) => {
+  await openInTestLanguage(page, 'json-formatter');
+  await clean(page);
+  for (const bad of ['{"a":1,}', "{'a':1}", '["a', '[1 2]', '{"a" 1}', '[1]x', '[01]', '["\\x"]', '["\\u12"]', '[tru]', '["a\nb"]']) {
+    await page.locator('textarea').first().fill(bad);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+});
+
+test('password-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'password-generator');
+  for (const length of ['6', '10', '14', '60']) { await page.locator('input[type=range]').fill(length); await clean(page, 'a–z', 'A–Z', 'Il1O0'); }
+  await page.getByRole('radio').nth(1).click();
+  await clean(page);
+});
+
+test('pdf-to-text', async ({ page }) => {
+  await openInTestLanguage(page, 'pdf-to-text');
+  await clean(page);
+  await add(page, file('text.pdf'));
+  await expect(page.locator('textarea')).toBeVisible();
+  await page.locator('input[type=search]').fill('e');
+  await clean(page);
+  await page.locator('input[type=search]').fill('zzzz');
+  await clean(page);
+  await add(page, file('photos.pdf')); // no text: offers OCR
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  // The languages are named by the browser. The model's own name and licence stay as they are.
+  const languages = await page.locator('#ptt-ocr-lang option').allTextContents();
+  await clean(page, /[\w-]+\/tessdata[\w-]*/, ...languages, 'Apache-2.0', 'localhost', /·? ?[0-9a-f]{7}\b/);
+});
+
+test('qr-code-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'qr-code-generator');
+  await expect(page.locator('img')).toBeVisible();
+  await clean(page);
+  await page.getByRole('radio').nth(1).click();
+  await expect(page.locator('img')).toHaveCount(0);
+  await clean(page, 'WPA/WPA2/WPA3', 'WEP');
+});
+
+test('model names match the catalog', async () => {
+  const { models } = await import('../src/lib/ai-catalog.js');
+  const names = (await import('../src/i18n/en/model-names')).default;
+  const { ocr: _, ...own } = names;
+  expect(own).toEqual(Object.fromEntries(models.filter((m) => !m.id.startsWith('ocr-')).map((m) => [m.id, m.name])));
+});
+
+test('in German, sizes use a comma and OCR starts with German', async () => {
+  const { configureTools } = await import('../src/config');
+  const { formatBytes, fmtMB } = await import('../src/lib/bytes');
+  const { defaultOcrLanguage, ocrLanguages } = await import('../src/lib/ocr');
+  expect([512, 1536, 5 * 2 ** 20].map(formatBytes)).toEqual(['512 B', '1.5 KB', '5.00 MB']);
+  configureTools({ language: 'de' });
+  try {
+    expect(formatBytes(1536)).toBe('1,5 KB');
+    expect(fmtMB(2.5 * 2 ** 20)).toBe('2,5 MB');
+    expect(defaultOcrLanguage()).toBe('deu');
+    expect(ocrLanguages().slice(0, 2).map((l) => l.name)).toEqual(['Deutsch', 'Arabisch']);
+    expect(ocrLanguages().find((l) => l.code === 'chi_sim')!.name).toMatch(/Chinesisch/);
+  } finally { configureTools({ language: 'en' }); }
+});

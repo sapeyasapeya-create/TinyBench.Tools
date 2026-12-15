@@ -1,5 +1,9 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { assetUrl } from '../config';
+import { messages } from '../i18n';
+import en from '../i18n/en/pdf';
+
+const t = messages('pdf', en);
 
 let pdfjsPromise: Promise<typeof import('pdfjs-dist')> | null = null;
 
@@ -48,7 +52,7 @@ export async function renderPage(doc: PDFDocumentProxy, pageNo: number, scale: n
 }
 
 export const canvasToBlob = (c: HTMLCanvasElement, type = 'image/png', quality?: number) =>
-  new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Could not encode image'))), type, quality));
+  new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error(t('encodeFailed')))), type, quality));
 
 /** Load with pdf-lib, turning its errors into friendly messages. */
 export async function loadPdfLib(data: ArrayBuffer) {
@@ -57,8 +61,8 @@ export async function loadPdfLib(data: ArrayBuffer) {
     return await PDFDocument.load(data, { updateMetadata: false });
   } catch (e) {
     const msg = String((e as Error).message);
-    if (/encrypt/i.test(msg)) throw new Error('This PDF is password-protected. Remove the password first with Unlock PDF.');
-    throw new Error('Could not read this PDF. It may be damaged.');
+    if (/encrypt/i.test(msg)) throw new Error(t('locked'));
+    throw new Error(t('damaged'));
   }
 }
 
@@ -72,14 +76,14 @@ export function parseRanges(input: string, pageCount: number): number[][] {
   const groups: number[][] = [];
   for (const raw of input.split(',').map((s) => s.trim()).filter(Boolean)) {
     const m = /^(\d*)\s*(?:-\s*(\d*))?$/.exec(raw);
-    if (!m || (!m[1] && !m[2])) throw new Error(`“${raw}” is not a page or range.`);
+    if (!m || (!m[1] && !m[2])) throw new Error(t('notARange', { text: raw }));
     const isRange = raw.includes('-');
     const a = m[1] ? Number(m[1]) : 1;
     const b = isRange ? (m[2] ? Number(m[2]) : pageCount) : a;
-    if (a < 1 || b > pageCount || a > b) throw new Error(`“${raw}” is outside pages 1–${pageCount}.`);
+    if (a < 1 || b > pageCount || a > b) throw new Error(t('outside', { text: raw, last: pageCount }));
     groups.push(Array.from({ length: b - a + 1 }, (_, i) => a - 1 + i));
   }
-  if (!groups.length) throw new Error('Enter at least one page or range.');
+  if (!groups.length) throw new Error(t('noPages'));
   return groups;
 }
 

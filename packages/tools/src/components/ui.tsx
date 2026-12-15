@@ -5,8 +5,13 @@ import { useToolSlug } from '../lib/tool-context';
 import { takeHandOff } from '../lib/handoff';
 import { messages } from '../i18n';
 import en from '../i18n/en/ui';
+import { formatBytes } from '../lib/bytes';
 
 const t = messages('ui', en);
+/** The shared words and parts, for tools: tu('download'). */
+export { t as tu, formatBytes };
+/** For t.rich(): <u> and <b> in a message as they are. */
+export const MARKS = { u: (c: string) => <u>{c}</u>, b: (c: string) => <b>{c}</b> };
 
 export function CopyButton({ text, label = t('copy'), className = 'btn' }: { text: string; label?: string; className?: string }) {
   const [done, setDone] = useState(0); // non-zero = copied; changes each copy to replay the animation
@@ -86,12 +91,12 @@ export function Dropzone({ accept, multiple = true, onFiles, children }: { accep
         <div className="dz-front">{isPdf ? <b style={{ fontSize: 10 }}>PDF</b> : <Icon name={isImage ? 'images' : 'pdf'} size={18} />}</div>
       </div>
       <div>
-        <span className="dz-title">{children ?? <>Drop {multiple ? 'files' : 'a file'} here, or <u>browse</u></>}</span>
-        <span className="dz-sub">Nothing is uploaded. It stays on this device.</span>
+        <span className="dz-title">{children ?? t.rich(multiple ? 'dropFiles' : 'dropFile', MARKS)}</span>
+        <span className="dz-sub">{t('dropPrivate')}</span>
       </div>
       <div className="dz-over" aria-hidden="true">
         <span className="tile solid"><Icon name="download" size={22} stroke={2.2} /></span>
-        Let go to add {multiple ? 'them' : 'it'}
+        {t(multiple ? 'dropMany' : 'dropOne')}
       </div>
     </div>
   );
@@ -108,8 +113,8 @@ export function SizeResult({ before, after, children }: { before: number; after:
   useEffect(() => {
     setDone(false);
     const cancel = countTo(before, after, setShown, 900);
-    const t = setTimeout(() => setDone(true), 900);
-    return () => { cancel(); clearTimeout(t); };
+    const timer = setTimeout(() => setDone(true), 900);
+    return () => { cancel(); clearTimeout(timer); };
   }, [before, after]);
   const saved = before ? 1 - after / before : 0;
   useEffect(() => {
@@ -122,7 +127,7 @@ export function SizeResult({ before, after, children }: { before: number; after:
         <span className="after">{formatBytes(Math.round(shown))}</span>
         {done && (
           <span ref={badge} className={'savings' + (saved > 0.005 ? '' : ' worse')}>
-            {saved > 0.005 ? `−${Math.round(saved * 100)}% smaller` : saved < -0.005 ? `+${Math.round(-saved * 100)}% larger` : 'Same size'}
+            {saved > 0.005 ? t('smaller', { percent: Math.round(saved * 100) }) : saved < -0.005 ? t('larger', { percent: String(Math.round(-saved * 100)) }) : t('sameSize')}
           </span>
         )}
       </div>
@@ -140,11 +145,9 @@ export function downloadBlob(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function formatBytes(n: number) {
-  if (n < 1024) return `${n} B`;
-  if (n < 1024 ** 2) return `${(n / 1024).toFixed(1)} KB`;
-  return `${(n / 1024 ** 2).toFixed(2)} MB`;
-}
+/** A Dropzone's text: the open file, or "Drop a PDF here" (or a file). */
+export const DropText = ({ file, pdf }: { file?: File | null; pdf?: boolean }) =>
+  <>{file ? t.rich('dropReplace', MARKS, { name: file.name, size: formatBytes(file.size) }) : t.rich(pdf ? 'dropPdf' : 'dropFile', MARKS)}</>;
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (

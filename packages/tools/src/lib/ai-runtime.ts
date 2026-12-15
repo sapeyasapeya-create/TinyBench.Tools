@@ -13,6 +13,14 @@ import {
 } from './ai-models';
 import type { PlainTensor } from './ai-session.worker';
 import { errorText } from '../i18n/error-text';
+import { fmtGB, fmtMB } from './bytes';
+import { messages, number } from '../i18n';
+import en from '../i18n/en/ai-model';
+import ui from '../i18n/en/ui';
+
+const t = messages('ai-model', en);
+const tu = messages('ui', ui);
+export { fmtMB };
 
 export type { PlainTensor };
 export type Backend = 'webgpu' | 'wasm';
@@ -62,30 +70,28 @@ export function checkModel(m: ModelSpec, d: DeviceInfo): Check {
   // A plain http:// address other than localhost (a self-hosted copy opened from another device):
   // the browser hides model storage there, whatever the browser. Say so, not "this browser".
   if (d.secure === false) {
-    return { ok: false, reason: 'AI tools need a secure address, and this page was opened over plain http://. Open it at an https:// address, or at http://localhost on the computer that runs it.' };
+    return { ok: false, reason: t('needsHttps') };
   }
-  if (!d.opfs) return { ok: false, reason: 'This browser can’t save AI models on the device, so this tool can’t run here. A current version of any major browser can.' };
+  if (!d.opfs) return { ok: false, reason: t('needsStorage') };
   if (m.webgpu === 'required' && !d.webgpu) {
-    return { ok: false, reason: 'This tool needs WebGPU (the browser’s access to the graphics chip), and this browser or device doesn’t offer it. A recent desktop browser usually does.' };
+    return { ok: false, reason: t('needsWebgpu') };
   }
   if (d.memoryGB !== undefined && d.memoryGB * 1024 < m.memoryMB) {
-    return { ok: false, reason: `This model needs about ${fmtGB(m.memoryMB)} of memory to run, and this device reports ${d.memoryGB} GB.` };
+    return { ok: false, reason: t('needsMemory', { need: fmtGB(m.memoryMB), have: tu('gigabytes', { size: number(d.memoryGB) }) }) };
   }
   // The largest GPU buffer the model needs: its biggest weight if known, else its biggest file.
   const biggest = m.tensorMB ?? Math.max(...m.files.map((f) => f.bytes)) / 2 ** 20;
   const gpuFits = d.webgpu && (d.gpuBufferMB === undefined || d.gpuBufferMB >= biggest) && (!m.f16 || d.gpuF16 !== false);
   if (m.webgpu === 'required' && !gpuFits) {
     return { ok: false, reason: m.f16 && d.gpuF16 === false
-      ? 'This device’s graphics chip doesn’t support the 16-bit numbers this model uses.'
-      : 'This device’s graphics chip can’t hold this model.' };
+      ? t('needs16bit')
+      : t('gpuTooSmall') };
   }
   return { ok: true, backend: m.webgpu !== 'cpu' && gpuFits ? 'webgpu' : 'wasm' };
 }
 
-const fmtGB = (mb: number) => `${(mb / 1024).toFixed(mb < 1024 ? 1 : 0)} GB`;
-
 export const backendLabel = (b: Backend) =>
-  b === 'webgpu' ? 'Runs on your graphics chip (WebGPU)' : 'Runs on your processor (WebAssembly)';
+  t(b === 'webgpu' ? 'onGpu' : 'onCpu');
 
 // ---- Download -------------------------------------------------------------------------------
 
@@ -101,7 +107,7 @@ export function downloadModel(m: ModelSpec, onProgress: (loaded: number, total: 
     const need = modelBytes(m) - (await savedBytes(m.id));
     const est = await navigator.storage.estimate?.().catch(() => null);
     if (est?.quota !== undefined && est.usage !== undefined && est.quota - est.usage < need) {
-      throw new Error(`Not enough free storage for this model: it needs ${fmtMB(need)} and the browser allows ${fmtMB(est.quota - est.usage)} more.`);
+      throw new Error(t('noSpace', { need: fmtMB(need), have: fmtMB(est.quota - est.usage) }));
     }
     navigator.storage.persist?.().catch(() => {}); // ask the browser not to evict it
     return new Promise<'done' | 'cancelled'>((resolve, reject) => {
@@ -112,7 +118,7 @@ export function downloadModel(m: ModelSpec, onProgress: (loaded: number, total: 
         else if (d.type === 'cancelled') resolve('cancelled');
         else if (d.type === 'error') reject(new Error(errorText(d.error)));
       };
-      worker.onerror = (e) => reject(new Error(e.message || 'The download stopped.'));
+      worker.onerror = (e) => reject(new Error(e.message || t('stopped')));
       worker.postMessage({
         type: 'start',
         id: m.id,
@@ -123,11 +129,6 @@ export function downloadModel(m: ModelSpec, onProgress: (loaded: number, total: 
   })().finally(() => worker.terminate());
   return { done, cancel: () => worker.postMessage({ type: 'cancel' }) };
 }
-
-export const fmtMB = (bytes: number) => {
-  const mb = bytes / 2 ** 20;
-  return mb >= 100 ? `${Math.round(mb)} MB` : mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
-};
 
 // ---- Running --------------------------------------------------------------------------------
 
@@ -158,7 +159,7 @@ export class ModelSession {
         if (d.type === 'opened') resolve(new ModelSession(worker, d.backend, d.inputs, d.outputs));
         else { worker.terminate(); reject(new Error(errorText(d.error))); }
       };
-      worker.onerror = (e) => { worker.terminate(); reject(new Error(e.message || 'The model could not start.')); };
+      worker.onerror = (e) => { worker.terminate(); reject(new Error(e.message || t('notStarted'))); };
       worker.postMessage({ type: 'open', id: m.id, file: storedName(file), backend, ortBase: new URL(assetUrl(ORT_DIR), location.href).href });
     });
   }

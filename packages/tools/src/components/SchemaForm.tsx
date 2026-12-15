@@ -1,5 +1,10 @@
 import { useState, type ReactNode } from 'react';
 import Icon from './Icon';
+import { tu } from './ui';
+import { messages } from '../i18n';
+import en from '../i18n/en/data-view';
+
+const tr = messages('data-view', en);
 
 /** The subset of JSON Schema that tool inputs use. */
 export interface Schema {
@@ -81,7 +86,7 @@ let uid = 0;
 export default function SchemaForm({ schema, value, onChange, idPrefix }: { schema: Schema; value: unknown; onChange: (v: unknown) => void; idPrefix: string }) {
   const s = unwrap(schema);
   if (typeOf(s) !== 'object' || !s.properties || !Object.keys(s.properties).length) {
-    return <p className="note">This tool takes no arguments.</p>;
+    return <p className="note">{tr('noArguments')}</p>;
   }
   return <ObjectFields schema={s} value={(value ?? {}) as Record<string, unknown>} onChange={onChange} idPrefix={idPrefix} />;
 }
@@ -158,7 +163,7 @@ function JsonField({ id, value, onChange, described }: { id: string; value: unkn
         if (!e.target.value.trim()) { setBad(false); onChange(undefined); return; }
         try { onChange(JSON.parse(e.target.value)); setBad(false); } catch { setBad(true); }
       }} />
-      {bad && <p className="error">Not valid JSON yet.</p>}
+      {bad && <p className="error">{tr('badJson')}</p>}
     </>
   );
 }
@@ -174,10 +179,10 @@ function ArrayField({ name, schema, label, hint, value, onChange, id }: { name: 
       {value.map((v, i) => (
         <div key={key(i)} className="sf-item">
           <Field name={`${name} ${i + 1}`} schema={item} required={false} value={v} id={`${id}-${i}`} onChange={(x) => onChange(value.map((y, j) => (j === i ? x : y)))} />
-          <button type="button" className="btn ghost compact" aria-label={`Remove ${name} ${i + 1}`} title="Remove" onClick={() => onChange(value.filter((_, j) => j !== i))}><Icon name="trash" size={15} /></button>
+          <button type="button" className="btn ghost compact" aria-label={tu('removeItem', { item: `${name} ${i + 1}` })} title={tu('remove')} onClick={() => onChange(value.filter((_, j) => j !== i))}><Icon name="trash" size={15} /></button>
         </div>
       ))}
-      <button type="button" className="btn compact" onClick={() => onChange([...value, initialValue(item) ?? (typeOf(item) === 'string' ? '' : undefined)])}>+ Add {name}</button>
+      <button type="button" className="btn compact" onClick={() => onChange([...value, initialValue(item) ?? (typeOf(item) === 'string' ? '' : undefined)])}>{tr('addItem', { name })}</button>
     </fieldset>
   );
 }

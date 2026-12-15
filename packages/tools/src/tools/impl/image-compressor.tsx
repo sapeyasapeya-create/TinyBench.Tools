@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Dropzone, downloadBlob, formatBytes, Segmented } from '../../components/ui';
+import { downloadBlob, Dropzone, formatBytes, MARKS, Segmented, tu } from '../../components/ui';
 import { EXT, reencode, renameExt, type OutType } from '../../lib/image';
 import { Button, Fixed, Panel, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/image-compressor';
+
+const t = messages('image-compressor', en);
 
 interface Item { id: number; file: File; url: string; out?: Blob; outUrl?: string; dims?: string; error?: string; busy: boolean }
 let nextId = 1;
@@ -23,7 +27,7 @@ export default function ImageCompressor() {
   const key = items.map((i) => i.id).join(',');
   useEffect(() => {
     let cancelled = false;
-    const t = setTimeout(async () => {
+    const timer = setTimeout(async () => {
       for (const it of items) {
         try {
           const { blob, width, height } = await reencode(it.file, outType(it.file), quality, maxDim);
@@ -38,7 +42,7 @@ export default function ImageCompressor() {
         }
       }
     }, 250);
-    return () => { cancelled = true; clearTimeout(t); };
+    return () => { cancelled = true; clearTimeout(timer); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, quality, maxDim, format]);
 
@@ -47,19 +51,19 @@ export default function ImageCompressor() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*" onFiles={add}>Drop JPEG, PNG, or WebP images here, or <u>browse</u>. They stay on your device.</Dropzone>
+      <Dropzone accept="image/*" onFiles={add}>{t.rich('drop', MARKS)}</Dropzone>
       <Row>
-        <div><label>Quality: {Math.round(quality * 100)}%</label><input type="range" min={0.1} max={1} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} /></div>
-        <div><label>Max width/height (0 = original)</label><input type="number" min={0} step={100} value={maxDim} onChange={(e) => setMaxDim(Number(e.target.value))} /></div>
-        <Fixed><label>Output format</label>
-          <Segmented value={format} onChange={setFormat} options={[{ value: 'keep', label: 'Same' }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/webp', label: 'WebP' }]} />
+        <div><label>{tu('quality', { percent: Math.round(quality * 100) })}</label><input type="range" min={0.1} max={1} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} /></div>
+        <div><label>{t('maxSize')}</label><input type="number" min={0} step={100} value={maxDim} onChange={(e) => setMaxDim(Number(e.target.value))} /></div>
+        <Fixed><label>{tu('outputFormat')}</label>
+          <Segmented value={format} onChange={setFormat} options={[{ value: 'keep', label: tu('same') }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/webp', label: 'WebP' }]} />
         </Fixed>
       </Row>
-      {format === 'keep' && items.some((i) => i.file.type === 'image/png') && <p className="muted small">Tip: PNG is lossless, so quality has no effect on PNGs. Choose WebP or JPEG for big savings.</p>}
+      {format === 'keep' && items.some((i) => i.file.type === 'image/png') && <p className="muted small">{t('pngTip')}</p>}
       {items.length > 0 && (
         <Panel className="u-ox-auto">
           <table className="list">
-            <thead><tr><th></th><th>File</th><th>Before</th><th>After</th><th>Saved</th><th></th></tr></thead>
+            <thead><tr><th></th><th>{t('file')}</th><th>{t('before')}</th><th>{t('after')}</th><th>{t('saved')}</th><th></th></tr></thead>
             <tbody>
               {items.map((it) => {
                 const saved = it.out ? 1 - it.out.size / it.file.size : 0;
@@ -71,8 +75,8 @@ export default function ImageCompressor() {
                     <td>{it.error ? <span className="error">{it.error}</span> : it.busy || !it.out ? '…' : formatBytes(it.out.size)}</td>
                     <td className={saved > 0 ? 'ok' : 'error'}>{it.out ? `${saved > 0 ? '−' : '+'}${Math.abs(Math.round(saved * 100))}%` : ''}</td>
                     <td className="u-ws-nowrap">
-                      <Button disabled={!it.out} onClick={() => it.out && downloadBlob(it.out, renameExt(it.file.name, EXT[outType(it.file)]))}>Download</Button>{' '}
-                      <Button variant="ghost" onClick={() => setItems((cur) => cur.filter((c) => c.id !== it.id))} aria-label="Remove">✕</Button>
+                      <Button disabled={!it.out} onClick={() => it.out && downloadBlob(it.out, renameExt(it.file.name, EXT[outType(it.file)]))}>{tu('download')}</Button>{' '}
+                      <Button variant="ghost" onClick={() => setItems((cur) => cur.filter((c) => c.id !== it.id))} aria-label={tu('remove')}>✕</Button>
                     </td>
                   </tr>
                 );
@@ -83,10 +87,10 @@ export default function ImageCompressor() {
             <span className="size-drop u-items-center">
               <span className="before">{formatBytes(totalIn)}</span>
               <b className="u-font-variant-numeric-tabular-nums">{formatBytes(totalOut)}</b>
-              {totalOut > 0 && !items.some((i) => i.busy) && <span key={Math.round(totalOut / 1024)} className={'savings' + (totalOut < totalIn ? '' : ' worse')}>{totalOut < totalIn ? `−${Math.round((1 - totalOut / totalIn) * 100)}% smaller` : 'No savings'}</span>}
+              {totalOut > 0 && !items.some((i) => i.busy) && <span key={Math.round(totalOut / 1024)} className={'savings' + (totalOut < totalIn ? '' : ' worse')}>{totalOut < totalIn ? tu('smaller', { percent: Math.round((1 - totalOut / totalIn) * 100) }) : t('noSavings')}</span>}
             </span>
-            <Button variant="primary" onClick={() => items.forEach((it) => it.out && downloadBlob(it.out, renameExt(it.file.name, EXT[outType(it.file)])))}>Download all</Button>
-            <Button onClick={() => setItems([])}>Clear</Button>
+            <Button variant="primary" onClick={() => items.forEach((it) => it.out && downloadBlob(it.out, renameExt(it.file.name, EXT[outType(it.file)])))}>{tu('downloadAll')}</Button>
+            <Button onClick={() => setItems([])}>{tu('clear')}</Button>
           </Row>
         </Panel>
       )}

@@ -129,7 +129,7 @@ test.describe('translation files', () => {
     expect(row(es, 'slug-generator')).toMatch(/^out of date/); // never stamped
     es.status = stamp(en, es, 'draft');
     expect(row(es, 'slug-generator')).toBe('draft');
-    expect(row(es, 'merge-pdf')).toMatch(/^partly done \(1 of 7\)/);
+    expect(row(es, 'merge-pdf')).toMatch(/^partly done \(1 of \d+\)/);
     expect(row(es, 'split-pdf')).toMatch(/^not started/);
 
     // Reviewing one part, then checking everything, keeps the review.

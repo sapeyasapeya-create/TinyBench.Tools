@@ -4,6 +4,12 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, ErrorText, Meter, Note, Panel, Row, downloadBlob, formatBytes } from './ds';
 import { probe, type Info, type Result } from '../lib/video';
 import { fmtTime } from '../lib/media';
+import { fixed } from '../lib/bytes';
+import { tu } from './ui';
+import { messages } from '../i18n';
+import en from '../i18n/en/video';
+
+const t = messages('video', en);
 
 export function useVideoFile() {
   const [file, setFile] = useState<File | null>(null);
@@ -31,7 +37,7 @@ export const codecName = (c: string | null) => (c ? CODEC[c] ?? c.toUpperCase() 
 export function VideoSummary({ file, info }: { file: File; info: Info }) {
   const parts = [
     fmtTime(info.duration),
-    info.width ? `${info.width} × ${info.height}` : 'no video',
+    info.width ? `${info.width} × ${info.height}` : t('noVideo'),
     info.fps ? `${Math.round(info.fps)} fps` : '',
     [codecName(info.videoCodec), codecName(info.audioCodec)].filter(Boolean).join(' + '),
     formatBytes(file.size),
@@ -78,12 +84,12 @@ export function JobRunner({ action, disabled, original, job, audio }: {
     <>
       <Row>
         <Button variant="primary" onClick={run} disabled={disabled || progress !== null}>{action}</Button>
-        {progress !== null && <Button onClick={() => ctrl.current?.abort()}>Cancel</Button>}
+        {progress !== null && <Button onClick={() => ctrl.current?.abort()}>{tu('cancel')}</Button>}
       </Row>
       {progress !== null && (
         <div className="stack">
-          <Meter value={progress} label="Progress" />
-          <Note aria-live="polite">Working… {Math.round(progress * 100)}%</Note>
+          <Meter value={progress} label={t('progress')} />
+          <Note aria-live="polite">{t('working', { percent: Math.round(progress * 100) })}</Note>
         </div>
       )}
       {error && <ErrorText>{error}</ErrorText>}
@@ -94,10 +100,10 @@ export function JobRunner({ action, disabled, original, job, audio }: {
             <span className="shrink">
               <b>{done.name}</b>
               <div className="muted small" data-testid="video-result-size">
-                {formatBytes(done.result.blob.size)}{ratio > 1.05 ? ` · ${ratio.toFixed(1)}× smaller` : ''} · took {done.seconds.toFixed(1)} s
+                {formatBytes(done.result.blob.size)}{ratio > 1.05 ? ` · ${t('timesSmaller', { times: fixed(ratio, 1) })}` : ''} · {t('took', { seconds: fixed(done.seconds, 1) })}
               </div>
             </span>
-            <Button variant="primary" icon="download" className="push" onClick={() => downloadBlob(done.result.blob, done.name)}>Download</Button>
+            <Button variant="primary" icon="download" className="push" onClick={() => downloadBlob(done.result.blob, done.name)}>{tu('download')}</Button>
           </Row>
           {done.result.notes.map((n) => <Note key={n}>{n}</Note>)}
         </Panel>

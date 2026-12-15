@@ -11,8 +11,10 @@ import { messages } from '@pshetye/tools/i18n';
 import en from '../i18n/en/settings';
 import { clearKeptFiles } from '@pshetye/tools/lib/handoff';
 import { listSavedModels, deleteModel, clearModels, onModelsChange, modelSource, modelSpec, type SavedModel } from '@pshetye/tools/lib/ai-models';
+import { modelName } from '@pshetye/tools/lib/model-name';
 
 const t = messages('settings', en);
+const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 const bold = { b: (c: string) => <b>{c}</b> };
 
 type SchemeChoice = 'light' | 'dark' | 'system';
@@ -169,11 +171,11 @@ export default function Settings({ languages }: { languages?: { code: string; na
             <thead><tr><th>{t('model')}</th><th className="num">{t('size')}</th><th><span className="visually-hidden">{t('delete')}</span></th></tr></thead>
             <tbody>
               {models.map((m) => (
-                <tr key={m.id}><td>{m.name[0].toUpperCase() + m.name.slice(1)}{(() => {
+                <tr key={m.id}><td>{capital(modelName(m))}{(() => {
                   const src = modelSpec(m.id) && modelSource(modelSpec(m.id)!);
                   return src && <><br /><span className="muted small"><a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a> · {src.license} · {t('version', { version: src.version })}</span></>;
                 })()}</td><td className="num">{formatBytes(m.bytes)}</td>
-                  <td className="num"><button type="button" className="btn ghost" aria-label={t('deleteModel', { model: m.name })} onClick={() => deleteModel(m.id)}>{t('delete')}</button></td></tr>
+                  <td className="num"><button type="button" className="btn ghost" aria-label={t('deleteModel', { model: modelName(m) })} onClick={() => deleteModel(m.id)}>{t('delete')}</button></td></tr>
               ))}
             </tbody>
           </table>

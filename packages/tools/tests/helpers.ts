@@ -207,3 +207,27 @@ export function selected<T extends { slug: string }>(list: readonly T[]): T[] {
   const only = (process.env.TB_TOOLS ?? '').split(',').filter(Boolean);
   return only.length ? list.filter((t) => only.includes(t.slug)) : [...list];
 }
+
+/** Opens a tool in the test language (src/i18n/test-language.ts). */
+export async function openInTestLanguage(page: Page, slug: string) {
+  await page.goto(`/tools/${slug}/?lang=en-XA`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+}
+
+/**
+ * Words still in plain English in the tool: text, hints and names for screen readers. The test
+ * language puts an accent on every vowel, c and n, so a word with a plain one was never in a
+ * message file. `allowed` are names and data: "PNG", a file's name. What the person typed and the
+ * tool's output (text boxes, code) are left out.
+ */
+export async function plainEnglish(page: Page, allowed: (string | RegExp)[] = []): Promise<string[]> {
+  const texts = await page.locator('.tool-root').evaluate((root) => {
+    const out: string[] = [];
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) if (!walk.currentNode.parentElement!.closest('textarea, style, script, code, [data-no-i18n]')) out.push(walk.currentNode.textContent!);
+    for (const a of ['aria-label', 'aria-valuetext', 'placeholder', 'title', 'alt']) for (const el of root.querySelectorAll(`[${a}]`)) out.push(el.getAttribute(a)!);
+    return out;
+  });
+  const names = [/\S+\.(pdf|jpg|png|webp|txt|zip|dng)/g, 'JPEG', 'PNG', 'WebP', ...allowed];
+  return [...new Set(texts.filter((x) => names.reduce<string>((s, n) => s.replaceAll(typeof n === 'string' ? n : new RegExp(n.source, 'g'), ''), x).match(/[a-z]*[aeiouycnAEIOUYCN][a-z]*/i)))];
+}

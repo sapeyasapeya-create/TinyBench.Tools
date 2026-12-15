@@ -2,6 +2,10 @@
 import { useEffect, useRef, type PointerEvent as RPointerEvent } from 'react';
 import { Segmented } from './ui';
 import { Button } from './ds';
+import { messages } from '../i18n';
+import en from '../i18n/en/crop';
+
+const t = messages('crop', en);
 
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface Turn { rot: number; flipH: boolean; flipV: boolean }
@@ -49,12 +53,12 @@ export function drawTurned(src: CanvasImageSource & { width: number; height: num
 export function TurnControls({ ratio, onRatio, turn, onTurn }: { ratio: number; onRatio: (r: number) => void; turn: Turn; onTurn: (t: Turn) => void }) {
   return (
     <>
-      <Segmented label="Aspect ratio" value={String(ratio)} onChange={(v) => onRatio(Number(v))} options={RATIOS.map(([l, r]) => ({ value: String(r), label: l }))} />
+      <Segmented label={t('ratio')} value={String(ratio)} onChange={(v) => onRatio(Number(v))} options={RATIOS.map(([l, r]) => ({ value: String(r), label: r ? l : t('free') }))} />
       <span className="shrink u-d-flex-gap-6">
-        <Button onClick={() => onTurn({ ...turn, rot: (turn.rot + 270) % 360 })} aria-label="Rotate left">↺</Button>
-        <Button onClick={() => onTurn({ ...turn, rot: (turn.rot + 90) % 360 })} aria-label="Rotate right">↻</Button>
-        <button type="button" className={'btn' + (turn.flipH ? ' primary' : '')} onClick={() => onTurn({ ...turn, flipH: !turn.flipH })} aria-pressed={turn.flipH}>⇋ Flip</button>
-        <button type="button" className={'btn' + (turn.flipV ? ' primary' : '')} onClick={() => onTurn({ ...turn, flipV: !turn.flipV })} aria-pressed={turn.flipV}>⇵ Flip</button>
+        <Button onClick={() => onTurn({ ...turn, rot: (turn.rot + 270) % 360 })} aria-label={t('rotateLeft')}>↺</Button>
+        <Button onClick={() => onTurn({ ...turn, rot: (turn.rot + 90) % 360 })} aria-label={t('rotateRight')}>↻</Button>
+        <button type="button" className={'btn' + (turn.flipH ? ' primary' : '')} onClick={() => onTurn({ ...turn, flipH: !turn.flipH })} aria-pressed={turn.flipH}>⇋ {t('flip')}</button>
+        <button type="button" className={'btn' + (turn.flipV ? ' primary' : '')} onClick={() => onTurn({ ...turn, flipV: !turn.flipV })} aria-pressed={turn.flipV}>⇵ {t('flip')}</button>
       </span>
     </>
   );

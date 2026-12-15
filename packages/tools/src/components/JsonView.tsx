@@ -1,12 +1,16 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { messages } from '../i18n';
+import en from '../i18n/en/data-view';
+
+const t = messages('data-view', en);
 
 /** Foldable JSON tree with search highlighting. Folding uses <details>, so it works with the keyboard. */
 export default function JsonView({ value, query = '' }: { value: unknown; query?: string }) {
   const q = query.trim().toLowerCase();
   const matches = useMemo(() => (q ? countMatches(value, q) : 0), [value, q]);
   return (
-    <div className="json-view" role="tree" aria-label="JSON response">
-      {q && <p className="note json-count" aria-live="polite">{matches} match{matches === 1 ? '' : 'es'}</p>}
+    <div className="json-view" role="tree" aria-label={t('jsonResponse')}>
+      {q && <p className="note json-count" aria-live="polite">{t('matches', { n: matches })}</p>}
       <Node value={value} q={q} depth={0} last />
     </div>
   );
@@ -39,8 +43,8 @@ function Node({ k, value, q, depth, last }: { k?: string; value: unknown; q: str
   const comma = last ? '' : ',';
   const key = k !== undefined ? <><span className="jk"><Hl text={JSON.stringify(k)} q={q} /></span>: </> : null;
   if (value === null || typeof value !== 'object') {
-    const t = value === null ? 'jn' : typeof value === 'string' ? 'js' : typeof value === 'number' ? 'jnum' : 'jb';
-    return <div className="jrow" role="treeitem">{key}<span className={t}><Hl text={JSON.stringify(value)} q={q} /></span>{comma}</div>;
+    const kind = value === null ? 'jn' : typeof value === 'string' ? 'js' : typeof value === 'number' ? 'jnum' : 'jb';
+    return <div className="jrow" role="treeitem">{key}<span className={kind}><Hl text={JSON.stringify(value)} q={q} /></span>{comma}</div>;
   }
   const arr = Array.isArray(value);
   const entries = arr ? (value as unknown[]).map((v, i) => [String(i), v] as const) : Object.entries(value as object);
@@ -48,10 +52,10 @@ function Node({ k, value, q, depth, last }: { k?: string; value: unknown; q: str
   if (!entries.length) return <div className="jrow" role="treeitem">{key}{open}{close}{comma}</div>;
   return (
     <details className="jnode" open={depth < 2 || contains(value, q)} role="treeitem">
-      <summary>{key}{open}<span className="jsum"> {entries.length} {arr ? (entries.length === 1 ? 'item' : 'items') : entries.length === 1 ? 'key' : 'keys'} {close}{comma}</span></summary>
+      <summary>{key}{open}<span className="jsum"> {t(arr ? 'items' : 'keys', { n: entries.length })} {close}{comma}</span></summary>
       <div className="jkids" role="group">
         {entries.slice(0, shown).map(([ck, cv], i) => <Node key={ck} k={arr ? undefined : ck} value={cv} q={q} depth={depth + 1} last={i === entries.length - 1} />)}
-        {entries.length > shown && <button type="button" className="btn compact" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, entries.length - shown)} more of {entries.length - shown}</button>}
+        {entries.length > shown && <button type="button" className="btn compact" onClick={() => setShown(shown + PAGE)}>{t('showMore', { more: Math.min(PAGE, entries.length - shown), left: entries.length - shown })}</button>}
       </div>
       <div className="jrow">{close}{comma}</div>
     </details>

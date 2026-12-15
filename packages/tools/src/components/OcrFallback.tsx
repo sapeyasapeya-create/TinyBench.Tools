@@ -2,15 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import ModelPanel from './ModelPanel';
 import { Button, ErrorText, Field, Fixed, Meter, Note, Panel, Row } from './ds';
 import { useModel } from '../lib/ai-runtime';
-import { OCR_LANGUAGES, OcrEngine, defaultOcrLanguage, toLines, toText } from '../lib/ocr';
+import { OcrEngine, defaultOcrLanguage, ocrLanguageName, ocrLanguages, toLines, toText } from '../lib/ocr';
 import { openPdf } from '../lib/pdf';
 import { readPage } from '../lib/searchable-pdf';
+import { messages } from '../i18n';
+import en from '../i18n/en/ocr';
+
+const t = messages('ocr', en);
 
 /**
  * PDF to Text's fallback for scanned pages (TOOL-109): reads the pages that have no text with
  * OCR, on the device, and hands back each page's text.
  */
 export default function OcrFallback({ data, pages, onText }: { data: ArrayBuffer; pages: number[]; onText: (page: number, text: string) => void }) {
+  const languages = ocrLanguages();
   const [lang, setLang] = useState(defaultOcrLanguage);
   const model = useModel(`ocr-${lang}-v1`);
   const [busy, setBusy] = useState('');
@@ -22,12 +27,12 @@ export default function OcrFallback({ data, pages, onText }: { data: ArrayBuffer
   const run = async () => {
     setError('');
     try {
-      setBusy('Starting the text reader…');
+      setBusy(t('starting'));
       if (engine.current?.language !== lang) { engine.current?.destroy(); engine.current = null; engine.current = await OcrEngine.open(lang); }
       const src = await openPdf(data);
       try {
         for (const [i, n] of pages.entries()) {
-          setBusy(`Reading page ${n} (${i + 1} of ${pages.length})…`);
+          setBusy(t('reading', { page: n, done: i + 1, total: pages.length }));
           const { words } = await readPage(src, n, engine.current, (p) => setProgress((i + p) / pages.length));
           onText(n, toText(toLines(words)).trim());
         }
@@ -39,14 +44,13 @@ export default function OcrFallback({ data, pages, onText }: { data: ArrayBuffer
   return (
     <Panel className="stack" data-testid="ocr-fallback">
       <Note>
-        {pages.length === 1 ? 'Page ' + pages[0] + ' has' : `${pages.length} pages have`} no text layer: {pages.length === 1 ? 'it is' : 'they are'} probably scanned images.
-        Read {pages.length === 1 ? 'it' : 'them'} with OCR, on this device:
+        {pages.length === 1 ? t('onePage', { page: pages[0] }) : t('manyPages', { n: pages.length })}
       </Note>
       <Row>
         <Fixed width={260}>
-          <Field label="Language of the document" htmlFor="ptt-ocr-lang">
+          <Field label={t('language')} htmlFor="ptt-ocr-lang">
             <select id="ptt-ocr-lang" value={lang} disabled={!!busy} onChange={(e) => setLang(e.target.value)}>
-              {OCR_LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
+              {languages.map((l) => <option key={l.code} value={l.code}>{ocrLanguageName(l.code)}</option>)}
             </select>
           </Field>
         </Fixed>
@@ -54,12 +58,12 @@ export default function OcrFallback({ data, pages, onText }: { data: ArrayBuffer
       <ModelPanel model={model} />
       <Row>
         <Button variant="primary" icon="ai" disabled={!!busy || model.status !== 'ready'} onClick={run}>
-          Read {pages.length === 1 ? 'the scanned page' : `${pages.length} scanned pages`} with OCR
+          {pages.length === 1 ? t('readOne') : t('readMany', { n: pages.length })}
         </Button>
       </Row>
       {busy && (
         <div className="stack">
-          <Meter value={progress} label="OCR progress" />
+          <Meter value={progress} label={t('progress')} />
           <Note aria-live="polite">{busy}</Note>
         </div>
       )}

@@ -11,6 +11,13 @@ import { getKey, loadProfiles, streamChat, uid, type Profile } from '../lib/ai-c
 import { chatPrompt } from '../lib/llm';
 import { LocalModel } from '../lib/local-llm';
 import { toolsConfig } from '../config';
+import { fixed } from '../lib/bytes';
+import { MARKS } from './ui';
+import { messages } from '../i18n';
+import en from '../i18n/en/llm';
+
+const t = messages('llm', en);
+const chatLink = (c: string) => <a href={toolsConfig().href({ tool: 'ai-chat' })}>{c}</a>;
 
 export const LOCAL = { small: 'ask-small-v1', better: 'ask-better-v1' } as const;
 export type Local = keyof typeof LOCAL;
@@ -83,9 +90,9 @@ export function useLlm(initial: Engine = 'local'): Llm {
         lm.current = await LocalModel.open(model);
       }
       const r = await lm.current.run(chatPrompt(system, user), onText, maxTokens);
-      return { text: r.text, info: `${r.tokens} words and pieces in ${r.seconds.toFixed(1)} s, on this device`, cancelled: !!r.cancelled || stopped.current };
+      return { text: r.text, info: t('doneHere', { n: r.tokens, seconds: fixed(r.seconds, 1) }), cancelled: !!r.cancelled || stopped.current };
     }
-    if (!profile) throw new Error('Choose a provider first.');
+    if (!profile) throw new Error(t('chooseFirst'));
     abort.current = new AbortController();
     let text = '';
     try {
@@ -97,7 +104,7 @@ export function useLlm(initial: Engine = 'local'): Llm {
     } catch (e) {
       if ((e as Error).name !== 'AbortError') throw e;
     }
-    return { text, info: `By ${profile.name}${profile.model ? ` (${profile.model})` : ''}`, cancelled: stopped.current };
+    return { text, info: t('doneBy', { provider: profile.name + (profile.model ? ` (${profile.model})` : '') }), cancelled: stopped.current };
   };
   const stop = () => { stopped.current = true; lm.current?.cancel(); abort.current?.abort(); };
 
@@ -109,20 +116,20 @@ export function LlmSettings({ llm, sends, id = 'llm' }: { llm: Llm; sends: strin
   if (llm.engine === 'local') {
     return (
       <>
-        <Segmented<Local> label="Model" value={llm.local} onChange={llm.setLocal} options={[{ value: 'small', label: 'Small (faster, rougher)' }, { value: 'better', label: 'Better (needs a good GPU)' }]} />
+        <Segmented<Local> label={t('model')} value={llm.local} onChange={llm.setLocal} options={[{ value: 'small', label: t('small') }, { value: 'better', label: t('better') }]} />
         <Note>{llm.local === 'small'
-          ? 'A small language model that runs on this device: quick, but it follows instructions loosely and can get details wrong. Works without a GPU (slowly). Downloaded once and shared with the other AI text tools.'
-          : 'A larger model that writes better. Needs WebGPU with 16-bit support, as recent Macs and desktop GPUs have. Downloaded once and shared with the other AI text tools.'}</Note>
+          ? t('smallNote')
+          : t('betterNote')}</Note>
         <ModelPanel model={llm.model} />
       </>
     );
   }
-  if (!llm.profiles.length) return <Note>Set up a provider (your own key, or a local server) in <a href={toolsConfig().href({ tool: 'ai-chat' })}>AI Chat</a>, then come back.</Note>;
+  if (!llm.profiles.length) return <Note>{t.rich('setUp', { link: chatLink })}</Note>;
   return (
     <>
       <Row>
         <Fixed width={300}>
-          <Field label="Provider (set up in AI Chat)" htmlFor={`${id}-profile`}>
+          <Field label={t('provider')} htmlFor={`${id}-profile`}>
             <select id={`${id}-profile`} value={llm.profile?.id ?? ''} onChange={(e) => llm.setProfileId(e.target.value)}>
               {llm.profiles.map((p) => <option key={p.id} value={p.id}>{p.name}{p.model ? ` · ${p.model}` : ''}</option>)}
             </select>
@@ -131,9 +138,9 @@ export function LlmSettings({ llm, sends, id = 'llm' }: { llm: Llm; sends: strin
       </Row>
       <p className="net-note" data-testid="network-note">
         <Icon name="network" size={15} />
-        <span>Sends {sends} to <b>{llm.host}</b>, straight from your browser. Nothing else is sent.</span>
+        <span>{t.rich('sends', MARKS, { what: sends, host: llm.host })}</span>
       </p>
-      {llm.profile && !llm.profile.keyless && !getKey(llm.profile.id) && <Note>Add this provider’s key in <a href={toolsConfig().href({ tool: 'ai-chat' })}>AI Chat</a> first.</Note>}
+      {llm.profile && !llm.profile.keyless && !getKey(llm.profile.id) && <Note>{t.rich('addKey', { link: chatLink })}</Note>}
     </>
   );
 }

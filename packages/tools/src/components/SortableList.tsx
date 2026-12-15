@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { tu } from './ui';
 
 /** A vertical list reorderable by drag-and-drop or ↑/↓ buttons. */
 export default function SortableList<T>({ items, onChange, getKey, render, label, onMove }: {
@@ -20,7 +21,6 @@ export default function SortableList<T>({ items, onChange, getKey, render, label
     onChange(next);
     onMove?.(x, to);
   };
-  const named = (verb: string, item: T) => (label ? `${verb} ${label(item)}` : verb);
   return (
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
       {items.map((item, i) => (
@@ -35,9 +35,9 @@ export default function SortableList<T>({ items, onChange, getKey, render, label
         >
           <span className="muted" aria-hidden>⋮⋮</span>
           <div style={{ flex: 1, minWidth: 0 }}>{render(item, i)}</div>
-          <button type="button" className="btn ghost" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label={named('Move', item) + ' up'}>↑</button>
-          <button type="button" className="btn ghost" onClick={() => move(i, i + 1)} disabled={i === items.length - 1} aria-label={named('Move', item) + ' down'}>↓</button>
-          <button type="button" className="btn ghost" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label={named('Remove', item)}>✕</button>
+          <button type="button" className="btn ghost" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label={label ? tu('moveItemUp', { item: label(item) }) : tu('moveUp')}>↑</button>
+          <button type="button" className="btn ghost" onClick={() => move(i, i + 1)} disabled={i === items.length - 1} aria-label={label ? tu('moveItemDown', { item: label(item) }) : tu('moveDown')}>↓</button>
+          <button type="button" className="btn ghost" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label={label ? tu('removeItem', { item: label(item) }) : tu('remove')}>✕</button>
         </li>
       ))}
     </ul>

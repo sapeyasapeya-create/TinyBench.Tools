@@ -1,0 +1,16 @@
+export default {
+  password: 'Password',
+  passphrase: 'Passphrase',
+  another: 'New',
+  strength: 'Password strength',
+  weak: 'Weak',
+  fair: 'Fair',
+  strong: 'Strong',
+  veryStrong: 'Very strong',
+  bits: '· about {bits} bits of entropy',
+  length: 'Length: {length}',
+  avoid: 'Avoid look-alikes (Il1O0)',
+  words: 'Words: {count}',
+  separator: 'Separator',
+  capitalize: 'Capitalize',
+} as const;

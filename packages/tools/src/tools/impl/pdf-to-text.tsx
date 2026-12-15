@@ -1,13 +1,17 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import Icon from '../../components/Icon';
-import { CopyButton, downloadBlob, Dropzone, formatBytes } from '../../components/ui';
+import { CopyButton, downloadBlob, DropText, Dropzone, tu } from '../../components/ui';
 import { baseName, loadPdfLib, openPdf } from '../../lib/pdf';
 import { itemsToText, type TextItem } from '../../lib/pdf-text';
 import { Button, Checkbox, Row, Stack } from '../../components/ds';
-import { number } from '../../i18n';
+import { messages } from '../../i18n';
+import { withMessages } from '../../i18n/load';
+import en from '../../i18n/en/pdf-to-text';
+
+const t = messages('pdf-to-text', en);
 
 // OCR for scanned pages (TOOL-109), loaded only when a PDF has pages without text.
-const OcrFallback = lazy(() => import('../../components/OcrFallback'));
+const OcrFallback = lazy(() => withMessages('ocr', () => import('../../components/OcrFallback')));
 
 export default function PdfToText() {
   const [file, setFile] = useState<File | null>(null);
@@ -28,7 +32,7 @@ export default function PdfToText() {
       const doc = await openPdf(data);
       const out: string[] = [];
       for (let i = 1; i <= doc.numPages; i++) {
-        setProgress(`Reading page ${i} of ${doc.numPages}…`);
+        setProgress(t('reading', { page: i, total: doc.numPages }));
         const page = await doc.getPage(i);
         const tc = await page.getTextContent();
         out.push(itemsToText(tc.items.filter((x) => 'str' in x) as TextItem[]));
@@ -41,7 +45,7 @@ export default function PdfToText() {
     setProgress('');
   };
 
-  const text = useMemo(() => pages.map((p, i) => (markers ? `--- Page ${i + 1} ---\n${p}` : p)).join('\n\n'), [pages, markers]);
+  const text = useMemo(() => pages.map((p, i) => (markers ? `${t('marker', { page: i + 1 })}\n${p}` : p)).join('\n\n'), [pages, markers]);
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   const empty = pages.length > 0 && pages.every((p) => !p.trim());
   const scanned = pages.map((p, i) => (p.trim() ? 0 : i + 1)).filter(Boolean);
@@ -54,27 +58,27 @@ export default function PdfToText() {
   return (
     <Stack>
       <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={load}>
-        {file ? <><b>{file.name}</b> · {formatBytes(file.size)} — drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
+        <DropText file={file} pdf />
       </Dropzone>
       {progress && <p className="muted">{progress}</p>}
       {error && <p className="error">{error}</p>}
       {scanned.length > 0 && data && (
-        <Suspense fallback={<p className="muted">Loading OCR…</p>}>
-          <OcrFallback data={data} pages={scanned} onText={(n, t) => setPages((cur) => cur.map((p, i) => (i === n - 1 ? t || ' ' : p)))} />
+        <Suspense fallback={<p className="muted">{t('loadingOcr')}</p>}>
+          <OcrFallback data={data} pages={scanned} onText={(n, found) => setPages((cur) => cur.map((p, i) => (i === n - 1 ? found || ' ' : p)))} />
         </Suspense>
       )}
       {pages.length > 0 && !empty && (
         <>
           <Row align="center">
-            <span className="muted small shrink">{pages.length} pages · {number(words)} words</span>
-            <Checkbox label="Page markers" checked={markers} onChange={(e) => setMarkers(e.target.checked)} />
-            <div className="u-maxw-260"><input type="search" placeholder="Find in text…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Find in text" /></div>
+            <span className="muted small shrink">{tu('pages', { n: pages.length })} · {t('words', { n: words })}</span>
+            <Checkbox label={t('markers')} checked={markers} onChange={(e) => setMarkers(e.target.checked)} />
+            <div className="u-maxw-260"><input type="search" placeholder={t('find')} value={query} onChange={(e) => setQuery(e.target.value)} aria-label={t('findLabel')} /></div>
             <span className="shrink push inline-group">
               <CopyButton text={text} />
               <Button onClick={() => downloadBlob(new Blob([text], { type: 'text/plain' }), `${baseName(file!.name)}.txt`)}><Icon name="download" size={15} />.txt</Button>
             </span>
           </Row>
-          {query.trim() && <p className="small flush">{hits.length ? hits.map((h) => `page ${h.page} (${h.n})`).join(' · ') : <span className="muted">No matches.</span>}</p>}
+          {query.trim() && <p className="small flush">{hits.length ? hits.map((h) => t('found', { page: h.page, count: h.n })).join(' · ') : <span className="muted">{t('noMatches')}</span>}</p>}
           <textarea className="u-minh-420-ff-font-sans-fs-0_92rem" readOnly value={text} />
         </>
       )}

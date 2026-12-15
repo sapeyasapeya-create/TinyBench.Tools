@@ -1,8 +1,14 @@
 import Icon from './Icon';
 import { Button, ErrorText, Meter, Note, Row } from './ds';
-import { backendLabel, fmtMB, type ModelState } from '../lib/ai-runtime';
+import { fmtMB, type ModelState } from '../lib/ai-runtime';
 import { modelHosts, modelSource, type ModelSpec } from '../lib/ai-models';
+import { modelName } from '../lib/model-name';
 import { toolsConfig } from '../config';
+import { tu } from './ui';
+import { messages } from '../i18n';
+import en from '../i18n/en/ai-model';
+
+const t = messages('ai-model', en);
 
 /**
  * The notice every AI tool shows before and during its model download (TOOL-106), like
@@ -16,20 +22,21 @@ export function ModelSource({ spec }: { spec: ModelSpec }) {
   if (!s) return null;
   return (
     <span className="model-source" data-testid="model-source">
-      Model: <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> · {s.license} license · version {s.version}
-      {s.copyUrl && <> · <a href={s.copyUrl} target="_blank" rel="noopener noreferrer">TinyBench’s copy</a></>}
+      {t.rich('source', { link: (c) => <a href={s.url} target="_blank" rel="noopener noreferrer">{c}</a> }, { name: s.name, license: s.license, version: s.version })}
+      {s.copyUrl && <> · <a href={s.copyUrl} target="_blank" rel="noopener noreferrer">{t('ourCopy')}</a></>}
     </span>
   );
 }
 
 export function ModelNote({ model }: { model: ModelState }) {
   const { spec, total } = model;
+  const [host, other] = modelHosts(spec);
+  const values = { model: modelName(spec), size: fmtMB(total), host };
   return (
     <p className="net-note model-note" data-testid="model-note">
       <Icon name="ai" size={15} />
       <span>
-        This tool runs an AI model on your device. The first time, it downloads the {spec.name} ({fmtMB(total)}) from {modelHosts(spec)[0]}{modelHosts(spec)[1] ? ` (or ${modelHosts(spec)[1]} if that’s unavailable)` : ''}, once.
-        It’s saved in this browser, so the tool then works offline. Your files never leave your device.
+        {other ? t('noteFallback', { ...values, other }) : t('note', values)}
         {' '}<ModelSource spec={spec} />
       </span>
     </p>
@@ -42,12 +49,12 @@ export default function ModelPanel({ model }: { model: ModelState }) {
   return (
     <div className="model-panel" data-testid="model-panel" data-status={status}>
       {status !== 'ready' && <ModelNote model={model} />}
-      {status === 'checking' && <Note>Checking this device…</Note>}
+      {status === 'checking' && <Note>{t('checking')}</Note>}
       {status === 'unsupported' && <ErrorText>{message}</ErrorText>}
       {(status === 'needed' || status === 'error') && (
         <Row align="center">
           <Button variant="primary" icon="download" onClick={model.download}>
-            {loaded > 0 ? `Resume download (${fmtMB(loaded)} of ${fmtMB(total)} saved)` : `Download the model (${fmtMB(total)})`}
+            {loaded > 0 ? t('resume', { saved: fmtMB(loaded), size: fmtMB(total) }) : t('download', { size: fmtMB(total) })}
           </Button>
         </Row>
       )}
@@ -55,15 +62,15 @@ export default function ModelPanel({ model }: { model: ModelState }) {
       {status === 'downloading' && (
         <Row align="center">
           <div className="model-progress">
-            <Meter value={total ? loaded / total : 0} label="Model download progress" />
-            <Note aria-live="polite">Downloading: {fmtMB(loaded)} of {fmtMB(total)} ({pct}%)</Note>
+            <Meter value={total ? loaded / total : 0} label={t('progress')} />
+            <Note aria-live="polite">{t('downloading', { saved: fmtMB(loaded), size: fmtMB(total), percent: pct })}</Note>
           </div>
-          <Button onClick={model.cancel}>Cancel</Button>
+          <Button onClick={model.cancel}>{tu('cancel')}</Button>
         </Row>
       )}
       {status === 'ready' && backend && (
         <Note className="model-ready" data-testid="model-ready">
-          <Icon name="ai" size={14} /> {backendLabel(backend)}. The {model.spec.name} is saved in this browser ({fmtMB(total)}); you can delete it in <a href={toolsConfig().href({ page: 'settings' })}>Settings</a>. <ModelSource spec={model.spec} />
+          <Icon name="ai" size={14} /> {t.rich(backend === 'webgpu' ? 'readyGpu' : 'readyCpu', { link: (c) => <a href={toolsConfig().href({ page: 'settings' })}>{c}</a> }, { model: modelName(model.spec), size: fmtMB(total) })} <ModelSource spec={model.spec} />
         </Note>
       )}
     </div>

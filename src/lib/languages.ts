@@ -16,6 +16,9 @@ import { categoryPath, toolPath } from '../../design-system/components/links';
 const english = byId(import.meta.glob<Catalog>('../i18n/en/*.ts', { eager: true, import: 'default' }));
 const translated = import.meta.glob<Catalog>(['../i18n/*/*.json', '!**/status.json'], { eager: true, import: 'default' });
 const toolFiles = Object.keys(import.meta.glob('../../packages/tools/src/i18n/*/*.json'));
+/** Library text that Settings shows outside a tool: file sizes and model names. No site file has these names. */
+const shared = byId(import.meta.glob<Catalog>('../../packages/tools/src/i18n/en/{ui,model-names}.ts', { eager: true, import: 'default' }));
+const sharedTranslated = import.meta.glob<Catalog>('../../packages/tools/src/i18n/*/{ui,model-names}.json', { eager: true, import: 'default' });
 const registries = import.meta.glob<RegistryTexts>('../../packages/tools/src/i18n/*/registry.json', { eager: true, import: 'default' });
 
 function byId(files: Record<string, Catalog>): Record<string, Catalog> {
@@ -60,8 +63,8 @@ const disguiseAll = (x: unknown, key = ''): unknown =>
       : Object.fromEntries(Object.entries(x as object).map(([k, v]) => [k, disguiseAll(v, k)]));
 for (const { code } of translations) {
   const own = code === TEST_LANGUAGE
-    ? Object.fromEntries(Object.entries(english).map(([id, c]) => [id, Object.fromEntries(Object.entries(c).map(([k, m]) => [k, disguise(m)]))]))
-    : byId(Object.fromEntries(Object.entries(translated).filter(([f]) => f.includes(`/${code}/`))));
+    ? Object.fromEntries(Object.entries({ ...english, ...shared }).map(([id, c]) => [id, Object.fromEntries(Object.entries(c).map(([k, m]) => [k, disguise(m)]))]))
+    : byId(Object.fromEntries(Object.entries({ ...sharedTranslated, ...translated }).filter(([f]) => f.includes(`/${code}/`))));
   texts.set(code, own);
   for (const [id, c] of Object.entries(own)) addMessages(code, id, c);
 

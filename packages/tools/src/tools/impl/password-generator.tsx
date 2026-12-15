@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Button, Checkbox, Fixed, Panel, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/password-generator';
+
+const t = messages('password-generator', en);
 
 const SETS = {
   lower: 'abcdefghijklmnopqrstuvwxyz',
@@ -51,37 +55,37 @@ export default function PasswordGenerator() {
 
   // [label, bar color, text color]
   // Meaning-based tokens, so every theme reads it the same way (a theme's accent may be any color).
-  const strength = bits < 40 ? ['Weak', 'var(--color-danger)'] : bits < 64 ? ['Fair', 'var(--color-warn)'] : ['Strong', 'var(--color-ok)'];
-  if (bits >= 100) strength[0] = 'Very strong';
+  const strength = bits < 40 ? [t('weak'), 'var(--color-danger)'] : bits < 64 ? [t('fair'), 'var(--color-warn)'] : [t('strong'), 'var(--color-ok)'];
+  if (bits >= 100) strength[0] = t('veryStrong');
 
   return (
     <Stack>
-      <Segmented value={mode} onChange={setMode} options={[{ value: 'chars', label: 'Password' }, { value: 'words', label: 'Passphrase' }]} />
+      <Segmented value={mode} onChange={setMode} options={[{ value: 'chars', label: t('password') }, { value: 'words', label: t('passphrase') }]} />
       <Panel className="u-d-flex-gap-0_75rem-items-center-wrap-wrap">
         <code className="u-flex-1-1-300px-fs-1_25rem-wb-break-all">{pw || '—'}</code>
-        <Button onClick={gen}>↻ New</Button>
+        <Button onClick={gen}>↻ {t('another')}</Button>
         <CopyButton text={pw} className="btn primary" />
       </Panel>
       <div>
-        <div className="meter" role="meter" aria-label="Password strength" aria-valuemin={0} aria-valuemax={128} aria-valuenow={Math.round(bits)} aria-valuetext={strength[0]}>
+        <div className="meter" role="meter" aria-label={t('strength')} aria-valuemin={0} aria-valuemax={128} aria-valuenow={Math.round(bits)} aria-valuetext={strength[0]}>
           <div style={{ width: `${Math.min(100, (bits / 128) * 100)}%`, background: strength[1] }} />
         </div>
-        <p className="small u-m-0_4rem-0-0"><b style={{ color: strength[1] }}>{strength[0]}</b> <span className="muted">· about {Math.round(bits)} bits of entropy</span></p>
+        <p className="small u-m-0_4rem-0-0"><b style={{ color: strength[1] }}>{strength[0]}</b> <span className="muted">{t('bits', { bits: Math.round(bits) })}</span></p>
       </div>
       {mode === 'chars' ? (
         <>
-          <div><label>Length: {len}</label><input type="range" min={6} max={128} value={len} onChange={(e) => setLen(Number(e.target.value))} /></div>
+          <div><label>{t('length', { length: len })}</label><input type="range" min={6} max={128} value={len} onChange={(e) => setLen(Number(e.target.value))} /></div>
           <Row>
-            {([['lower', 'a–z'], ['upper', 'A–Z'], ['digits', '0–9'], ['symbols', '!@#…'], ['noAmbiguous', 'Avoid look-alikes (Il1O0)']] as const).map(([k, l]) => (
+            {([['lower', 'a–z'], ['upper', 'A–Z'], ['digits', '0–9'], ['symbols', '!@#…'], ['noAmbiguous', t('avoid')]] as const).map(([k, l]) => (
               <label key={k} className="check shrink"><input type="checkbox" checked={opts[k]} onChange={(e) => setOpts({ ...opts, [k]: e.target.checked })} /> {l}</label>
             ))}
           </Row>
         </>
       ) : (
         <Row>
-          <div><label>Words: {nWords}</label><input type="range" min={3} max={12} value={nWords} onChange={(e) => setNWords(Number(e.target.value))} /></div>
-          <Fixed width={100}><label>Separator</label><input type="text" value={sep} maxLength={3} onChange={(e) => setSep(e.target.value)} /></Fixed>
-          <Checkbox label="Capitalize" checked={capWords} onChange={(e) => setCapWords(e.target.checked)} />
+          <div><label>{t('words', { count: nWords })}</label><input type="range" min={3} max={12} value={nWords} onChange={(e) => setNWords(Number(e.target.value))} /></div>
+          <Fixed width={100}><label>{t('separator')}</label><input type="text" value={sep} maxLength={3} onChange={(e) => setSep(e.target.value)} /></Fixed>
+          <Checkbox label={t('capitalize')} checked={capWords} onChange={(e) => setCapWords(e.target.checked)} />
         </Row>
       )}
     </Stack>

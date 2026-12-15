@@ -248,7 +248,7 @@ test.describe('404', () => {
   test('picks its language from the address', async ({ page, errors }) => {
     await page.goto('/en-xa/nope/', { waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-XA');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^\[Nóthíñg/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^\[Ñóthíñg/);
     await expect(page.locator('main a:visible')).toHaveAttribute('href', '/en-xa/');
     await page.goto('/nope/', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nothing on this bench.');

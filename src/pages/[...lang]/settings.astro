@@ -13,7 +13,7 @@ const { language } = toolsConfig();
 const all = versionsOf('/settings/').map(({ code, name, href }) => ({ code, name, href, current: code === language }));
 const languages = all.length > 1 ? all : undefined;
 ---
-<Base title={t('title')} description={t('description')} messages={['settings']} noindex>
+<Base title={t('title')} description={t('description')} messages={['settings', 'ui', 'model-names']} noindex>
   <Header />
   <main id="content" class="tb-container tb-prose">
     <h1 class="tb-display lg">{t('heading')}</h1>

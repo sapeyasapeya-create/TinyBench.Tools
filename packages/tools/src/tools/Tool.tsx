@@ -4,6 +4,7 @@ import { flowLoaders } from '../flows/loaders';
 import { observeLabels } from '../lib/label-links';
 import { ToolSlug } from '../lib/tool-context';
 import { withMessages } from '../i18n/load';
+import { tu } from '../components/ui';
 import { hasHandOff, isTextFile, takeHandOff } from '../lib/handoff';
 
 /**
@@ -17,11 +18,11 @@ export default function Tool({ slug, fallback }: { slug: string; fallback?: Reac
   const Impl = useMemo(() => { const load = loaders[slug] ?? flowLoaders[slug]; return load ? lazy(() => withMessages(slug, load)) : null; }, [slug]);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => (root.current ? observeLabels(root.current) : undefined), []);
-  if (!Impl) return <p className="error">Tool not found.</p>;
+  if (!Impl) return <p className="error">{tu('toolMissing')}</p>;
   return (
     <ToolSlug.Provider value={slug}>
       <div ref={root} className="tool-body">
-        <Suspense fallback={fallback ?? <div className="tool-loading">Loading tool…</div>}>
+        <Suspense fallback={fallback ?? <div className="tool-loading">{tu('toolLoading')}</div>}>
           <Impl />
           <TextHandOff slug={slug} root={root} />
         </Suspense>

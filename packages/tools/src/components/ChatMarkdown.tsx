@@ -17,6 +17,11 @@ import sql from 'highlight.js/lib/languages/sql';
 import typescript from 'highlight.js/lib/languages/typescript';
 import xml from 'highlight.js/lib/languages/xml';
 import yaml from 'highlight.js/lib/languages/yaml';
+import { tu } from './ui';
+import { messages } from '../i18n';
+import en from '../i18n/en/data-view';
+
+const t = messages('data-view', en);
 
 for (const [n, l] of Object.entries({ bash, c, cpp, css, go, java, javascript, json, markdown, python, rust, sql, typescript, xml, yaml })) hljs.registerLanguage(n, l);
 hljs.registerAliases(['sh', 'shell', 'zsh'], { languageName: 'bash' });
@@ -37,7 +42,7 @@ const md = new Marked({
     code({ text, lang }) {
       const l = (lang ?? '').trim().split(/\s/)[0].toLowerCase();
       const body = l && hljs.getLanguage(l) ? hljs.highlight(text, { language: l, ignoreIllegals: true }).value : esc(text);
-      return `<div class="md-code"><div class="md-code-bar"><span>${esc(l || 'text')}</span><button type="button" class="btn ghost compact md-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code class="hljs">${body}</code></pre></div>`;
+      return `<div class="md-code"><div class="md-code-bar"><span>${esc(l || 'text')}</span><button type="button" class="btn ghost compact md-copy" aria-label="${esc(t('copyCode'))}">${esc(tu('copy'))}</button></div><pre tabindex="0"><code class="hljs">${body}</code></pre></div>`;
     },
   },
 });
@@ -55,7 +60,7 @@ export default function ChatMarkdown({ text }: { text: string }) {
       return;
     }
     const code = b.closest('.md-code')?.querySelector('code')?.textContent ?? '';
-    navigator.clipboard?.writeText(code).then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1500); }, () => {});
+    navigator.clipboard?.writeText(code).then(() => { b.textContent = tu('copied'); setTimeout(() => (b.textContent = tu('copy')), 1500); }, () => {});
   };
   // eslint-disable-next-line react/no-danger
   return <div className="md-body" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />;

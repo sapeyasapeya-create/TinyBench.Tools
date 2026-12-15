@@ -7,7 +7,7 @@ import { setDisguise, type Message } from './index';
 
 export const TEST_LANGUAGE = 'en-XA';
 
-const ACCENTS: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', y: 'ý', A: 'Á', E: 'É', I: 'Í', O: 'Ó', U: 'Ú', C: 'Ç', c: 'ç', n: 'ñ' };
+const ACCENTS: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', y: 'ý', A: 'Á', E: 'É', I: 'Í', O: 'Ó', U: 'Ú', Y: 'Ý', C: 'Ç', c: 'ç', n: 'ñ', N: 'Ñ' };
 
 function dress(text: string): string {
   // {values} and <tags> stay as they are.

@@ -1,3 +1,8 @@
+import { messages } from '../i18n';
+import en from '../i18n/en/image';
+
+const t = messages('image', en);
+
 export type OutType = 'image/jpeg' | 'image/png' | 'image/webp';
 export const EXT: Record<OutType, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 
@@ -23,7 +28,7 @@ export async function reencode(file: Blob, type: OutType, quality: number, maxDi
   ctx.drawImage(bmp, 0, 0, width, height);
   bmp.close();
   const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, type, quality));
-  if (!blob) throw new Error('This browser cannot encode ' + type);
+  if (!blob) throw new Error(t('cannotEncode', { type }));
   return { blob, width, height };
 }
 
@@ -65,7 +70,7 @@ export async function encodeCanvas(canvas: HTMLCanvasElement, type: OutType, qua
     ctx.drawImage(canvas, 0, 0);
   }
   const blob = await new Promise<Blob | null>((res) => c.toBlob(res, type, quality));
-  if (!blob) throw new Error('This browser cannot encode ' + type);
+  if (!blob) throw new Error(t('cannotEncode', { type }));
   return blob;
 }
 

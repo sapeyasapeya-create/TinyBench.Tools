@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react';
 import type { KV } from '../lib/api-request';
 import Icon from './Icon';
+import { tu } from './ui';
+import { messages } from '../i18n';
+import en from '../i18n/en/data-view';
+
+const t = messages('data-view', en);
 
 /** Editable key/value rows with an on/off switch each. Always shows one empty row to type into. */
-export default function KVTable({ rows, onChange, label, keyPlaceholder = 'Name', valuePlaceholder = 'Value', note, toggles = true, secret }: {
+export default function KVTable({ rows, onChange, label, keyPlaceholder = t('name'), valuePlaceholder = t('value'), note, toggles = true, secret }: {
   rows: KV[];
   onChange: (rows: KV[]) => void;
   label: string;
@@ -27,11 +32,11 @@ export default function KVTable({ rows, onChange, label, keyPlaceholder = 'Name'
         const n = i + 1;
         return (
           <div key={i} className={`kvt-row${r.on ? '' : ' off'}`}>
-            {toggles && <input type="checkbox" aria-label={`${label} row ${n} on`} checked={r.on} disabled={i === rows.length} onChange={(e) => set(i, { on: e.target.checked })} />}
-            <input aria-label={`${label} row ${n} name`} placeholder={keyPlaceholder} value={r.k} spellCheck={false} onChange={(e) => set(i, { k: e.target.value })} />
-            <input aria-label={`${label} row ${n} value`} placeholder={valuePlaceholder} value={r.v} spellCheck={false} type={secret?.(r) ? 'password' : 'text'} autoComplete="off" onChange={(e) => set(i, { v: e.target.value })} />
+            {toggles && <input type="checkbox" aria-label={t('rowOn', { table: label, row: n })} checked={r.on} disabled={i === rows.length} onChange={(e) => set(i, { on: e.target.checked })} />}
+            <input aria-label={t('rowName', { table: label, row: n })} placeholder={keyPlaceholder} value={r.k} spellCheck={false} onChange={(e) => set(i, { k: e.target.value })} />
+            <input aria-label={t('rowValue', { table: label, row: n })} placeholder={valuePlaceholder} value={r.v} spellCheck={false} type={secret?.(r) ? 'password' : 'text'} autoComplete="off" onChange={(e) => set(i, { v: e.target.value })} />
             {i < rows.length
-              ? <button type="button" className="btn ghost compact" aria-label={`Remove ${label} row ${n}`} title="Remove" onClick={() => onChange(rows.filter((_, j) => j !== i))}><Icon name="trash" size={15} /></button>
+              ? <button type="button" className="btn ghost compact" aria-label={t('rowRemove', { table: label, row: n })} title={tu('remove')} onClick={() => onChange(rows.filter((_, j) => j !== i))}><Icon name="trash" size={15} /></button>
               : <span />}
             {extra && <div className="kvt-note">{extra}</div>}
           </div>

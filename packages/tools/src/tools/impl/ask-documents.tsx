@@ -1,3 +1,4 @@
+import { withMessages } from '../../i18n/load';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { LlmSettings, useLlm } from '../../components/LlmEngine';
@@ -10,7 +11,7 @@ import { WordPiece } from '../../lib/tokenizers';
 import { openPdf } from '../../lib/pdf';
 import { itemsToText, type TextItem } from '../../lib/pdf-text';
 
-const OcrFallback = lazy(() => import('../../components/OcrFallback'));
+const OcrFallback = lazy(() => withMessages('ocr', () => import('../../components/OcrFallback')));
 
 const EMBED = 'embed-minilm-v1';
 type Mode = 'search' | 'local' | 'provider';
