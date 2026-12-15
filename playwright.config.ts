@@ -23,7 +23,7 @@ export default defineConfig({
   // Large test files for tests/top10 (TOOL-145), made once into tests/.fixtures/.
   globalSetup: './tests/top10/fixtures.ts',
   projects: LANGS ? [
-    // No service worker: build-sw.mjs doesn't run on this build.
+    // The service worker is off, except in offline.spec.ts.
     { name: 'languages', testDir: 'tests/languages', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 1000 }, baseURL: `http://localhost:${LANGS_PORT}`, serviceWorkers: 'block' } },
   ] : [
     { name: 'chromium', testIgnore: /languages\//, use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 1000 } } },

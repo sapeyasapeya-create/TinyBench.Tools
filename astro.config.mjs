@@ -19,6 +19,17 @@ function versionsOf(url) {
   return prefixes.map(([lang, p]) => ({ lang, url: SITE + p + path.slice(own.length) })).filter((v) => pages.has(v.url));
 }
 
+/**
+ * Names the library's translations by language (_astro/i18n.es.merge-pdf.x1y2.js), so the offline
+ * copy can leave out the languages a visitor doesn't use (scripts/build-sw.mjs).
+ */
+function chunkName({ facadeModuleId, moduleIds = [] }) {
+  const id = facadeModuleId ?? moduleIds.at(-1) ?? '';
+  const language = /\/packages\/tools\/src\/i18n\/(?!en\/)([\w-]+)\/[\w-]+\.json/.exec(id)?.[1];
+  if (language) return `_astro/i18n.${prefixOf(language).slice(1)}.[name].[hash].js`;
+  return /\/src\/i18n\/files\.ts/.test(id) ? '_astro/i18n.all.[name].[hash].js' : '_astro/[name].[hash].js';
+}
+
 export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
@@ -38,6 +49,7 @@ export default defineConfig({
   // @pshetye/tools ships TypeScript source: Vite compiles it like our own code,
   // so its workers, ?url assets and per-tool chunks keep working.
   vite: {
+    environments: { client: { build: { rollupOptions: { output: { chunkFileNames: chunkName } } } } },
     optimizeDeps: { exclude: ['@pshetye/tools'] },
     ssr: { noExternal: ['@pshetye/tools'] },
     worker: { format: 'es', plugins: () => [thirdPartyCollector()] },

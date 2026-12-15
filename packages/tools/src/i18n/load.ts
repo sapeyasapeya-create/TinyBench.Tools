@@ -1,9 +1,8 @@
 // Loads translations (src/i18n/<language>/<id>.json), each its own small file. English is part of
 // the code that uses it, so English pages load nothing here.
-import { addMessages, wanted, type Catalog } from './index';
+import { addMessages, wanted } from './index';
 import { toolsConfig } from '../config';
 
-const files = import.meta.glob<Catalog>('./*/*.json', { import: 'default' });
 const asked = new Map<string, Promise<void>>();
 
 function load(language: string, id: string): Promise<void> {
@@ -11,7 +10,7 @@ function load(language: string, id: string): Promise<void> {
   let p = asked.get(path);
   if (!p) {
     // A file that is missing or fails to load leaves that text in English.
-    p = files[path] ? files[path]().then((texts) => { addMessages(language, id, texts); }, () => { asked.delete(path); }) : Promise.resolve();
+    p = import('./files').then(({ files }) => files[path]?.()).then((texts) => { if (texts) addMessages(language, id, texts); }, () => { asked.delete(path); });
     asked.set(path, p);
   }
   return p;
