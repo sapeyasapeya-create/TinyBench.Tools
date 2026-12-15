@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Fixed, Panel, Row, Stack } from '../../components/ds';
+import { date as dateIn } from '../../i18n';
 
 const LOCAL = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const ZONES: string[] = (() => { try { return (Intl as unknown as { supportedValuesOf(k: string): string[] }).supportedValuesOf('timeZone'); } catch { return ['UTC', LOCAL]; } })();
@@ -37,8 +38,8 @@ export default function TimeZoneConverter() {
 
   const t = useMemo(() => (date && time ? wallToInstant(date, time, from) : NaN), [date, time, from]);
   const srcDay = isNaN(t) ? null : parts(t, from);
-  const fmtT = (zone: string) => new Intl.DateTimeFormat(undefined, { timeZone: zone, hour: '2-digit', minute: '2-digit' }).format(t);
-  const fmtD = (zone: string) => new Intl.DateTimeFormat(undefined, { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' }).format(t);
+  const fmtT = (zone: string) => dateIn(t, { timeZone: zone, hour: '2-digit', minute: '2-digit' });
+  const fmtD = (zone: string) => dateIn(t, { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' });
   const dayShift = (zone: string) => { if (!srcDay) return 0; const p = parts(t, zone); return Math.round((Date.UTC(p.y, p.mo - 1, p.d) - Date.UTC(srcDay.y, srcDay.mo - 1, srcDay.d)) / 86400000); };
 
   // Meeting planner: 24 hourly columns starting at midnight in the source zone.

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Grid2, Output, Panel, Row, Stack } from '../../components/ds';
+import { dateTime, relativeTime } from '../../i18n';
 
 const SAMPLE =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkphbmUgRG9lIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjQxMDI0NDQ4MDB9.';
@@ -11,12 +12,12 @@ function b64urlToBytes(s: string) {
   return Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 }
 const b64urlJson = (s: string) => JSON.parse(new TextDecoder().decode(b64urlToBytes(s)));
-const fmtTime = (sec: number) => `${new Date(sec * 1000).toLocaleString()} (${relative(sec)})`;
+const fmtTime = (sec: number) => `${dateTime(new Date(sec * 1000))} (${relative(sec)})`;
 function relative(sec: number) {
   const d = Math.round(sec - Date.now() / 1000);
   const abs = Math.abs(d);
   const [n, u] = abs < 60 ? [abs, 'second'] : abs < 3600 ? [abs / 60, 'minute'] : abs < 86400 ? [abs / 3600, 'hour'] : [abs / 86400, 'day'];
-  return new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' }).format(Math.round(d < 0 ? -n : n), u as Intl.RelativeTimeFormatUnit);
+  return relativeTime(Math.round(d < 0 ? -n : n), u as Intl.RelativeTimeFormatUnit);
 }
 
 export default function JwtDecoder() {

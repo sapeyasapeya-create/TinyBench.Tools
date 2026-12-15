@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Panel, Stack } from '../../components/ds';
+import { number } from '../../i18n';
 
 const fmtMin = (m: number) => (m < 1 ? `${Math.max(1, Math.round(m * 60))} sec` : `${Math.round(m)} min`);
 
@@ -29,9 +30,9 @@ export default function WordCounter() {
   return (
     <Stack>
       <div className="stat-grid">
-        <div className="stat"><b>{s.words.toLocaleString()}</b><span>Words</span></div>
-        <div className="stat"><b>{s.chars.toLocaleString()}</b><span>Characters</span></div>
-        <div className="stat"><b>{s.charsNoSpace.toLocaleString()}</b><span>Without spaces</span></div>
+        <div className="stat"><b>{number(s.words)}</b><span>Words</span></div>
+        <div className="stat"><b>{number(s.chars)}</b><span>Characters</span></div>
+        <div className="stat"><b>{number(s.charsNoSpace)}</b><span>Without spaces</span></div>
         <div className="stat"><b>{s.sentences}</b><span>Sentences</span></div>
         <div className="stat"><b>{s.paragraphs}</b><span>Paragraphs</span></div>
         <div className="stat"><b>{s.words ? fmtMin(s.reading) : '—'}</b><span>Reading time</span></div>

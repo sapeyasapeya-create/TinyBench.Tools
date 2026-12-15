@@ -9,6 +9,7 @@ import { Button, Checkbox, ErrorText, Note, Panel, Row, Slider, Stack, Stat, Sta
 import { fitPixels } from '../../lib/cutout';
 import { frame, verdict, type Align, type DiffStats } from '../../lib/image-compare';
 import type { Reply, Request } from '../../lib/image-compare.worker';
+import { number } from '../../i18n';
 
 type View = 'slider' | 'side' | 'onion' | 'diff';
 type DiffStyle = 'marked' | 'heat';
@@ -46,7 +47,7 @@ function paint(c: HTMLCanvasElement | null, src: ImageBitmap | ImageData | null)
   if (src instanceof ImageData) ctx.putImageData(src, 0, 0); else ctx.drawImage(src, 0, 0);
 }
 
-const fmt = (n: number, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmt = (n: number, d = 2) => number(n, { maximumFractionDigits: d, minimumFractionDigits: d });
 
 export default function ImageCompare() {
   const [A, setA] = useState<Pic | null>(null);
@@ -214,7 +215,7 @@ export default function ImageCompare() {
                 <p><b>{verdict({ ...stats, ssim: ssim ?? 1 })}</b></p>
                 <StatGrid>
                   <Stat label="Pixels that differ" value={`${fmt(stats.mismatchPct)}%`} />
-                  <Stat label="Differing pixels" value={stats.mismatched.toLocaleString()} />
+                  <Stat label="Differing pixels" value={number(stats.mismatched)} />
                   <Stat label="SSIM (1 = same)" value={ssim == null ? '…' : ssim.toFixed(4)} />
                   <Stat label="PSNR" value={Number.isFinite(stats.psnr) ? `${fmt(stats.psnr)} dB` : '∞ (identical)'} />
                 </StatGrid>

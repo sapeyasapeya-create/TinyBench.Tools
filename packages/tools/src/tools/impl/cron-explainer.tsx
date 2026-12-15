@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import cronstrue from 'cronstrue';
 import { Segmented } from '../../components/ui';
 import { Panel, Row, Stack } from '../../components/ds';
+import { date } from '../../i18n';
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -88,7 +89,7 @@ export default function CronExplainer() {
     }
   }, [expr, utc]);
 
-  const fmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: utc === 'utc' ? 'UTC' : undefined });
+  const fmt = (d: Date) => date(d, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: utc === 'utc' ? 'UTC' : undefined });
 
   return (
     <Stack>
@@ -113,7 +114,7 @@ export default function CronExplainer() {
               <span className="shrink push"><Segmented value={utc} onChange={setUtc} options={[{ value: 'local', label: 'Local time' }, { value: 'utc', label: 'UTC' }]} /></span>
             </Row>
             {r.runs.length ? (
-              <table className="list"><tbody>{r.runs.map((d, i) => <tr key={i}><td className="mono">{fmt.format(d)}</td></tr>)}</tbody></table>
+              <table className="list"><tbody>{r.runs.map((d, i) => <tr key={i}><td className="mono">{fmt(d)}</td></tr>)}</tbody></table>
             ) : <p className="muted">This schedule never runs (for example, February 30th).</p>}
           </Panel>
         </>

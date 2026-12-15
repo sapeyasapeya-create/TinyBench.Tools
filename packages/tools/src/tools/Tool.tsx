@@ -3,6 +3,7 @@ import { loaders } from './loaders';
 import { flowLoaders } from '../flows/loaders';
 import { observeLabels } from '../lib/label-links';
 import { ToolSlug } from '../lib/tool-context';
+import { withMessages } from '../i18n/load';
 import { hasHandOff, isTextFile, takeHandOff } from '../lib/handoff';
 
 /**
@@ -13,7 +14,7 @@ import { hasHandOff, isTextFile, takeHandOff } from '../lib/handoff';
  * text tools, fill its first text box.
  */
 export default function Tool({ slug, fallback }: { slug: string; fallback?: ReactNode }) {
-  const Impl = useMemo(() => { const load = loaders[slug] ?? flowLoaders[slug]; return load ? lazy(load) : null; }, [slug]);
+  const Impl = useMemo(() => { const load = loaders[slug] ?? flowLoaders[slug]; return load ? lazy(() => withMessages(slug, load)) : null; }, [slug]);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => (root.current ? observeLabels(root.current) : undefined), []);
   if (!Impl) return <p className="error">Tool not found.</p>;

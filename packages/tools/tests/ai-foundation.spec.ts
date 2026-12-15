@@ -24,7 +24,7 @@ test('notice first, then download, verify, run, list and delete', async ({ page 
   const note = page.getByTestId('model-note');
   await expect(note).toBeVisible();
   await expect(note).toContainText('test model (586 KB)');
-  await expect(note).toContainText('from localhost:4322');
+  await expect(note).toContainText(`from ${new URL(page.url()).host}`);
   await expect(note).toContainText('Your files never leave your device');
 
   await page.getByRole('button', { name: 'Download the model (586 KB)' }).click();
@@ -125,7 +125,7 @@ test('a small (site) model with a copy still downloads only from the site', asyn
   page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) offsite.push(r.url()); });
   await page.route('**/models/test-double-site-copy/model.onnx', (route) => route.fulfill({ body: MODEL }));
   await open(page, 'test-double-site-copy');
-  await expect(page.getByTestId('model-note')).toContainText('from localhost:4322, once.');
+  await expect(page.getByTestId('model-note')).toContainText(`from ${new URL(page.url()).host}, once.`);
   await expect(page.getByTestId('model-source').getByRole('link', { name: 'TinyBench’s copy' })).toHaveCount(0);
   await page.getByRole('button', { name: /Download the model/ }).click();
   await expect(panel(page)).toHaveAttribute('data-status', 'ready');

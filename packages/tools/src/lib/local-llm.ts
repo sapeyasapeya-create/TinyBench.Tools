@@ -3,6 +3,7 @@
 import { modelFile } from './ai-models';
 import { assetUrl } from '../config';
 import type { ModelState } from './ai-runtime';
+import { errorText } from '../i18n/error-text';
 
 export interface RunResult { text: string; tokens: number; seconds: number; cancelled?: boolean }
 
@@ -14,7 +15,7 @@ export class LocalModel {
       const lm = new LocalModel(m.spec.id, m.backend!);
       lm.worker.onmessage = async (e) => {
         if (e.data.type === 'opened') resolve(Object.assign(lm, { backend: e.data.backend }));
-        else if (e.data.type === 'error') { lm.worker.terminate(); reject(new Error(e.data.error)); }
+        else if (e.data.type === 'error') { lm.worker.terminate(); reject(new Error(errorText(e.data.error))); }
       };
       lm.worker.onerror = (e) => { lm.worker.terminate(); reject(new Error(e.message || 'The model could not start.')); };
       (async () => {
@@ -31,7 +32,7 @@ export class LocalModel {
         const d = e.data;
         if (d.type === 'text') onText(d.text);
         else if (d.type === 'done') { onText(d.text); resolve(d); }
-        else if (d.type === 'error') reject(new Error(d.error));
+        else if (d.type === 'error') reject(new Error(errorText(d.error)));
       };
       this.worker.postMessage({ type: 'run', prompt, maxNew });
     });

@@ -10,6 +10,7 @@
 import type * as Ort from 'onnxruntime-web';
 import { Bpe } from './tokenizers';
 import { Describer, captionConfig, objectNames, pixelValues, plain } from './caption';
+import { CodedError, errorReply } from '../i18n/errors';
 
 let ort: typeof Ort;
 let model: { d: Describer; tok: Bpe } | null = null;
@@ -41,7 +42,7 @@ self.onmessage = async (e: MessageEvent) => {
       if (!model) await open(m.id);
       self.postMessage({ type: 'opened' });
     } else if (m.type === 'describe') {
-      if (!model) throw new Error('The image description model is not open.');
+      if (!model) throw new CodedError('captionNotOpen');
       const t0 = performance.now();
       const { d, tok } = model;
       const img = await d.see(pixelValues(m.pixels));
@@ -51,6 +52,6 @@ self.onmessage = async (e: MessageEvent) => {
       self.postMessage({ type: 'result', index: m.index, caption, description, objects, seconds: (performance.now() - t0) / 1000 });
     }
   } catch (err) {
-    self.postMessage({ type: 'error', index: m.index, error: (err as Error).message || String(err) });
+    self.postMessage({ type: 'error', index: m.index, error: errorReply(err) });
   }
 };

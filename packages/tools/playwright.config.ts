@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Browser tests run against the production build of the playground (`npm run build`),
 // served by `vite preview`. CI runs them on every push.
-const PORT = 4322;
+// TB_TOOLS_PORT picks another port when 4322 is busy: whatever already runs there would be tested instead.
+const PORT = Number(process.env.TB_TOOLS_PORT ?? 4322);
 
 export default defineConfig({
   testDir: 'tests',
@@ -24,7 +25,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 1000 } } }],
   webServer: {
-    command: 'npm run preview',
+    command: `npx vite preview playground --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

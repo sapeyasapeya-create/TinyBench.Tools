@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import '../../src/styles/index.css';
 import './playground.css';
-import { categories, flowBySlug, liveFlows, toolBySlug, toolsIn, Tool } from '../../src';
+import { categories, configureTools, flowBySlug, liveFlows, toolBySlug, toolsIn, Tool } from '../../src';
 import * as handoff from '../../src/lib/handoff';
 import { lazy, Suspense } from 'react';
 
@@ -10,6 +10,14 @@ const AiSelfTest = lazy(() => import('./ai-selftest'));
 // Theme: ?theme=<id> (any [data-theme] block in tokens.css).
 const theme = new URLSearchParams(location.search).get('theme');
 if (theme) document.documentElement.dataset.theme = theme;
+
+// Language: ?lang=<code>. en-XA is the test language (src/i18n/test-language.ts).
+const lang = new URLSearchParams(location.search).get('lang');
+if (lang) {
+  configureTools({ language: lang });
+  document.documentElement.lang = lang;
+  if (lang === 'en-XA') (await import('../../src/i18n/test-language')).useTestLanguage();
+}
 
 function Index() {
   return (

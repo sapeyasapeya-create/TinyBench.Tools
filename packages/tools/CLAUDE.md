@@ -9,6 +9,7 @@ The tools library behind TinyBench.Tools. Since TOOL-140 it lives in the TinyBen
 - **Runtime files** load through `assetUrl()`, never an absolute `/vendor/...` path.
 - **Privacy:** no network calls except in tools whose job is a user-directed request (API Tester, MCP Server Tester, AI Chat), and those show `NetworkNote`.
 - **On-device AI** (TOOL-106): models download only when the user presses Download under `ModelPanel`'s notice (what, size, from where, files stay on the device), into OPFS, size and SHA-256 checked. Models live in `src/lib/ai-catalog.js` with plain names (no brand or model-family names in anything users see). Small models are served by the site, large ones by the model hub (decision TOOL-139). ONNX Runtime Web is loaded from `vendor/ort/` at run time, never bundled.
+- **Text and languages** (`docs/i18n.md`): numbers, dates and lists go through `src/i18n` (`number`, `date`…), never `toLocaleString()`. New tools put their text in `src/i18n/en/<slug>.ts`. Workers throw `CodedError`. Check with `?lang=en-XA` in the playground.
 - **No trademarks** in tool names, registry text or keywords. API-format names (e.g. "OpenAI-compatible") are the exception.
 - Keep the source layout (`src/components`, `src/lib`, `src/tools/impl`): it mirrors where the code lived in the site, so imports didn't change during the move.
 
@@ -21,6 +22,8 @@ export PATH=$HOME/.nvm/versions/node/v22.23.5/bin:$PATH   # Node >= 22.23.4 loca
 npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run test:tools
 npx astro check && npm run build && npm test               # the site, which uses the library
 ```
+
+The library tests use port 4322. If something else is running there, they test that instead: set `TB_TOOLS_PORT` to a free port.
 
 ## Shipping
 

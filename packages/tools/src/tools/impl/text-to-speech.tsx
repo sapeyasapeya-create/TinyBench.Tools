@@ -11,6 +11,7 @@ import { modelHost, servedBySite } from '../../lib/ai-models';
 import { assetUrl } from '../../config';
 import { SAMPLE_RATE, sentences, wav } from '../../lib/tts';
 import { detect, langName } from '../../lib/translate';
+import { errorText } from '../../i18n/error-text';
 
 type Engine = 'natural' | 'browser';
 interface Sentence { text: string; start: number; end: number }
@@ -36,7 +37,7 @@ class Speaker {
     const lex = british ? LEXICON.gb : LEXICON.us;
     this.key = lex.id;
     return new Promise((resolve, reject) => {
-      this.worker.onmessage = (e) => { if (e.data.type === 'opened') resolve(); else if (e.data.type === 'error') reject(new Error(e.data.error)); };
+      this.worker.onmessage = (e) => { if (e.data.type === 'opened') resolve(); else if (e.data.type === 'error') reject(new Error(errorText(e.data.error))); };
       this.worker.onerror = (e) => reject(new Error(e.message || 'The speech model could not start.'));
       this.worker.postMessage({ type: 'open', model: MODEL, lexicon: lex, british, ortBase: new URL(assetUrl('vendor/ort/'), location.href).href });
     });
@@ -47,7 +48,7 @@ class Speaker {
         const d = e.data;
         if (d.type === 'audio') onAudio(d.index, d.samples);
         else if (d.type === 'done') resolve(d);
-        else if (d.type === 'error') reject(new Error(d.error));
+        else if (d.type === 'error') reject(new Error(errorText(d.error)));
       };
       this.worker.postMessage({ type: 'run', sentences: list, voice, speed });
     });

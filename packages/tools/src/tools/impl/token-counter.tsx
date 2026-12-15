@@ -9,6 +9,7 @@ import { useModel } from '../../lib/ai-runtime';
 import { modelFile } from '../../lib/ai-models';
 import { FAMILIES, WINDOWS, cost, formatMoney, parseMessages, windowLabel, type Message, type Price } from '../../lib/token-count';
 import type { Count, Reply, Request } from '../../lib/token-count.worker';
+import { number } from '../../i18n';
 
 type Mode = 'text' | 'chat';
 const LIMIT = 5000; // tokens shown colored
@@ -17,8 +18,6 @@ const SAMPLE_CHAT = JSON.stringify([
   { role: 'system', content: 'You are a helpful assistant.' },
   { role: 'user', content: 'How many tokens is this conversation?' },
 ], null, 2);
-
-const nf = new Intl.NumberFormat();
 
 function loadPrices(): Price[] {
   try {
@@ -144,9 +143,9 @@ export default function TokenCounter() {
       {model.status === 'ready' && current && (
         <>
           <StatGrid>
-            <Stat value={<span data-testid="tc-tokens">{nf.format(tokens)}</span>} label={current.estimated ? 'tokens (estimated)' : 'tokens'} />
-            <Stat value={nf.format(chars)} label="characters" />
-            <Stat value={nf.format(words)} label="words" />
+            <Stat value={<span data-testid="tc-tokens">{number(tokens)}</span>} label={current.estimated ? 'tokens (estimated)' : 'tokens'} />
+            <Stat value={number(chars)} label="characters" />
+            <Stat value={number(words)} label="words" />
             <Stat value={tokens ? (chars / tokens).toFixed(2) : '–'} label="characters per token" />
           </StatGrid>
           {busy && <Note className="muted small">Counting…</Note>}
@@ -168,7 +167,7 @@ export default function TokenCounter() {
                   <li key={w}>
                     <span className="tc-wl">{windowLabel(w)}</span>
                     <Meter value={f} label={`${windowLabel(w)} context window`} color={f > 1 ? 'var(--color-danger)' : undefined} />
-                    <span className="tc-wv">{f > 1 ? `over by ${nf.format(tokens - w)}` : `${(f * 100).toFixed(f < 0.1 ? 1 : 0)}%`}</span>
+                    <span className="tc-wv">{f > 1 ? `over by ${number(tokens - w)}` : `${(f * 100).toFixed(f < 0.1 ? 1 : 0)}%`}</span>
                   </li>
                 );
               })}
@@ -183,7 +182,7 @@ export default function TokenCounter() {
                 <tbody>
                   {FAMILIES.filter((f) => counts.some((c) => c.id === f.id)).map((f) => {
                     const c = counts.find((x) => x.id === f.id)!;
-                    return <tr key={f.id}><td>{f.label}</td><td className="mono">{nf.format(c.tokens)}{c.estimated ? ' (est.)' : ''}</td></tr>;
+                    return <tr key={f.id}><td>{f.label}</td><td className="mono">{number(c.tokens)}{c.estimated ? ' (est.)' : ''}</td></tr>;
                   })}
                 </tbody>
               </table>
@@ -224,7 +223,7 @@ export default function TokenCounter() {
                     </span>
                   ))}
                 </div>
-                {cut < tokens && !current.estimated && <Note className="muted small">Showing the first {nf.format(cut)} tokens.</Note>}
+                {cut < tokens && !current.estimated && <Note className="muted small">Showing the first {number(cut)} tokens.</Note>}
               </>
             )}
           </section>

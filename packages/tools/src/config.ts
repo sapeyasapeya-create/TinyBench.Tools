@@ -14,6 +14,8 @@ export interface ToolsConfig {
    * The tools load `${assetBase}vendor/…` and `${assetBase}qpdf-worker.js`.
    */
   assetBase: string;
+  /** The page's language, as in <html lang> (docs/i18n.md). Text without a translation stays English. */
+  language: string;
   /** URL of another tool or a site page, for links inside tools. */
   href: (target: HrefTarget) => string;
   /**
@@ -29,6 +31,7 @@ const defaults: ToolsConfig = {
   siteName: 'TinyBench',
   origin: 'https://tinybench.tools',
   assetBase: '/',
+  language: 'en',
   href: (t) => ('tool' in t ? `/tools/${t.tool}/` : `/${t.page}/`),
   siteModels: true,
 };

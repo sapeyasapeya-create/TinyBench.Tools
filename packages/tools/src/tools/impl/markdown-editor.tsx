@@ -3,6 +3,7 @@ import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { CopyButton, downloadBlob, Segmented } from '../../components/ui';
 import { Button, Row, Stack } from '../../components/ds';
+import { number } from '../../i18n';
 
 const KEY = 'pa:markdown-draft';
 const SAMPLE = `# Hello, Markdown
@@ -58,7 +59,7 @@ export default function MarkdownEditor() {
     <Stack>
       <Row align="center">
         <Segmented<View> value={view} onChange={setView} options={[{ value: 'split', label: 'Split' }, { value: 'write', label: 'Write' }, { value: 'preview', label: 'Preview' }]} />
-        <span className="muted small shrink">{words.toLocaleString()} words · saved locally</span>
+        <span className="muted small shrink">{number(words)} words · saved locally</span>
         <span className="shrink u-ml-auto-d-flex-gap-6-wrap-wrap">
           <CopyButton text={html} label="Copy HTML" />
           <Button onClick={() => downloadBlob(new Blob([md], { type: 'text/markdown' }), `${fileBase}.md`)}>.md</Button>

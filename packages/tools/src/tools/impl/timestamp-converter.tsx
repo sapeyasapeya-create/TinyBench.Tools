@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Button, Panel, Row, Stack } from '../../components/ds';
+import { relativeTime } from '../../i18n';
 
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const zones: string[] = (() => {
@@ -25,9 +26,8 @@ function parse(input: string): { date: Date; unit?: string } | { error: string }
 
 function relative(d: Date, now: number) {
   const diff = (d.getTime() - now) / 1000;
-  const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
   const units: [Intl.RelativeTimeFormatUnit, number][] = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60], ['second', 1]];
-  for (const [u, sec] of units) if (Math.abs(diff) >= sec || u === 'second') return rtf.format(Math.round(diff / sec), u);
+  for (const [u, sec] of units) if (Math.abs(diff) >= sec || u === 'second') return relativeTime(Math.round(diff / sec), u);
   return '';
 }
 

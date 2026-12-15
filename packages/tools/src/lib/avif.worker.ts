@@ -1,6 +1,8 @@
 /// <reference lib="webworker" />
 // Encodes AVIF with the site's WebAssembly encoder (vendor/avif), for browsers that can't (TOOL-122).
 // In: { base, data: ArrayBuffer (RGBA), width, height, quality }   Out: { bytes } | { error }
+import { CodedError, errorReply } from '../i18n/errors';
+
 let mod: Promise<{ encode(d: BufferSource, w: number, h: number, o: object): Uint8Array | null }> | null = null;
 
 self.onmessage = async (e: MessageEvent) => {
@@ -11,10 +13,10 @@ self.onmessage = async (e: MessageEvent) => {
       quality, qualityAlpha: -1, denoiseLevel: 0, tileColsLog2: 0, tileRowsLog2: 0, speed: 8, subsample: 1,
       chromaDeltaQ: false, sharpness: 0, tune: 0, enableSharpYUV: false, bitDepth: 8,
     });
-    if (!out) throw new Error('The AVIF encoder failed.');
+    if (!out) throw new CodedError('avifFailed');
     const bytes = out.slice().buffer;
     self.postMessage({ bytes }, [bytes]);
   } catch (err) {
-    self.postMessage({ error: (err as Error).message || String(err) });
+    self.postMessage({ error: errorReply(err) });
   }
 };

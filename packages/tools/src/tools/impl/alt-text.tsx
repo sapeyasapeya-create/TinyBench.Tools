@@ -8,6 +8,7 @@ import { Button, Checkbox, Chip, Chips, CopyButton, Dropzone, ErrorText, Meter, 
 import { useModel } from '../../lib/ai-runtime';
 import { assetUrl } from '../../config';
 import { ALT_LIMIT, SIZE, altText, imgTag, tags as makeTags, toCsv } from '../../lib/caption';
+import { errorText } from '../../i18n/error-text';
 
 const MODEL = 'describe-image-v1';
 
@@ -47,8 +48,8 @@ class Describer {
         if (d.type === 'opened') resolve();
         else if (d.type === 'result') { this.pending.get(d.index)?.resolve(d); this.pending.delete(d.index); }
         else if (d.type === 'error') {
-          if (d.index === undefined) reject(new Error(d.error));
-          else { this.pending.get(d.index)?.reject(new Error(d.error)); this.pending.delete(d.index); }
+          if (d.index === undefined) reject(new Error(errorText(d.error)));
+          else { this.pending.get(d.index)?.reject(new Error(errorText(d.error))); this.pending.delete(d.index); }
         }
       };
       this.worker.onerror = (e) => reject(new Error(e.message || 'The image description model could not start.'));

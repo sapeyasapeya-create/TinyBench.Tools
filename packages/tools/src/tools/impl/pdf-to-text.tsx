@@ -4,6 +4,7 @@ import { CopyButton, downloadBlob, Dropzone, formatBytes } from '../../component
 import { baseName, loadPdfLib, openPdf } from '../../lib/pdf';
 import { itemsToText, type TextItem } from '../../lib/pdf-text';
 import { Button, Checkbox, Row, Stack } from '../../components/ds';
+import { number } from '../../i18n';
 
 // OCR for scanned pages (TOOL-109), loaded only when a PDF has pages without text.
 const OcrFallback = lazy(() => import('../../components/OcrFallback'));
@@ -65,7 +66,7 @@ export default function PdfToText() {
       {pages.length > 0 && !empty && (
         <>
           <Row align="center">
-            <span className="muted small shrink">{pages.length} pages · {words.toLocaleString()} words</span>
+            <span className="muted small shrink">{pages.length} pages · {number(words)} words</span>
             <Checkbox label="Page markers" checked={markers} onChange={(e) => setMarkers(e.target.checked)} />
             <div className="u-maxw-260"><input type="search" placeholder="Find in text…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Find in text" /></div>
             <span className="shrink push inline-group">

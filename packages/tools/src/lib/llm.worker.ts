@@ -12,6 +12,7 @@
 import type * as Ort from 'onnxruntime-web';
 import { Bpe } from './tokenizers';
 import { generate, llmConfig, type LlmConfig } from './llm';
+import { CodedError, errorReply } from '../i18n/errors';
 
 let ort: typeof Ort;
 let session: Ort.InferenceSession | null = null;
@@ -50,7 +51,7 @@ self.onmessage = async (e: MessageEvent) => {
       }
       self.postMessage({ type: 'opened', backend });
     } else if (m.type === 'run') {
-      if (!session || !tok || !cfg) throw new Error('The model is not open.');
+      if (!session || !tok || !cfg) throw new CodedError('modelNotOpen');
       cancelled = false;
       const t0 = performance.now();
       const ids: number[] = [];
@@ -69,6 +70,6 @@ self.onmessage = async (e: MessageEvent) => {
       cancelled = true;
     }
   } catch (err) {
-    self.postMessage({ type: 'error', error: (err as Error).message || String(err) });
+    self.postMessage({ type: 'error', error: errorReply(err) });
   }
 };

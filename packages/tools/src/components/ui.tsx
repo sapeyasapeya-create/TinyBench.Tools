@@ -3,8 +3,12 @@ import { confettiFrom, countTo } from '../lib/celebrate';
 import Icon from './Icon';
 import { useToolSlug } from '../lib/tool-context';
 import { takeHandOff } from '../lib/handoff';
+import { messages } from '../i18n';
+import en from '../i18n/en/ui';
 
-export function CopyButton({ text, label = 'Copy', className = 'btn' }: { text: string; label?: string; className?: string }) {
+const t = messages('ui', en);
+
+export function CopyButton({ text, label = t('copy'), className = 'btn' }: { text: string; label?: string; className?: string }) {
   const [done, setDone] = useState(0); // non-zero = copied; changes each copy to replay the animation
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -24,14 +28,14 @@ export function CopyButton({ text, label = 'Copy', className = 'btn' }: { text: 
         {done ? (
           <>
             <svg key={done} className="copy-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-            Copied
+            {t('copied')}
           </>
         ) : (
           <><Icon name="copy" size={15} />{label}</>
         )}
       </button>
       {done ? <span key={done} className="fly-dot" aria-hidden="true" /> : null}
-      <span className="sr-only" aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{done ? 'Copied to clipboard' : ''}</span>
+      <span className="sr-only" aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{done ? t('copiedAnnounce') : ''}</span>
     </span>
   );
 }

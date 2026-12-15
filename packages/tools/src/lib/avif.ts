@@ -1,6 +1,7 @@
 // AVIF output (TOOL-122): the browser's own encoder when it has one, else the site's WebAssembly
 // encoder in a worker (vendor/avif, about 3.5 MB, fetched the first time AVIF is chosen).
 import { assetUrl } from '../config';
+import { errorText } from '../i18n/error-text';
 
 let native: Promise<boolean> | null = null;
 /** True when canvas.toBlob can write AVIF in this browser. */
@@ -35,7 +36,7 @@ export async function encodeAvif(canvas: HTMLCanvasElement, quality: number): Pr
   worker ??= new Worker(new URL('./avif.worker.ts', import.meta.url), { type: 'module' });
   const w = worker;
   return new Promise((resolve, reject) => {
-    w.onmessage = (e) => (e.data.error ? reject(new Error(e.data.error)) : resolve(new Blob([e.data.bytes], { type: 'image/avif' })));
+    w.onmessage = (e) => (e.data.error ? reject(new Error(errorText(e.data.error))) : resolve(new Blob([e.data.bytes], { type: 'image/avif' })));
     w.onerror = (e) => reject(new Error(e.message || 'The AVIF encoder could not start.'));
     const base = new URL(assetUrl('vendor/avif/'), location.href).href;
     w.postMessage({ base, data: data.data.buffer, width: data.width, height: data.height, quality: Math.round(quality * 100) }, [data.data.buffer]);

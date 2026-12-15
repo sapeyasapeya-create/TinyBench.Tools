@@ -11,6 +11,7 @@
 //      { type: 'error', error }
 import type * as Ort from 'onnxruntime-web';
 import { RATE, SpeechModel, WINDOW, makeVocab, type Options } from './speech';
+import { CodedError, errorReply } from '../i18n/errors';
 
 let ort: typeof Ort;
 let model: SpeechModel | null = null;
@@ -51,7 +52,7 @@ self.onmessage = async (e: MessageEvent) => {
       });
       self.postMessage({ type: 'opened', backend: m.backend });
     } else if (m.type === 'run') {
-      if (!model) throw new Error('The model is not open.');
+      if (!model) throw new CodedError('modelNotOpen');
       cancelled = false;
       const audio = m.audio as Float32Array;
       const language: string = m.language ?? (await model.detectLanguage(audio.subarray(0, WINDOW)));
@@ -69,6 +70,6 @@ self.onmessage = async (e: MessageEvent) => {
       cancelled = true;
     }
   } catch (err) {
-    self.postMessage({ type: 'error', error: (err as Error).message || String(err) });
+    self.postMessage({ type: 'error', error: errorReply(err) });
   }
 };

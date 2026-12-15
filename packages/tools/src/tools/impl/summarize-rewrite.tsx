@@ -10,6 +10,7 @@ import { ACTIONS, SYSTEM, action, maxTokens, promptFor, split, tidy, words, type
 import { diffWords } from '../../lib/diff';
 import { openPdf } from '../../lib/pdf';
 import { itemsToText, type TextItem } from '../../lib/pdf-text';
+import { number } from '../../i18n';
 
 const SAMPLE = `Hi team, quick update on the office move. The movers are booked for Friday the 14th, starting at 8 am, so please have your desks packed by Thursday evening. Maria will hand out boxes and labels on Monday. IT needs a list of everyone's monitors and docks by Wednesday so they can set up the new desks over the weekend. The new office has fewer meeting rooms, so we're trialling a booking system from the 17th; Sam will send the link. Parking is not included in the new lease, but there's a public garage two blocks away and we're looking into a discount. Let me know if you have questions.`;
 
@@ -123,7 +124,7 @@ export default function SummarizeRewrite() {
         <LlmSettings llm={llm} id="sr" sends="the text you work on" />
       </Panel>
 
-      <Field label="Your text" htmlFor="sr-text" hint={n ? `${n.toLocaleString()} words` : undefined}>
+      <Field label="Your text" htmlFor="sr-text" hint={n ? `${number(n)} words` : undefined}>
         <textarea id="sr-text" rows={10} value={text} onChange={(e) => { setText(e.target.value); setFileNote(''); }} placeholder="Paste an article, notes, an email, a report…" />
       </Field>
       <Row align="center">

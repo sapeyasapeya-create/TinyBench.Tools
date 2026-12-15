@@ -3,8 +3,13 @@ import ModelPanel from '../../components/ModelPanel';
 import { Button, CopyButton, Dropzone, ErrorText, Field, Fixed, Meter, Note, Panel, Row, Segmented, Stack, downloadBlob, formatBytes } from '../../components/ds';
 import { assetUrl } from '../../config';
 import { ORT_DIR, useModel, type ModelState } from '../../lib/ai-runtime';
-import { LANGUAGES, RATE, languageName, shortTime, toMarkdown, toSrt, toText, toVtt, type Segment } from '../../lib/speech';
+import { LANGUAGES, RATE, shortTime, toMarkdown, toSrt, toText, toVtt, type Segment } from '../../lib/speech';
 import { captureError, pickMime, stamp } from '../../lib/media';
+import { errorText } from '../../i18n/error-text';
+import { languageName as nameOf } from '../../i18n';
+
+/** "jw" is the models' code for Javanese. */
+const languageName = (code: string) => nameOf(code === 'jw' ? 'jv' : code);
 
 type Size = 'fast' | 'balanced' | 'accurate';
 type Task = 'transcribe' | 'translate';
@@ -99,7 +104,7 @@ export default function TranscribeAudio() {
     const w = new Worker(new URL('../../lib/speech.worker.ts', import.meta.url), { type: 'module' });
     w.onmessage = (e) => {
       if (e.data.type === 'opened') { worker.current = { w, id }; resolve(w); }
-      else if (e.data.type === 'error') { w.terminate(); reject(new Error(e.data.error)); }
+      else if (e.data.type === 'error') { w.terminate(); reject(new Error(errorText(e.data.error))); }
     };
     w.onerror = (e) => { w.terminate(); reject(new Error(e.message || 'The model could not start.')); };
     w.postMessage({ type: 'open', id, backend: model.backend ?? 'wasm', ortBase: new URL(assetUrl(ORT_DIR), location.href).href });
@@ -123,7 +128,7 @@ export default function TranscribeAudio() {
           if (d.type === 'language') setDetected(d.code);
           else if (d.type === 'segments') { setSegments((cur) => [...cur, ...d.segments]); setDone(d.done); }
           else if (d.type === 'finished' || d.type === 'cancelled') resolve();
-          else if (d.type === 'error') reject(new Error(d.error));
+          else if (d.type === 'error') reject(new Error(errorText(d.error)));
         };
         w.postMessage({ type: 'run', audio, language: language === 'auto' ? null : language, task }, [audio.buffer]);
       });

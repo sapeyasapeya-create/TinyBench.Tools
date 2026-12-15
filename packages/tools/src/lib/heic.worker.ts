@@ -5,6 +5,7 @@
 //
 // In:  { id, base, bytes, type, quality }   (type 'pixels' returns RGBA instead of a file)
 // Out: { id, w, h, scaled, bytes?, pixels? } | { id, error }
+import { CodedError, errorReply } from '../i18n/errors';
 
 interface HeifImage { get_width(): number; get_height(): number; is_primary(): boolean; display(d: { data: Uint8ClampedArray; width: number; height: number }, cb: (d: unknown) => void): void; free(): void }
 let lib: Promise<{ HeifDecoder: new () => { decode(b: Uint8Array): HeifImage[] } }> | null = null;
@@ -30,11 +31,11 @@ self.onmessage = async (e: MessageEvent) => {
     });
     const L = await lib;
     const images = new L.HeifDecoder().decode(new Uint8Array(bytes));
-    if (!images.length) throw new Error('No picture was found in this file.');
+    if (!images.length) throw new CodedError('heicEmpty');
     const img = images.find((i) => i.is_primary()) ?? images[0];
     const w = img.get_width(), h = img.get_height();
     const data = new Uint8ClampedArray(w * h * 4);
-    await new Promise<void>((res, rej) => img.display({ data, width: w, height: h }, (d) => (d ? res() : rej(new Error('This HEIC file could not be decoded.')))));
+    await new Promise<void>((res, rej) => img.display({ data, width: w, height: h }, (d) => (d ? res() : rej(new CodedError('heicFailed')))));
     for (const i of images) i.free();
     let W = w, H = h, scaled = false;
     if (!canvasFits(w, h)) {
@@ -60,6 +61,6 @@ self.onmessage = async (e: MessageEvent) => {
     const out = await blob.arrayBuffer();
     (self as unknown as Worker).postMessage({ id, w: W, h: H, scaled, bytes: out }, [out]);
   } catch (err) {
-    (self as unknown as Worker).postMessage({ id, error: (err as Error)?.message || String(err) });
+    (self as unknown as Worker).postMessage({ id, error: errorReply(err) });
   }
 };

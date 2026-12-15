@@ -6,6 +6,7 @@ import { zipFiles } from '../../lib/pdf';
 import { openInTool } from '../../lib/handoff';
 import { toolsConfig } from '../../config';
 import { DEFAULT_SHAPE, EXT, fromJsonSchema, fromTypeScript, KINDS, LOCALES, MAX_ROWS, MIME, type Field as F, type Format, type Kind, type Shape, type Table, type Value } from '../../lib/fake-data';
+import { number } from '../../i18n';
 
 interface Out { name: string; count: number; text: string; header: string[]; preview: Value[][] }
 type Result = { tables: Out[]; ms: number; format: Format };
@@ -158,7 +159,7 @@ export default function FakeDataGenerator() {
         {error && <ErrorText>{error}</ErrorText>}
         {result && (
           <>
-            <OkText><span role="status" data-testid="fd-summary">{result.tables.map((t) => `${t.count.toLocaleString('en')} ${t.name}`).join(', ')} · {formatBytes(total)} in {(result.ms / 1000).toFixed(2)} s</span></OkText>
+            <OkText><span role="status" data-testid="fd-summary">{result.tables.map((t) => `${number(t.count)} ${t.name}`).join(', ')} · {formatBytes(total)} in {(result.ms / 1000).toFixed(2)} s</span></OkText>
             <Row>
               <Button variant="primary" onClick={download}>{result.tables.length === 1 ? `Download ${result.tables[0].name}.${EXT[result.format]}` : 'Download all (ZIP)'}</Button>
               {total < 1_000_000 && <CopyButton text={result.tables.map((t) => t.text).join('\n')} />}

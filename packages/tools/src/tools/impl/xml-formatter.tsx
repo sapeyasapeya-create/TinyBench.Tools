@@ -9,6 +9,7 @@ import {
   declaration, FORMAT_DEFAULTS, formatXml, jsonToXml, parseXml, pathOf, TO_JSON_DEFAULTS, xmlToJson, xpath,
   type FormatOptions, type Spans, type ToJsonOptions, type XPathOut,
 } from '../../lib/xml';
+import { number } from '../../i18n';
 
 type Mode = 'format' | 'xpath' | 'to-json' | 'from-json';
 type Indent = '2' | '4' | 'tab' | 'min';
@@ -180,7 +181,7 @@ export default function XmlFormatter() {
           <div role="status" aria-live="polite" data-testid="xf-xpath">
             {query.error && <ErrorText>{query.error}</ErrorText>}
             {query.out && query.out.kind !== 'nodes' && <OkText>Result ({query.out.kind}): <code>{String(query.out.value)}</code></OkText>}
-            {query.out?.kind === 'nodes' && <p><b>{nodes.length === 1 ? '1 match' : `${nodes.length.toLocaleString()} matches`}</b></p>}
+            {query.out?.kind === 'nodes' && <p><b>{nodes.length === 1 ? '1 match' : `${number(nodes.length)} matches`}</b></p>}
           </div>
           {nodes.length > 0 && (
             <Panel className="stack">
@@ -189,7 +190,7 @@ export default function XmlFormatter() {
                   <li key={i}><code className="xf-path">{pathOf(n)}</code> <span className="mono small">{preview(n)}</span></li>
                 ))}
               </ol>
-              {nodes.length > LIST_MAX && <Note>Showing the first {LIST_MAX.toLocaleString()}.</Note>}
+              {nodes.length > LIST_MAX && <Note>Showing the first {number(LIST_MAX)}.</Note>}
             </Panel>
           )}
           {highlighted && nodes.length > 0 && (

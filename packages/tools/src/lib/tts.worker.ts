@@ -10,6 +10,7 @@
 //      { type: 'done', seconds, cancelled } | { type: 'error', error }
 import type * as Ort from 'onnxruntime-web';
 import { Lexicon, chunkPhonemes, phonemize, tokenIds } from './tts';
+import { CodedError, errorReply } from '../i18n/errors';
 
 let ort: typeof Ort;
 let session: Ort.InferenceSession | null = null;
@@ -44,7 +45,7 @@ self.onmessage = async (e: MessageEvent) => {
       }
       self.postMessage({ type: 'opened' });
     } else if (m.type === 'run') {
-      if (!session || !lexicon) throw new Error('The speech model is not open.');
+      if (!session || !lexicon) throw new CodedError('speechNotOpen');
       cancelled = false;
       const t0 = performance.now();
       let voice = voices.get(m.voice);
@@ -79,6 +80,6 @@ self.onmessage = async (e: MessageEvent) => {
       cancelled = true;
     }
   } catch (err) {
-    self.postMessage({ type: 'error', error: (err as Error).message || String(err) });
+    self.postMessage({ type: 'error', error: errorReply(err) });
   }
 };

@@ -12,6 +12,7 @@ import {
   deleteModel, type ModelSpec,
 } from './ai-models';
 import type { PlainTensor } from './ai-session.worker';
+import { errorText } from '../i18n/error-text';
 
 export type { PlainTensor };
 export type Backend = 'webgpu' | 'wasm';
@@ -109,7 +110,7 @@ export function downloadModel(m: ModelSpec, onProgress: (loaded: number, total: 
         if (d.type === 'progress') onProgress(d.loaded, d.total);
         else if (d.type === 'done') { notify(); resolve('done'); }
         else if (d.type === 'cancelled') resolve('cancelled');
-        else if (d.type === 'error') reject(new Error(d.error));
+        else if (d.type === 'error') reject(new Error(errorText(d.error)));
       };
       worker.onerror = (e) => reject(new Error(e.message || 'The download stopped.'));
       worker.postMessage({
@@ -144,7 +145,7 @@ export class ModelSession {
       if (!p) return;
       this.pending.delete(d.seq);
       if (d.type === 'result') p.resolve(d.outputs);
-      else p.reject(new Error(d.error));
+      else p.reject(new Error(errorText(d.error)));
     };
   }
 
@@ -155,7 +156,7 @@ export class ModelSession {
       worker.onmessage = (e) => {
         const d = e.data;
         if (d.type === 'opened') resolve(new ModelSession(worker, d.backend, d.inputs, d.outputs));
-        else { worker.terminate(); reject(new Error(d.error)); }
+        else { worker.terminate(); reject(new Error(errorText(d.error))); }
       };
       worker.onerror = (e) => { worker.terminate(); reject(new Error(e.message || 'The model could not start.')); };
       worker.postMessage({ type: 'open', id: m.id, file: storedName(file), backend, ortBase: new URL(assetUrl(ORT_DIR), location.href).href });

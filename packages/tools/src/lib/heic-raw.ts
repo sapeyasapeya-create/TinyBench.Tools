@@ -14,6 +14,7 @@ export const OUT_EXT: Record<OutType, string> = { 'image/jpeg': 'jpg', 'image/pn
 
 export { RAW_EXT, kindOf, type Kind } from './photo-kind';
 import { kindOf } from './photo-kind';
+import { errorText } from '../i18n/error-text';
 
 export interface RawOptions {
   /** As shot (the camera's white balance), auto, or none (daylight, the sensor's native balance). */
@@ -59,7 +60,7 @@ export class HeicPool {
         const job = this.jobs.get(e.data.id);
         this.jobs.delete(e.data.id);
         slot.busy = false;
-        if (e.data.error) job?.reject(new Error(e.data.error)); else job?.resolve(e.data);
+        if (e.data.error) job?.reject(new Error(errorText(e.data.error))); else job?.resolve(e.data);
         this.pump();
       };
       w.onerror = (e) => { e.preventDefault(); for (const j of this.jobs.values()) j.reject(new Error(e.message || 'The HEIC decoder could not start.')); this.jobs.clear(); slot.busy = false; };

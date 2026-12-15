@@ -5,6 +5,7 @@ import { useModel } from '../../lib/ai-runtime';
 import { OCR_LANGUAGES, OcrEngine, defaultOcrLanguage } from '../../lib/ocr';
 import { baseName, loadPdfLib, openPdf, pdfBlob } from '../../lib/pdf';
 import { ocrPage, pageHasText } from '../../lib/searchable-pdf';
+import { number } from '../../i18n';
 
 interface Result { blob: Blob; read: number; skipped: number; words: number; seconds: number }
 
@@ -106,7 +107,7 @@ export default function SearchablePdf() {
       {result && (
         <Panel result className="stack" data-testid="sp-result">
           <OkText>
-            Read {result.read} page{result.read === 1 ? '' : 's'} ({result.words.toLocaleString()} words) in {result.seconds.toFixed(0)} s
+            Read {result.read} page{result.read === 1 ? '' : 's'} ({number(result.words)} words) in {result.seconds.toFixed(0)} s
             {result.skipped ? `; ${result.skipped} page${result.skipped === 1 ? '' : 's'} already had text and ${result.skipped === 1 ? 'was' : 'were'} left as ${result.skipped === 1 ? 'it was' : 'they were'}` : ''}.
           </OkText>
           <Note>The pages look exactly the same; the text is added invisibly behind them, so you can search, select and copy it.</Note>

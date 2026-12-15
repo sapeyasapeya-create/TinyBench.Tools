@@ -5,6 +5,7 @@ import { Button, Checkbox, Dropzone, ErrorText, Field, Grid2, Note, Panel, Row, 
 import { baseName, loadPdfLib, openPdf, pdfBlob, renderPage, type PdfHandle } from '../../lib/pdf';
 import { drawImageVisual, drawTextVisual, hexToRgb, visualSize } from '../../lib/pdf-stamp';
 import { isPlainLatin, prepareText, setUnicodeFieldText } from '../../lib/pdf-fonts';
+import { date } from '../../i18n';
 
 /* ---------- Model ---------- */
 
@@ -197,7 +198,7 @@ async function applyFields(doc: PDFDocument, fields: FormField[], values: Values
 
 /* ---------- Tool ---------- */
 
-const today = () => new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+const today = () => date(new Date(), { year: 'numeric', month: 'long', day: 'numeric' });
 
 export default function SignPdf() {
   const [file, setFile] = useState<File | null>(null);

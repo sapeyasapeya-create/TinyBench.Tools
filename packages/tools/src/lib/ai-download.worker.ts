@@ -10,6 +10,7 @@
 // In:  { type: 'start', id, name, files: [{ path, urls, bytes, sha256 }] } | { type: 'cancel' }
 // Out: { type: 'progress', loaded, total } | { type: 'done' } | { type: 'cancelled' } | { type: 'error', error }
 import { Sha256 } from './sha256';
+import { CodedError, errorReply } from '../i18n/errors';
 
 interface Job { id: string; name: string; files: { path: string; urls: string[]; bytes: number; sha256: string }[] }
 
@@ -28,7 +29,7 @@ self.onmessage = async (e: MessageEvent) => {
     self.postMessage({ type: 'done' });
   } catch (err) {
     if (ctrl.signal.aborted) self.postMessage({ type: 'cancelled' });
-    else self.postMessage({ type: 'error', error: (err as Error).message || String(err) });
+    else self.postMessage({ type: 'error', error: errorReply(err) });
   }
 };
 
@@ -64,7 +65,7 @@ async function run(job: Job, signal: AbortSignal) {
         try {
           if (have < f.bytes) {
             const res = await fetch(f.urls[k], { signal, headers: have ? { Range: `bytes=${have}-` } : {}, cache: 'no-store' });
-            if (!res.ok) throw new Error(`The download failed (HTTP ${res.status}). Check your connection and try again.`);
+            if (!res.ok) throw new CodedError('downloadFailed', { status: String(res.status) });
             if (have && res.status !== 206) {
               // The server ignored the Range and sent the whole file: start this file over.
               io.truncate(0);
@@ -79,7 +80,7 @@ async function run(job: Job, signal: AbortSignal) {
                 if (end) break;
                 if (at + value.length > f.bytes) {
                   io.truncate(0); at = 0; hash = new Sha256();
-                  throw new Error('The download was larger than expected, so it was discarded.');
+                  throw new CodedError('downloadTooBig');
                 }
                 io.write(value, { at });
                 hash.update(value);
@@ -91,10 +92,10 @@ async function run(job: Job, signal: AbortSignal) {
               have = at;
             }
           }
-          if (have !== f.bytes) throw new Error('The download stopped early. Try again to resume it.');
+          if (have !== f.bytes) throw new CodedError('downloadStopped');
           if (hash.hex() !== f.sha256) {
             io.truncate(0); have = 0; hash = new Sha256();
-            throw new Error('The downloaded file did not match its published checksum, so it was discarded. Try again.');
+            throw new CodedError('downloadChecksum');
           }
           lastError = null;
           break;

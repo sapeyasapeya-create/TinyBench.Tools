@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Button, Panel, Row, Stack } from '../../components/ds';
+import { number } from '../../i18n';
 
 type Unit = { id: string; name: string; f: number } | { id: string; name: string; to: (v: number) => number; from: (v: number) => number };
 interface Cat { id: string; name: string; units: Unit[]; def: [string, string] }
@@ -55,7 +56,7 @@ function fmt(n: number) {
   if (n === 0) return '0';
   const a = Math.abs(n);
   if (a >= 1e15 || a < 1e-6) return n.toExponential(6).replace(/\.?0+e/, 'e');
-  return Number(n.toPrecision(10)).toLocaleString(undefined, { maximumFractionDigits: 10 });
+  return number(Number(n.toPrecision(10)), { maximumFractionDigits: 10 });
 }
 
 export default function UnitConverter() {

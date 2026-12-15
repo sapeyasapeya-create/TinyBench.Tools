@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 // Parses CSV/TSV (Papa Parse) or JSON off the main thread, so big files don't freeze the page.
 // In:  { source: File | string, delimiter: string ('' = detect), kind: 'auto' | 'csv' | 'json' }
-// Out: { ok: true, rows: string[][], delimiter, errors, json } | { ok: false, error }
+// Out: { ok: true, rows: string[][], delimiter, errors: { row?, message }[], errorCount, json } | { ok: false, error }
 import Papa from 'papaparse';
 import { jsonToRows } from './csv';
 
@@ -28,7 +28,7 @@ self.onmessage = async (e: MessageEvent<Req>) => {
       delimitersToGuess: [',', '\t', ';', '|'],
       skipEmptyLines: 'greedy',
     });
-    const errors = res.errors.slice(0, 20).map((x) => `${x.row !== undefined ? `Row ${x.row + 1}: ` : ''}${x.message}`);
+    const errors = res.errors.slice(0, 20).map((x) => ({ row: x.row === undefined ? undefined : x.row + 1, message: x.message }));
     self.postMessage({ ok: true, rows: res.data, delimiter: res.meta.delimiter, errors, errorCount: res.errors.length, json: false });
   } catch (err) {
     self.postMessage({ ok: false, error: (err as Error).message });

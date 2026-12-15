@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Segmented } from '../../components/ui';
 import { Button, Checkbox, Fixed, Panel, Row, Stack } from '../../components/ds';
+import { date, number } from '../../i18n';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const toStr = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parse = (s: string) => { const [y, m, d] = s.split('-').map(Number); return y ? new Date(y, m - 1, d) : null; }; // local midnight
 const DAY = 86400000;
 const daysBetween = (a: Date, b: Date) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / DAY);
-const fmt = new Intl.DateTimeFormat(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+const fmt = (d: Date) => date(d, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
 const addMonths = (d: Date, n: number) => {
   const r = new Date(d.getFullYear(), d.getMonth() + n, 1);
@@ -41,7 +42,7 @@ function addBusiness(d: Date, n: number) {
   return r;
 }
 
-const plural = (n: number, w: string) => `${n.toLocaleString()} ${w}${Math.abs(n) === 1 ? '' : 's'}`;
+const plural = (n: number, w: string) => `${number(n)} ${w}${Math.abs(n) === 1 ? '' : 's'}`;
 
 export default function DateCalculator() {
   const today = toStr(new Date());
@@ -93,10 +94,10 @@ export default function DateCalculator() {
               <div className="stat-grid u-mt-0_6rem">
                 <div className="stat"><b>{[diff.parts.years && plural(diff.parts.years, 'year'), diff.parts.months && plural(diff.parts.months, 'month'), plural(diff.parts.days, 'day')].filter(Boolean).join(', ')}</b><span>Calendar</span></div>
                 <div className="stat"><b>{Math.floor(diff.abs / 7)}w {diff.abs % 7}d</b><span>Weeks</span></div>
-                <div className="stat"><b>{diff.work.toLocaleString()}</b><span>Working days (Mon–Fri)</span></div>
-                <div className="stat"><b>{(diff.abs * 24).toLocaleString()}</b><span>Hours</span></div>
+                <div className="stat"><b>{number(diff.work)}</b><span>Working days (Mon–Fri)</span></div>
+                <div className="stat"><b>{number(diff.abs * 24)}</b><span>Hours</span></div>
               </div>
-              <p className="muted small u-m-0_6rem-0-0">{fmt.format(diff.x)} → {fmt.format(diff.y)}. Public holidays are not excluded.</p>
+              <p className="muted small u-m-0_6rem-0-0">{fmt(diff.x)} → {fmt(diff.y)}. Public holidays are not excluded.</p>
             </Panel>
           )}
         </>
@@ -112,7 +113,7 @@ export default function DateCalculator() {
           </Row>
           {added && (
             <Panel result>
-              <div className="u-fs-1_6rem-fw-750">{fmt.format(added)}</div>
+              <div className="u-fs-1_6rem-fw-750">{fmt(added)}</div>
               <p className="muted u-m-0_3rem-0-0">{toStr(added)} · {plural(Math.abs(daysBetween(parse(base)!, added)), 'calendar day')} {sign > 0 ? 'after' : 'before'} the start date{business ? ' (skipping weekends)' : ''}.</p>
             </Panel>
           )}

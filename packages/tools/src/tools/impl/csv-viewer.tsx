@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Checkbox, Dropzone, ErrorText, Field, KV, Note, Panel, Row, Segmented, Stack, Stat, StatGrid, downloadBlob, formatBytes } from '../../components/ds';
 import { columnStats, compareCells, exportRows, headerNames, toNumber, type ExportFormat } from '../../lib/csv';
+import { number } from '../../i18n';
 
 const ROW_H = 32;
 const VIEW_H = 520;
@@ -20,7 +21,7 @@ const DELIMS: { value: string; label: string }[] = [
 ];
 const DELIM_NAME: Record<string, string> = { ',': 'comma', ';': 'semicolon', '\t': 'tab', '|': 'pipe' };
 
-interface Parsed { rows: string[][]; delimiter: string; errors: string[]; errorCount: number; json: boolean }
+interface Parsed { rows: string[][]; delimiter: string; errors: { row?: number; message: string }[]; errorCount: number; json: boolean }
 
 function parse(source: File | string, delimiter: string): Promise<Parsed> {
   return new Promise((resolve, reject) => {
@@ -31,7 +32,7 @@ function parse(source: File | string, delimiter: string): Promise<Parsed> {
   });
 }
 
-const fmtNum = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 4 });
+const fmtNum = (n: number) => number(n, { maximumFractionDigits: 4 });
 
 export default function CsvViewer() {
   const [source, setSource] = useState<File | string | null>(null);
@@ -136,13 +137,13 @@ export default function CsvViewer() {
       {data && (
         <>
           <StatGrid>
-            <Stat value={body.length.toLocaleString()} label="rows" />
+            <Stat value={number(body.length)} label="rows" />
             <Stat value={header.length} label="columns" />
             <Stat value={data.json ? 'JSON' : DELIM_NAME[data.delimiter] ?? JSON.stringify(data.delimiter)} label={data.json ? 'source' : 'delimiter'} />
-            {q && <Stat value={view.length.toLocaleString()} label="matching" />}
+            {q && <Stat value={number(view.length)} label="matching" />}
           </StatGrid>
           {data.errorCount > 0 && (
-            <Note>{data.errorCount.toLocaleString()} row{data.errorCount === 1 ? '' : 's'} didn’t parse cleanly (shown as best effort): {data.errors.slice(0, 3).join(' · ')}</Note>
+            <Note>{number(data.errorCount)} row{data.errorCount === 1 ? '' : 's'} didn’t parse cleanly (shown as best effort): {data.errors.slice(0, 3).map((e) => (e.row === undefined ? e.message : `Row ${e.row}: ${e.message}`)).join(' · ')}</Note>
           )}
 
           <Row>
@@ -206,7 +207,7 @@ export default function CsvViewer() {
               {stats && (
                 <KV items={[
                   ['Type', stats.type],
-                  ['Values', `${(stats.count - stats.empty).toLocaleString()} filled · ${stats.empty.toLocaleString()} empty · ${stats.unique.toLocaleString()} unique`],
+                  ['Values', `${number(stats.count - stats.empty)} filled · ${number(stats.empty)} empty · ${number(stats.unique)} unique`],
                   ...(stats.type === 'number' ? [
                     ['Min / max', `${fmtNum(Number(stats.min))} / ${fmtNum(Number(stats.max))}`],
                     ['Mean / median', `${fmtNum(stats.mean!)} / ${fmtNum(stats.median!)}`],
@@ -216,7 +217,7 @@ export default function CsvViewer() {
                   ['Most common', stats.top.length ? stats.top.map(([v, n]) => `${v} (${n})`).join(', ') : '—'],
                 ]} />
               )}
-              {q && <Note>Stats cover the {view.length.toLocaleString()} matching rows.</Note>}
+              {q && <Note>Stats cover the {number(view.length)} matching rows.</Note>}
             </Stack>
           </Panel>
 

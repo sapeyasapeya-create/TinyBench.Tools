@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Fixed, Panel, Row, Stack } from '../../components/ds';
+import { number } from '../../i18n';
 
 const toInt = (ip: string) => {
   const p = ip.trim().split('.');
@@ -60,7 +61,7 @@ export default function SubnetCalculator() {
       const rows: [string, string][] = [
         ['Network', `${toIp(net)}/${prefix}`], ['Netmask', toIp(mask)], ['Wildcard', toIp((0xffffffff - mask) >>> 0)],
         ['Broadcast', prefix >= 31 ? '— (none for /31 and /32)' : toIp(bcast)],
-        ['Usable hosts', `${toIp(first)} – ${toIp(last)}`], ['Host count', `${usable.toLocaleString()} usable of ${size.toLocaleString()}`],
+        ['Usable hosts', `${toIp(first)} – ${toIp(last)}`], ['Host count', `${number(usable)} usable of ${number(size)}`],
         ['Type', classify(ip)], ['Address in binary', bin(ip)], ['Mask in binary', bin(mask)],
       ];
       return { ok: true as const, ip, prefix, net, size, rows };
@@ -104,7 +105,7 @@ export default function SubnetCalculator() {
                     {Array.from({ length: 32 - r.prefix }, (_, i) => r.prefix + 1 + i).map((p) => <option key={p} value={p}>/{p}</option>)}
                   </select>
                 </Fixed>
-                {subnets && <span className="muted small">{subnets.count.toLocaleString()} subnets of {(2 ** (32 - split)).toLocaleString()} addresses{subnets.count > 256 ? ' (first 256 shown)' : ''}</span>}
+                {subnets && <span className="muted small">{number(subnets.count)} subnets of {number(2 ** (32 - split))} addresses{subnets.count > 256 ? ' (first 256 shown)' : ''}</span>}
               </Row>
               {subnets ? (
                 <div className="u-maxh-320-of-auto">
