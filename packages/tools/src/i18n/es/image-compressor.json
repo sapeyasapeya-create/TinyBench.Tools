@@ -1,0 +1,10 @@
+{
+  "drop": "Suelta imágenes JPEG, PNG o WebP aquí o <u>elígelas</u>. Se quedan en tu dispositivo.",
+  "maxSize": "Ancho/alto máximo (0 = original)",
+  "pngTip": "Consejo: PNG no pierde calidad, así que el ajuste de calidad no le afecta. Elige WebP o JPEG para ahorrar mucho.",
+  "file": "Archivo",
+  "before": "Antes",
+  "after": "Después",
+  "saved": "Ahorro",
+  "noSavings": "Sin ahorro"
+}

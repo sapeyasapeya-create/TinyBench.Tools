@@ -1,0 +1,15 @@
+{
+  "onePage": "La página {page} no tiene capa de texto: probablemente es una imagen escaneada. Léela con OCR, en este dispositivo:",
+  "manyPages": {
+    "other": "{n} páginas no tienen capa de texto: probablemente son imágenes escaneadas. Léelas con OCR, en este dispositivo:"
+  },
+  "language": "Idioma del documento",
+  "readOne": "Leer la página escaneada con OCR",
+  "readMany": {
+    "other": "Leer {n} páginas escaneadas con OCR"
+  },
+  "progress": "Progreso del OCR",
+  "starting": "Iniciando el lector de texto…",
+  "reading": "Leyendo la página {page} ({done} de {total})…",
+  "noData": "No hay datos de reconocimiento para «{language}»."
+}

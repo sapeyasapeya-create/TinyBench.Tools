@@ -1,0 +1,8 @@
+{
+  "drop": "Suelta archivos PDF aquí o <u>elígelos</u>. Añade todos los que quieras.",
+  "merge": "Unir los PDF",
+  "merging": "Uniendo…",
+  "fileName": "unido.pdf",
+  "again": "Descargar otra vez ({size})",
+  "unreadable": "Quita los archivos que no se pueden leer para continuar."
+}

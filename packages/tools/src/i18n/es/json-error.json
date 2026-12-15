@@ -1,0 +1,19 @@
+{
+  "unexpectedChar": "Carácter inesperado",
+  "openString": "Cadena sin cerrar",
+  "lineBreak": "Salto de línea dentro de una cadena",
+  "controlChar": "Carácter de control dentro de una cadena",
+  "badUnicode": "Escape \\u incorrecto",
+  "badEscape": "Escape incorrecto",
+  "badNumber": "Número incorrecto",
+  "unexpectedEnd": "El JSON termina antes de tiempo",
+  "trailingComma": "Sobra una coma al final",
+  "quoteNames": "Usa comillas dobles en los nombres",
+  "quoteStrings": "Usa comillas dobles en las cadenas",
+  "expectedName": "Falta un nombre entre comillas",
+  "expectedColon": "Falta «:»",
+  "expectedCommaBrace": "Falta «,» o «}»",
+  "expectedCommaBracket": "Falta «,» o «]»",
+  "textAfter": "Hay texto inesperado después del JSON",
+  "at": "{reason} (línea {line}, columna {column})"
+}

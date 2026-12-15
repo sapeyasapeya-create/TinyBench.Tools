@@ -1,0 +1,8 @@
+{
+  "encodeFailed": "No se pudo codificar la imagen",
+  "locked": "Este PDF está protegido con contraseña. Quita antes la contraseña con Unlock PDF.",
+  "damaged": "No se pudo leer este PDF. Puede que esté dañado.",
+  "notARange": "«{text}» no es una página ni un intervalo.",
+  "outside": "«{text}» está fuera de las páginas 1–{last}.",
+  "noPages": "Escribe al menos una página o un intervalo."
+}

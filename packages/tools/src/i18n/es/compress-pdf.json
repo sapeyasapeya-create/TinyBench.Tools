@@ -1,0 +1,18 @@
+{
+  "lossless": "Sin pérdida",
+  "losslessNote": "Reescribe la estructura del archivo. El texto se puede seguir seleccionando. Ahorra poco.",
+  "balanced": "Equilibrado",
+  "balancedNote": "Las páginas pasan a ser imágenes de 150 DPI. Va bien para documentos escaneados y fotos.",
+  "strong": "Fuerte",
+  "strongNote": "Imágenes de 110 DPI. Más pequeño y todavía legible en pantalla.",
+  "extreme": "Extremo",
+  "extremeNote": "Imágenes de 72 DPI. El más pequeño; el texto puede verse borroso.",
+  "grayscale": "Pasar a escala de grises (aún más pequeño)",
+  "imageNote": "Nota: en los niveles que usan imágenes, el texto ya no se puede seleccionar y se quitan los enlaces y los campos de formulario.",
+  "compress": "Comprimir PDF",
+  "rewriting": "Reescribiendo…",
+  "compressing": "Comprimiendo la página {page} de {total}…",
+  "fileName": "{name}-comprimido.pdf",
+  "alreadyLossless": "Este PDF ya está bien optimizado en este nivel. Prueba con Equilibrado o Fuerte.",
+  "alreadySmall": "Este PDF ya está bien optimizado en este nivel. Prueba un nivel más fuerte o quédate con el original."
+}

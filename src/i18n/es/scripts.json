@@ -1,0 +1,20 @@
+{
+  "bytesOne": "byte",
+  "bytesOther": "bytes",
+  "online": "Con conexión",
+  "offline": "Sin conexión, y sigue funcionando",
+  "iosShare": "Toca el botón Compartir en Safari.",
+  "iosAdd": "Elige Añadir a pantalla de inicio.",
+  "iosDone": "Toca Añadir.",
+  "foxMenu": "Abre el menú de Firefox (⋮).",
+  "foxInstall": "Elige Instalar o Añadir a la pantalla de inicio.",
+  "foxNo": "Firefox para computadora todavía no puede instalar sitios como apps.",
+  "foxBookmark": "Guarda esta página en marcadores: cuando ya has abierto una herramienta, sigue funcionando sin conexión.",
+  "foxOther": "O abre TinyBench en Chrome, Edge o Safari para instalarlo.",
+  "safariMenu": "En Safari, abre el menú Archivo.",
+  "safariDock": "Elige Añadir al Dock.",
+  "safariDone": "Haz clic en Añadir.",
+  "menu": "Abre el menú del navegador (⋮ o …).",
+  "menuInstall": "Elige Instalar TinyBench, o Enviar, guardar y compartir → Instalar página como aplicación.",
+  "menuHave": "Si no lo ves, puede que TinyBench ya esté instalado: búscalo entre tus apps."
+}

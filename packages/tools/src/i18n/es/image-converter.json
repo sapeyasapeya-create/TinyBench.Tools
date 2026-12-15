@@ -1,0 +1,13 @@
+{
+  "convertTo": "Convertir a",
+  "background": "Fondo (para zonas transparentes)",
+  "nextFiles": "Los ajustes se aplican a los próximos archivos que añadas.",
+  "converting": "Convirtiendo…",
+  "drop": "Suelta imágenes para convertirlas a {format} o <u>elígelas</u>",
+  "unreadable": "Este navegador no puede leer ese formato de imagen.",
+  "elsewhereOne": "{name} es una foto HEIC de teléfono o RAW de cámara, que este navegador no puede abrir. HEIC & RAW Converter sí puede.",
+  "elsewhereMany": {
+    "other": "{n} archivos son fotos HEIC de teléfono o RAW de cámara, que este navegador no puede abrir. HEIC & RAW Converter sí puede."
+  },
+  "openThere": "Abrir en HEIC & RAW Converter"
+}

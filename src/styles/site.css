@@ -191,7 +191,9 @@ html:not([data-scheme]) [data-install] { display: none; }
 .tb-in-english { font-weight: 500; }
 .tb-offer p { flex: 1 1 100%; margin: 0; font-weight: 600; }
 /* A link from a translated page to one that is only in English. */
-html:not([lang='en']) a[hreflang='en']:not([data-lang-choice])::after { content: ' (EN)'; font-size: 0.8em; font-weight: 500; opacity: 0.8; }
+/* Other languages have longer words in the big heading: "herramientas" must fit 320 px. */
+@media (max-width: 400px) { html:not([lang='en']) .tb-hero h1 { font-size: min(var(--tb-display-xl), 14vw); } }
+html:not([lang='en']) a[hreflang='en']:not([data-lang-choice])::after { content: ' (EN)'; margin-left: 0.2em; font-size: 0.8em; font-weight: 500; opacity: 0.8; }
 @media (max-width: 600px) {
   /* The menu spans the row of buttons, wherever this one wrapped to. */
   .tb-header-actions { position: relative; }

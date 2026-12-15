@@ -1,0 +1,12 @@
+{
+  "avifFailed": "El codificador de AVIF ha fallado.",
+  "heicEmpty": "No se encontró ninguna imagen en este archivo.",
+  "heicFailed": "No se pudo decodificar este archivo HEIC.",
+  "downloadFailed": "La descarga ha fallado (HTTP {status}). Comprueba tu conexión e inténtalo otra vez.",
+  "downloadTooBig": "La descarga era más grande de lo esperado, así que se descartó.",
+  "downloadStopped": "La descarga se detuvo antes de terminar. Inténtalo otra vez para continuarla.",
+  "downloadChecksum": "El archivo descargado no coincidía con su suma de comprobación publicada, así que se descartó. Inténtalo otra vez.",
+  "modelNotOpen": "El modelo no está abierto.",
+  "speechNotOpen": "El modelo de voz no está abierto.",
+  "captionNotOpen": "El modelo para describir imágenes no está abierto."
+}

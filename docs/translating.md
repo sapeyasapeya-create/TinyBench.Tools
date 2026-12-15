@@ -51,11 +51,11 @@ merging. Your fix is live about half an hour after that.
 | The name on the left, `"merge":` | The page looks the text up by it. |
 | `\"` and `\n` | A quote and a new line inside the text. |
 
-**Counts** have one line for each form your language uses. For Spanish those are `one`, `many` (for
-round millions) and `other`. Chinese and Korean have only `other`:
+**Counts** have one line for each form your language uses. For Spanish those are `one` and `other`,
+and `many` for round millions if you want it. Chinese and Korean have only `other`:
 
 ```json
-"pages": { "one": "{n} página", "many": "{n} de páginas", "other": "{n} páginas" }
+"pages": { "one": "{n} página", "other": "{n} páginas" }
 ```
 
 Don't edit `status.json`. It records which English text each translation came from, and who checked it.
