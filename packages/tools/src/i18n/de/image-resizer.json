@@ -14,7 +14,7 @@
   "widthPx": "Breite (px)",
   "heightPx": "Höhe (px)",
   "format": "Format",
-  "enlarge": "Kleine Bilder vergrößern erlauben",
+  "enlarge": "Vergrößern kleiner Bilder zulassen",
   "save": "Speichern",
   "resize": {
     "one": "Größe von {n} Bild ändern",

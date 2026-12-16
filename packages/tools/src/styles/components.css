@@ -60,6 +60,11 @@ input, select, textarea { max-width: 100%; }
 .segmented button { flex: none; border: 0; background: var(--color-surface); color: var(--color-text); padding: 0 0.8rem; height: var(--control-h-sm); font: inherit; font-size: 0.85rem; cursor: pointer; transition: background-color 0.15s; }
 .segmented button + button { border-left: var(--control-border-w) solid var(--color-control-border); }
 .segmented button.on { background: var(--cat); color: var(--cat-ink); }
+/* On a phone, choices that don't fit go on a second line instead of out of sight. */
+@media (max-width: 560px) {
+  .segmented { flex-wrap: wrap; overflow: hidden; gap: var(--control-border-w); background: var(--color-control-border); }
+  .segmented button, .segmented button + button { flex: 1 0 auto; border-left: 0; }
+}
 /* Modifiers (design system). Prefer these over inline styles in tools. */
 .row.center { align-items: center; }
 .row.start { align-items: flex-start; }
@@ -340,7 +345,7 @@ textarea.inv-addr { min-height: 4.5rem; font-family: inherit; font-size: inherit
 .api-method { width: auto; font-weight: 700; font-family: var(--font-mono); }
 @media (max-width: 560px) { .api-bar { flex-wrap: wrap; } .api-bar .api-url { flex-basis: 100%; order: -1; } }
 .api-tabs { overflow-x: auto; }
-.api-tabs .segmented { flex-wrap: nowrap; white-space: nowrap; }
+.api-tabs .segmented { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
 .api-warn { color: var(--color-warn); margin: 0; }
 .api-status { gap: var(--space-3); }
 .api-code { font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; }

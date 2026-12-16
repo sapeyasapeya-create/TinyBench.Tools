@@ -11,7 +11,7 @@
   "dropFile": "Datei hier ablegen oder <u>auswählen</u>",
   "dropPdf": "PDF hier ablegen oder <u>auswählen</u>",
   "dropReplace": "<b>{name}</b> · {size}. Zum Ersetzen eine andere Datei ablegen",
-  "dropPrivate": "Nichts wird hochgeladen. Es bleibt auf diesem Gerät.",
+  "dropPrivate": "Nichts wird hochgeladen. Deine Daten bleiben auf diesem Gerät.",
   "dropMany": "Loslassen, um die Dateien hinzuzufügen",
   "dropOne": "Loslassen, um die Datei hinzuzufügen",
   "smaller": "{percent} % kleiner",
@@ -40,6 +40,6 @@
   "toolMissing": "Tool nicht gefunden.",
   "toolLoading": "Tool wird geladen …",
   "listen": "Anhören",
-  "networkRequests": "Sendet Anfragen nur an die Adresse, die du eingibst, direkt von deinem Browser. Sonst wird nichts gesendet, auch nicht im Hintergrund, und es gibt keinen Proxy.",
-  "networkNote": "Sendet {what} nur an die Adresse, die du eingibst, direkt von deinem Browser. Sonst wird nichts gesendet, auch nicht im Hintergrund, und es gibt keinen Proxy."
+  "networkRequests": "Sendet Anfragen direkt von deinem Browser an die Adresse, die du eingibst, ohne Proxy. Leitet der Server eine Anfrage weiter, folgt dein Browser der Weiterleitung. Nichts davon geht an TinyBench.",
+  "networkNote": "Sendet {what} direkt von deinem Browser an die Adresse, die du eingibst, ohne Proxy. Leitet der Server eine Anfrage weiter, folgt dein Browser der Weiterleitung. Nichts davon geht an TinyBench."
 }

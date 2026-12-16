@@ -21,7 +21,7 @@
   "feed": "Feed",
   "games": "Jogos em prathamesh.tools",
   "madeBy": "Feito por Prathamesh Shetye",
-  "footer": "{n} ferramentas que funcionam no seu navegador. Nada é enviado, não há nada para instalar, e elas continuam funcionando sem conexão.",
+  "footer": "{n} ferramentas que funcionam no seu navegador. Nada é enviado, não há nada para instalar, e a maioria funciona sem conexão.",
   "language": "Idioma",
   "offer": "Esta página também está disponível em {language}.",
   "offerOpen": "Ler em {language}",
@@ -64,7 +64,7 @@
   "uploadedFromPage": "Enviado por esta página",
   "zeroBytes": "0 bytes",
   "online": "Com conexão",
-  "meterText": "Seus arquivos e textos ficam no seu navegador. Este contador registra cada byte que a página envia enquanto você a usa. <b>Desligue o Wi-Fi e faça o teste:</b> a ferramenta continua funcionando.",
+  "meterText": "Seus arquivos e textos ficam no seu navegador. Este contador mostra o que a página envia enquanto você a usa. <b>Desligue o Wi-Fi e faça o teste:</b> a ferramenta continua funcionando.",
   "meterNot": "O contador não inclui a contagem anônima de visitas descrita na página de <privacy>Privacidade</privacy>.",
   "loadingTool": "Carregando a ferramenta…",
   "markDownload": "Precisa de um único download para funcionar sem conexão",
@@ -78,5 +78,6 @@
   "flowsBlock": "Encadeie ferramentas e use-as em muitos arquivos de uma vez, no seu dispositivo.",
   "soon": "em breve",
   "backupWrong": "Este arquivo não é um backup do TinyBench.Tools.",
-  "backupFull": "Este navegador está sem espaço de armazenamento."
+  "backupFull": "Este navegador está sem espaço de armazenamento.",
+  "meterOnline": "Esta ferramenta envia o que você digita para o servidor que você escolher, e nada para o TinyBench. Este contador mostra o que a página envia enquanto você a usa."
 }

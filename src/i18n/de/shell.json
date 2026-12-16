@@ -21,7 +21,7 @@
   "feed": "Feed",
   "games": "Spiele auf prathamesh.tools",
   "madeBy": "Erstellt von Prathamesh Shetye",
-  "footer": "{n} Tools, die in deinem Browser laufen. Nichts wird hochgeladen, nichts muss installiert werden, und sie funktionieren auch offline weiter.",
+  "footer": "{n} Tools, die in deinem Browser laufen. Nichts wird hochgeladen, nichts muss installiert werden, und die meisten funktionieren auch offline.",
   "language": "Sprache",
   "offer": "Diese Seite gibt es auch auf {language}.",
   "offerOpen": "Auf {language} lesen",
@@ -64,7 +64,7 @@
   "uploadedFromPage": "Von dieser Seite hochgeladen",
   "zeroBytes": "0 Byte",
   "online": "Online",
-  "meterText": "Deine Dateien und Texte bleiben in deinem Browser. Hier wird jedes Byte gezählt, das die Seite sendet, während du sie nutzt. <b>Probier es ohne WLAN:</b> Das Tool funktioniert weiter.",
+  "meterText": "Deine Dateien und Texte bleiben in deinem Browser. Hier wird gezählt, was die Seite sendet, während du sie nutzt. <b>Probier es ohne WLAN:</b> Das Tool funktioniert weiter.",
   "meterNot": "Nicht mitgezählt: die anonyme Besuchszählung, die auf der Seite <privacy>Datenschutz</privacy> beschrieben ist.",
   "loadingTool": "Tool wird geladen …",
   "markDownload": "Muss einmalig etwas herunterladen, um offline zu funktionieren",
@@ -78,5 +78,6 @@
   "flowsBlock": "Verkette Tools und wende sie auf viele Dateien gleichzeitig an, auf deinem Gerät.",
   "soon": "bald",
   "backupWrong": "Diese Datei ist keine Sicherung von TinyBench.Tools.",
-  "backupFull": "Der Speicherplatz dieses Browsers ist voll."
+  "backupFull": "Der Speicherplatz dieses Browsers ist voll.",
+  "meterOnline": "Dieses Tool sendet, was du eingibst, an den Server, den du auswählst, und nichts an TinyBench. Hier wird gezählt, was die Seite sendet, während du sie nutzt."
 }

@@ -1,4 +1,28 @@
 {
+  "ai-model": {
+    "note": "draft:d2b4ec0c",
+    "noteFallback": "draft:1d1c6434",
+    "source": "draft:a4d40a01",
+    "ourCopy": "draft:099c81e6",
+    "checking": "draft:ec37a223",
+    "download": "draft:c2e2cff5",
+    "resume": "draft:345b2146",
+    "progress": "draft:77040493",
+    "downloading": "draft:0c629bb1",
+    "onGpu": "draft:bb26d785",
+    "onCpu": "draft:2f64d673",
+    "readyGpu": "draft:f71f8424",
+    "readyCpu": "draft:f2acf48e",
+    "needsHttps": "draft:69dd11b6",
+    "needsStorage": "draft:9e373b48",
+    "needsWebgpu": "draft:c82185b2",
+    "needsMemory": "draft:7838d6dc",
+    "needs16bit": "draft:05de34ad",
+    "gpuTooSmall": "draft:20b69554",
+    "noSpace": "draft:86b9307d",
+    "stopped": "draft:02e429b5",
+    "notStarted": "draft:a4621a36"
+  },
   "base64": {
     "encode": "checked:fa49e4d4",
     "decode": "checked:08bfe6bb",
@@ -179,7 +203,7 @@
     "veryStrong": "checked:e1f24295",
     "bits": "checked:6b7f4506",
     "length": "checked:4ae21dbb",
-    "avoid": "checked:bdd2fd91",
+    "avoid": "draft:52082cf7",
     "words": "checked:9c3980dc",
     "separator": "checked:acb8cb92",
     "capitalize": "checked:43ed9c8f"
@@ -248,7 +272,7 @@
     "faq.privacy": "checked:bddfafa1",
     "faq.offline": "checked:0c33d343",
     "faq.scripts": "checked:f7c5d210",
-    "faq.network": "checked:0b9aad0f",
+    "faq.network": "draft:ce4ffd17",
     "faq.aiRecordings": "checked:f5fbbd23",
     "faq.aiDocuments": "checked:1a2d6ed1",
     "faq.aiPhotos": "checked:b1db6955",
@@ -286,7 +310,7 @@
     "tools.pdf-to-text.summary": "checked:988d5744",
     "tools.pdf-to-text.description": "checked:6e26556a",
     "tools.pdf-to-text.keywords": "checked:55251a32",
-    "tools.pdf-to-text.howTo": "checked:fb53c611",
+    "tools.pdf-to-text.howTo": "draft:fc482171",
     "tools.pdf-to-text.about": "checked:d777d174",
     "tools.pdf-to-text.faq": "checked:6c7ae9fb",
     "tools.image-compressor.name": "checked:69b55596",
@@ -336,7 +360,7 @@
     "tools.qr-code-generator.description": "checked:0a6acdcd",
     "tools.qr-code-generator.keywords": "checked:b29d43c4",
     "tools.qr-code-generator.howTo": "draft:17ae0841",
-    "tools.qr-code-generator.about": "draft:90e4e759",
+    "tools.qr-code-generator.about": "draft:255f3cbe",
     "tools.qr-code-generator.faq": "checked:7e885dea"
   },
   "ui": {
@@ -375,7 +399,7 @@
     "toolMissing": "checked:8a51b9ab",
     "toolLoading": "checked:51f943e5",
     "listen": "checked:1fdac13c",
-    "networkRequests": "checked:34d3989a",
-    "networkNote": "checked:e4cb5468"
+    "networkRequests": "draft:d6c48f0d",
+    "networkNote": "draft:780849c9"
   }
 }

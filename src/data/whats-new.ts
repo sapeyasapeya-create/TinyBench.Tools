@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-16T05:55:00Z',
+    title: 'TinyBench in German',
+    href: '/de/',
+    text: 'The home page, categories, Settings, Privacy and the first 10 tools are now in German too. Pick the language at the top of any page. AI translated the pages and no person has checked them yet, so each one links to a form for reporting mistakes. The Privacy page is also more exact now, in every language, about the few tools that talk to a server you choose.',
+  },
+  {
     date: '2026-12-16T01:45:00Z',
     title: 'TinyBench in Portuguese',
     href: '/pt-br/',

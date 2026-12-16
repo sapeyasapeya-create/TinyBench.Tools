@@ -40,6 +40,6 @@
   "toolMissing": "No se encontró la herramienta.",
   "toolLoading": "Cargando la herramienta…",
   "listen": "Escuchar",
-  "networkRequests": "Envía solicitudes solo a la dirección que escribes, directamente desde tu navegador. No se envía nada más, nada en segundo plano, y no hay ningún proxy.",
-  "networkNote": "Envía {what} solo a la dirección que escribes, directamente desde tu navegador. No se envía nada más, nada en segundo plano, y no hay ningún proxy."
+  "networkRequests": "Envía solicitudes directamente desde tu navegador a la dirección que escribes, sin ningún proxy. Si ese servidor redirige una solicitud, tu navegador sigue la redirección. Nada de eso llega a TinyBench.",
+  "networkNote": "Envía {what} directamente desde tu navegador a la dirección que escribes, sin ningún proxy. Si ese servidor redirige una solicitud, tu navegador sigue la redirección. Nada de eso llega a TinyBench."
 }

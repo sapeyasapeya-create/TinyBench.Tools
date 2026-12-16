@@ -1,6 +1,6 @@
 export default {
   title: 'TinyBench.Tools: tiny tools that run in your browser',
-  description: '{n} free browser tools for PDFs, images, code and text. Nothing is uploaded, they work offline, and you can self-host the whole site.',
+  description: '{n} free browser tools for PDFs, images, code and text. Nothing is uploaded, most work offline, and you can self-host the whole site.',
   siteDescription: '{n} free tools that run in your browser.',
   /** Each line is one line of the big heading. */
   headline: 'The toolbox \nyou actually \nown.',

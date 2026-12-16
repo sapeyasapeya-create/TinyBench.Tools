@@ -52,7 +52,7 @@
     },
     "network": {
       "q": "Esta ferramenta envia meus dados para algum lugar?",
-      "a": "Só para o endereço que você indicar. As requisições vão direto do seu navegador para o endereço que você digita. Não há proxy, nada é registrado e nada é enviado para outro lugar nem em segundo plano. Só as ferramentas desse tipo usam a rede neste site, pois essa é a função delas."
+      "a": "Só para o endereço que você indicar. As requisições vão direto do seu navegador para lá, sem proxy, e nada disso vai para o TinyBench. Se esse servidor redirecionar uma requisição, seu navegador segue o redirecionamento. Só as ferramentas desse tipo enviam o que você digita neste site, pois essa é a função delas."
     },
     "aiRecordings": {
       "q": "Minhas gravações são enviadas para um serviço de IA?",
@@ -182,7 +182,7 @@
       ],
       "howTo": [
         "Adicione um PDF.",
-        "Leia o texto extraído ou busque nele.",
+        "Leia o texto extraído ou busque nele. Se houver páginas digitalizadas, baixe antes os dados do idioma e inicie o reconhecimento de texto.",
         "Copie o texto ou baixe um arquivo .txt."
       ],
       "about": [
@@ -455,7 +455,7 @@
       "about": [
         "Este gerador cria um QR Code para um link, um texto ou uma rede Wi-Fi. Para o Wi-Fi, digite o nome da rede, escolha o tipo de segurança e digite a senha, se houver. Quem ler o código com o celular poderá se conectar sem digitar nada. Escolha as cores, o tamanho do PNG, de 128 a 2048 pixels, e o nível de correção de erros, e baixe um PNG ou um SVG.",
         "Com mais correção de erros, o código ainda pode ser lido quando uma parte está danificada, suja ou coberta por um logotipo, mas o desenho fica mais denso. Média serve para a maioria dos usos. Escolha Alta para impressos que podem sofrer desgaste. Use SVG para impressão e placas, porque ele fica nítido em qualquer tamanho. Mantenha um bom contraste entre as cores, com a escura sobre um fundo claro, para que qualquer celular consiga ler.",
-        "Os códigos são estáticos: o que você digita fica guardado no próprio desenho. Não há redirecionamento por um servidor de terceiros, então os códigos nunca expiram, não podem ser desativados e ninguém rastreia quem os lê. A senha do seu Wi-Fi e seus links ficam no seu dispositivo enquanto você cria o código. Nada é enviado, como mostra o contador da página."
+        "Os códigos são estáticos: o que você digita fica guardado no próprio desenho. A ferramenta não acrescenta nenhum redirecionamento, então os códigos nunca expiram, não podem ser desativados e o próprio código não registra quem o lê. O site do link ainda pode contar as visitas que recebe. A senha do seu Wi-Fi e seus links ficam no seu dispositivo enquanto você cria o código. Nada é enviado, como mostra o contador da página."
       ],
       "faq": [
         "privacy",

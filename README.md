@@ -35,7 +35,7 @@
 | ✈️ **Works offline** | After one visit most tools work with Wi-Fi off; AI tools and a few others need a one-time download first, and each tool's page says which. Install it like an app. |
 | 🤖 **AI that runs locally** | Background removal, transcription, translation, OCR and more run on your device. Models download only when you ask. |
 | 🙅 **No account, no ads** | Open a tool and use it. Favorites and recent tools stay in your browser. |
-| 🌐 **In Spanish and Portuguese too** | The site and the first 10 tools are [in Spanish](https://tinybench.tools/es/) and [in Brazilian Portuguese](https://tinybench.tools/pt-br/). More tools and languages are coming, and [you can help with translations](docs/translating.md). |
+| 🌐 **In Spanish, Portuguese and German too** | The site and the first 10 tools are [in Spanish](https://tinybench.tools/es/), [in Brazilian Portuguese](https://tinybench.tools/pt-br/) and [in German](https://tinybench.tools/de/). More tools and languages are coming, and [you can help with translations](docs/translating.md). |
 | 🏠 **Self-hostable** | One small Docker image serves the whole site from your own machine. |
 
 <p align="center">
@@ -75,7 +75,7 @@
 
 ## 🏠 Self-host
 
-The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. From version 1.2.0 it includes the Spanish and Brazilian Portuguese pages. It comes in two versions, both for amd64 and arm64 (sizes are the download):
+The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. From version 1.2.0 it includes the Spanish and Brazilian Portuguese pages; German follows in the next release. It comes in two versions, both for amd64 and arm64 (sizes are the download):
 
 | Image | Size | AI models |
 |---|---|---|

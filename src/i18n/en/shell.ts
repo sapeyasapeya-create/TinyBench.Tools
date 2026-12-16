@@ -22,7 +22,7 @@ export default {
   feed: 'Feed',
   games: 'Games on prathamesh.tools',
   madeBy: 'Made by Prathamesh Shetye',
-  footer: '{n} tools that run in your browser. Nothing is uploaded, nothing to install, and they keep working offline.',
+  footer: '{n} tools that run in your browser. Nothing is uploaded, nothing to install, and most work offline.',
 
   language: 'Language',
   /** Shown to someone whose browser prefers this language. {language} is its own name. */
@@ -76,7 +76,9 @@ export default {
   uploadedFromPage: 'Uploaded from this page',
   zeroBytes: '0 bytes',
   online: 'Online',
-  meterText: 'Your files and text stay in your browser. This counts every byte the page sends while you use it. <b>Try it with Wi-Fi off:</b> the tool keeps working.',
+  meterText: 'Your files and text stay in your browser. This counts what the page sends while you use it. <b>Try it with Wi-Fi off:</b> the tool keeps working.',
+  /** Instead of meterText on a tool that talks to a server you choose. */
+  meterOnline: 'This tool sends what you enter to the server you choose, and nothing to TinyBench. This counts what the page sends while you use it.',
   meterNot: 'Not counted: the anonymous visit count described on the <privacy>Privacy</privacy> page.',
   loadingTool: 'Loading tool…',
 

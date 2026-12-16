@@ -52,7 +52,7 @@
     },
     "network": {
       "q": "¿Esta herramienta envía mis datos a algún sitio?",
-      "a": "Solo a donde tú le indiques. Las solicitudes van directamente de tu navegador a la dirección que escribes. No hay ningún proxy, no se registra nada y no se envía nada a otro lugar ni en segundo plano. Es el único tipo de herramienta de este sitio que usa la red, porque ese es su trabajo."
+      "a": "Solo a donde tú le indiques. Las solicitudes van directamente de tu navegador a la dirección que escribes, sin ningún proxy, y nada de eso llega a TinyBench. Si ese servidor redirige una solicitud, tu navegador sigue la redirección. Es el único tipo de herramienta de este sitio que envía lo que escribes, porque ese es su trabajo."
     },
     "aiRecordings": {
       "q": "¿Se suben mis grabaciones a un servicio de IA?",
@@ -183,7 +183,7 @@
       ],
       "howTo": [
         "Añade un PDF.",
-        "Lee el texto extraído o busca en él.",
+        "Lee el texto extraído o busca en él. Si hay páginas escaneadas, descarga antes los datos del idioma e inicia el reconocimiento de texto.",
         "Cópialo o descarga un archivo .txt."
       ],
       "about": [
@@ -457,7 +457,7 @@
       "about": [
         "Este generador crea un código QR para un enlace, un texto o una red wifi. Para el wifi, escribe el nombre de la red, elige el tipo de seguridad e introduce la contraseña, si la hay. Los teléfonos que escaneen el código podrán conectarse sin que tengas que escribir nada. Elige los colores, el tamaño del PNG de 128 a 2048 píxeles y el nivel de corrección de errores, y descarga un PNG o un SVG.",
         "Con más corrección de errores, el código se sigue leyendo aunque una parte esté dañada, sucia o tapada por un logotipo, a cambio de un dibujo más denso. Media sirve para casi todo. Elige Alta para impresos que se puedan rozar. Usa SVG para imprimir y para carteles, porque se ve nítido a cualquier tamaño. Deja un buen contraste entre los colores, con el oscuro sobre un fondo claro, para que cualquier teléfono pueda leerlo.",
-        "Los códigos son estáticos: lo que escribes queda guardado en el propio dibujo. No hay redirecciones a través de servidores de terceros, así que los códigos nunca caducan, no se pueden desactivar y nadie hace un seguimiento de quién los escanea. La contraseña de tu wifi y tus enlaces se quedan en tu dispositivo mientras creas el código. No se sube nada, como muestra el contador de la página."
+        "Los códigos son estáticos: lo que escribes queda guardado en el propio dibujo. La herramienta no añade ninguna redirección, así que los códigos nunca caducan, no se pueden desactivar y el propio código no registra quién lo escanea. El sitio web al que enlaces sí puede contar sus visitas. La contraseña de tu wifi y tus enlaces se quedan en tu dispositivo mientras creas el código. No se sube nada, como muestra el contador de la página."
       ],
       "faq": [
         "privacy",

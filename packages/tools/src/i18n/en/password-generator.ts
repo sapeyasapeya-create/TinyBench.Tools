@@ -9,7 +9,7 @@ export default {
   veryStrong: 'Very strong',
   bits: '· about {bits} bits of entropy',
   length: 'Length: {length}',
-  avoid: 'Avoid look-alikes (Il1O0)',
+  avoid: 'Avoid look-alikes (Il1O0o)',
   words: 'Words: {count}',
   separator: 'Separator',
   capitalize: 'Capitalize',

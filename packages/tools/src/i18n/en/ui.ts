@@ -43,7 +43,7 @@ export default {
   toolMissing: 'Tool not found.',
   toolLoading: 'Loading tool…',
   listen: 'Listen',
-  networkRequests: 'Sends requests only to the address you enter, straight from your browser. Nothing else is sent, nothing in the background, and there is no proxy.',
+  networkRequests: 'Sends requests straight from your browser to the address you enter, with no proxy. If that server redirects a request, your browser follows it. None of it goes to TinyBench.',
   /** {what} comes from the tool, like "your message". */
-  networkNote: 'Sends {what} only to the address you enter, straight from your browser. Nothing else is sent, nothing in the background, and there is no proxy.',
+  networkNote: 'Sends {what} straight from your browser to the address you enter, with no proxy. If that server redirects a request, your browser follows it. None of it goes to TinyBench.',
 } as const;

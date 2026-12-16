@@ -45,7 +45,7 @@ const onDeviceAi = (things) => ({
 /** @type {Faq} */
 const networkFaq = {
   q: 'Does this tool send my data anywhere?',
-  a: 'Only where you point it. Requests go straight from your browser to the address you enter. There is no proxy, nothing is logged, and nothing is sent anywhere else or in the background. This is the one kind of tool on this site that uses the network, because that is its job.',
+  a: 'Only where you point it. Requests go straight from your browser to the address you enter, with no proxy, and none of it goes to TinyBench. If that server redirects a request, your browser follows it. This is the one kind of tool on this site that sends what you enter, because that is its job.',
 };
 
 const aiFaqs = { recordings: onDeviceAi('recordings'), documents: onDeviceAi('documents'), photos: onDeviceAi('photos'), images: onDeviceAi('images') };
@@ -434,7 +434,7 @@ export const tools = [
     about: [
       'QR Code Generator makes a QR code for a link, any text, or a Wi-Fi network. For Wi-Fi, enter the network name, security type and password, if there is one, and phones that scan the code can join without typing. Pick the colors, the PNG size from 128 to 2048 pixels, and the error correction level, then download a PNG or an SVG.',
       'Higher error correction lets a code still scan when part of it is damaged, dirty or covered by a logo, at the cost of a denser pattern. Medium suits most uses; choose High for print that might get scuffed. Use SVG for print and signs, since it stays sharp at any size. Keep strong contrast between the colors, with the dark color on a light background, so every phone can read it.',
-      'The codes are static: what you type is stored in the pattern itself. There is no redirect through someone else’s server, so they never expire, cannot be switched off, and nobody tracks who scans them. Your Wi-Fi password and links stay on your device while you make the code; nothing is uploaded, as the counter on the page shows.',
+      'The codes are static: what you type is stored in the pattern itself. The tool adds no redirect, so the codes never expire, cannot be switched off, and the code itself does not record who scans it. A website you link to can still count its visits. Your Wi-Fi password and links stay on your device while you make the code; nothing is uploaded, as the counter on the page shows.',
     ],
     faq: [
       privacyFaq,
@@ -1277,7 +1277,7 @@ export const tools = [
     summary: 'Pull the text out of a PDF, page by page.',
     description: 'Extract the text layer of a PDF as plain text, with page markers, ready to copy or download. Works on PDFs with selectable text.',
     keywords: ['pdf to text', 'extract text', 'copy text', 'pdf', 'txt', 'convert'],
-    howTo: ['Add a PDF.', 'Read or search the extracted text.', 'Copy it or download a .txt file.'],
+    howTo: ['Add a PDF.', 'Read or search the extracted text. For scanned pages, download the language data and start text recognition first.', 'Copy it or download a .txt file.'],
     about: [
       'PDF to Text pulls the text out of a PDF, page by page, with page markers, so you can read it, search it, copy it or save it as a .txt file. It is handy for quoting a report, reusing the words from a brochure or feeding a document to another tool.',
       'Most PDFs made on a computer have a text layer, and the tool reads it directly. Scanned PDFs are pictures of pages, with no text layer. When some pages have no text, the tool offers to read them with text recognition (OCR), on your device. Pick the language of the document, and the recognition data for it downloads once, the first time; it is between about 0.4 and 8 MB, depending on which of the 35 languages you pick. After that, scanned pages work offline too.',

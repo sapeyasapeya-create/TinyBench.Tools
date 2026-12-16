@@ -57,7 +57,7 @@ const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` :
             </div>
             <div>
               <h2 class="tb-eyebrow">{t('privacy')}</h2>
-              <UploadMeter />
+              <UploadMeter online={tier(tool) === 'online'} />
             </div>
             <div>
               <h2 class="tb-eyebrow">{t('offline')}</h2>

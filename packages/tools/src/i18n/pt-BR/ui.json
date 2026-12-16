@@ -40,6 +40,6 @@
   "toolMissing": "Ferramenta não encontrada.",
   "toolLoading": "Carregando a ferramenta…",
   "listen": "Ouvir",
-  "networkRequests": "Envia requisições só para o endereço que você digita, direto do seu navegador. Nada mais é enviado, nada em segundo plano, e não há proxy.",
-  "networkNote": "Envia {what} só para o endereço que você digita, direto do seu navegador. Nada mais é enviado, nada em segundo plano, e não há proxy."
+  "networkRequests": "Envia requisições direto do seu navegador para o endereço que você digita, sem proxy. Se esse servidor redirecionar uma requisição, seu navegador segue o redirecionamento. Nada disso vai para o TinyBench.",
+  "networkNote": "Envia {what} direto do seu navegador para o endereço que você digita, sem proxy. Se esse servidor redirecionar uma requisição, seu navegador segue o redirecionamento. Nada disso vai para o TinyBench."
 }

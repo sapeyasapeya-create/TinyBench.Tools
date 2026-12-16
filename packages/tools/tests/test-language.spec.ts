@@ -102,7 +102,7 @@ test('json-formatter', async ({ page }) => {
 
 test('password-generator', async ({ page }) => {
   await openInTestLanguage(page, 'password-generator');
-  for (const length of ['6', '10', '14', '60']) { await page.locator('input[type=range]').fill(length); await clean(page, 'a–z', 'A–Z', 'Il1O0'); }
+  for (const length of ['6', '10', '14', '60']) { await page.locator('input[type=range]').fill(length); await clean(page, 'a–z', 'A–Z', 'Il1O0o'); }
   await page.getByRole('radio').nth(1).click();
   await clean(page);
 });

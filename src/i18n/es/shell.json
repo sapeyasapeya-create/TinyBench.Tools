@@ -21,7 +21,7 @@
   "feed": "Feed",
   "games": "Juegos en prathamesh.tools",
   "madeBy": "Hecho por Prathamesh Shetye",
-  "footer": "{n} herramientas que funcionan en tu navegador. No se sube nada, no hay nada que instalar y siguen funcionando sin conexión.",
+  "footer": "{n} herramientas que funcionan en tu navegador. No se sube nada, no hay nada que instalar y la mayoría funciona sin conexión.",
   "language": "Idioma",
   "offer": "Esta página también está en {language}.",
   "offerOpen": "Leer en {language}",
@@ -64,7 +64,7 @@
   "uploadedFromPage": "Subido desde esta página",
   "zeroBytes": "0 bytes",
   "online": "Con conexión",
-  "meterText": "Tus archivos y tu texto se quedan en tu navegador. Aquí se cuenta cada byte que la página envía mientras la usas. <b>Pruébalo sin wifi:</b> la herramienta sigue funcionando.",
+  "meterText": "Tus archivos y tu texto se quedan en tu navegador. Aquí se cuenta lo que la página envía mientras la usas. <b>Pruébalo sin wifi:</b> la herramienta sigue funcionando.",
   "meterNot": "El contador no incluye el recuento anónimo de visitas que se describe en la página de <privacy>Privacidad</privacy>.",
   "loadingTool": "Cargando la herramienta…",
   "markDownload": "Necesita una única descarga para funcionar sin conexión",
@@ -78,5 +78,6 @@
   "flowsBlock": "Encadena herramientas y úsalas con muchos archivos a la vez, en tu dispositivo.",
   "soon": "pronto",
   "backupWrong": "Este archivo no es una copia de seguridad de TinyBench.Tools.",
-  "backupFull": "Este navegador se ha quedado sin espacio."
+  "backupFull": "Este navegador se ha quedado sin espacio.",
+  "meterOnline": "Esta herramienta envía lo que escribes al servidor que tú eliges, y nada a TinyBench. Aquí se cuenta lo que la página envía mientras la usas."
 }
