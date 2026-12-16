@@ -16,7 +16,7 @@
   "visitsSelfHosted": "Esta cópia em servidor próprio não tem nenhum contador de visitas.",
   "hosting": "Hospedagem",
   "hostingText": "Sem cookies e sem anúncios. O site é formado por arquivos estáticos hospedados no GitHub Pages. Segundo a declaração de privacidade do GitHub, ele pode registrar dados comuns das requisições, como endereços IP, por motivos de segurança.",
-  "hostingSelfHosted": "Sem cookies e sem anúncios. Esta cópia do TinyBench está em um servidor próprio: quem a mantém serve os arquivos estáticos do seu servidor.",
+  "hostingSelfHosted": "Sem cookies e sem anúncios. Quem mantém esta cópia do TinyBench usa o próprio servidor para disponibilizar os arquivos estáticos.",
   "analytics": "Estatísticas",
   "analyticsText": "Para saber quais ferramentas são usadas, o site usa o <cloudflare>Cloudflare Web Analytics</cloudflare>. Ele conta as visitas às páginas e registra coisas como o endereço da página, o site de origem, o tipo de navegador e o país. Não cria cookies, não usa o armazenamento local e não monta um perfil seu. Ele nunca vê nada do que você digita, cola ou abre em uma ferramenta: isso fica no seu dispositivo. Bloqueadores de conteúdo que bloqueiam estatísticas não afetam o funcionamento das ferramentas.",
   "analyticsSelfHosted": "Nenhuma. A versão para o seu próprio servidor não tem contador de visitas e não faz requisições a outros sites por conta própria.",
@@ -24,10 +24,10 @@
   "keptChoices": "Sua escolha de modo claro ou escuro, os favoritos e as ferramentas usadas recentemente.",
   "keptChoicesLanguage": "Seu idioma, sua escolha de modo claro ou escuro, os favoritos e as ferramentas usadas recentemente.",
   "keptWork": "Algumas ferramentas guardam seu trabalho para que ele esteja lá na próxima vez, por exemplo, um rascunho em Markdown, os dados de uma fatura ou requisições de API.",
-  "keptFile": "Um arquivo que você solta na página inicial, por 10 minutos, para que ele abra na ferramenta que você escolher. Depois disso, ele é excluído.",
+  "keptFile": "Uma cópia do arquivo que você solta na página inicial, por 10 minutos, para que ele abra na ferramenta que você escolher. Depois disso, ela é apagada: na hora, se a página inicial estiver aberta, ou na próxima vez que você abrir uma página deste site.",
   "keptModels": "Os modelos de IA que você decide baixar para as ferramentas de IA, para que rodem no seu dispositivo e funcionem sem conexão.",
   "keptSite": "O próprio site, guardado em cache para funcionar sem conexão.",
   "manage": "Nada disso é sincronizado nem enviado para lugar nenhum. Veja e gerencie tudo em <settings>Configurações</settings> ou apague tudo aqui:",
   "erase": "Apagar os dados locais",
-  "erased": "Apagado."
+  "erased": "Dados apagados."
 }

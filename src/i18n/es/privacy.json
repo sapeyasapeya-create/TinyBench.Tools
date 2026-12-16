@@ -24,7 +24,7 @@
   "keptChoices": "Tu modo claro u oscuro, los favoritos y las herramientas usadas hace poco.",
   "keptChoicesLanguage": "Tu idioma, tu modo claro u oscuro, los favoritos y las herramientas usadas hace poco.",
   "keptWork": "Algunas herramientas guardan tu trabajo para que siga ahí la próxima vez, por ejemplo un borrador de Markdown, los datos de una factura o solicitudes de API.",
-  "keptFile": "Un archivo que sueltas en la página de inicio, durante 10 minutos, para que se abra en la herramienta que elijas. Después se elimina.",
+  "keptFile": "Una copia del archivo que sueltas en la página de inicio, durante 10 minutos, para que se abra en la herramienta que elijas. Después se borra: en el momento, si la página de inicio está abierta, o la próxima vez que abras una página de este sitio.",
   "keptModels": "Los modelos de IA que decides descargar para las herramientas de IA, para que funcionen en tu dispositivo y sin conexión.",
   "keptSite": "El propio sitio, guardado en caché para que funcione sin conexión.",
   "manage": "Nada de esto se sincroniza ni se envía a ninguna parte. Puedes verlo y gestionarlo en <settings>Ajustes</settings>, o borrarlo todo aquí:",

@@ -35,7 +35,7 @@
 | ✈️ **Works offline** | After one visit most tools work with Wi-Fi off; AI tools and a few others need a one-time download first, and each tool's page says which. Install it like an app. |
 | 🤖 **AI that runs locally** | Background removal, transcription, translation, OCR and more run on your device. Models download only when you ask. |
 | 🙅 **No account, no ads** | Open a tool and use it. Favorites and recent tools stay in your browser. |
-| 🌐 **In Spanish too** | The site and the first 10 tools are [in Spanish](https://tinybench.tools/es/). More tools and languages are coming, and [you can help with translations](docs/translating.md). |
+| 🌐 **In Spanish and Portuguese too** | The site and the first 10 tools are [in Spanish](https://tinybench.tools/es/) and [in Brazilian Portuguese](https://tinybench.tools/pt-br/). More tools and languages are coming, and [you can help with translations](docs/translating.md). |
 | 🏠 **Self-hostable** | One small Docker image serves the whole site from your own machine. |
 
 <p align="center">

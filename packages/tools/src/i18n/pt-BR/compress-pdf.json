@@ -6,7 +6,7 @@
   "strong": "Forte",
   "strongNote": "Imagens de 110 DPI. O arquivo fica menor e o texto ainda é legível na tela.",
   "extreme": "Extremo",
-  "extremeNote": "Imagens de 72 DPI. O menor arquivo possível, mas o texto pode ficar borrado.",
+  "extremeNote": "Imagens de 72 DPI. É o nível que mais reduz o arquivo, mas o texto pode ficar borrado.",
   "grayscale": "Converter para tons de cinza (ainda menor)",
   "imageNote": "Observação: nos níveis que usam imagens, o texto deixa de ser selecionável, e os links e campos de formulário são removidos.",
   "compress": "Comprimir PDF",

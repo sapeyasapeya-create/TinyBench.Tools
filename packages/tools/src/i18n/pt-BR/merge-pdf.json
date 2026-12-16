@@ -2,7 +2,7 @@
   "drop": "Solte arquivos PDF aqui ou <u>escolha</u>. Adicione quantos quiser.",
   "merge": "Juntar PDF",
   "merging": "Juntando…",
-  "fileName": "juntado.pdf",
+  "fileName": "pdf-unido.pdf",
   "again": "Baixar de novo ({size})",
   "unreadable": "Remova os arquivos que não podem ser lidos para continuar."
 }

@@ -64,7 +64,7 @@
   "uploadedFromPage": "Enviado por esta página",
   "zeroBytes": "0 bytes",
   "online": "Com conexão",
-  "meterText": "Seus arquivos e textos ficam no seu navegador. Aqui é contado cada byte que a página envia enquanto você a usa. <b>Experimente sem Wi-Fi:</b> a ferramenta continua funcionando.",
+  "meterText": "Seus arquivos e textos ficam no seu navegador. Este contador registra cada byte que a página envia enquanto você a usa. <b>Desligue o Wi-Fi e faça o teste:</b> a ferramenta continua funcionando.",
   "meterNot": "O contador não inclui a contagem anônima de visitas descrita na página de <privacy>Privacidade</privacy>.",
   "loadingTool": "Carregando a ferramenta…",
   "markDownload": "Precisa de um único download para funcionar sem conexão",

@@ -6,7 +6,7 @@
 export const LANGUAGES = [
   { code: 'en', name: 'English', live: true },
   { code: 'es', name: 'Español', live: true },
-  { code: 'pt-BR', name: 'Português (Brasil)', live: false },
+  { code: 'pt-BR', name: 'Português (Brasil)', live: true },
   { code: 'fr', name: 'Français', live: false },
   { code: 'de', name: 'Deutsch', live: false },
   { code: 'hi', name: 'हिन्दी', live: false },

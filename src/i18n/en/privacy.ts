@@ -30,7 +30,7 @@ export default {
   /** Instead of keptChoices when the site has more than one language. */
   keptChoicesLanguage: 'Your language, your light or dark choice, favorites and recently used tools.',
   keptWork: 'A few tools keep your work so it\'s there next time, for example a Markdown draft, invoice details or API requests.',
-  keptFile: 'A file you drop on the home page, for 10 minutes, so it opens in the tool you pick. It\'s deleted after that.',
+  keptFile: 'A copy of a file you drop on the home page, for 10 minutes, so it opens in the tool you pick. After that it\'s deleted: right away if the home page is open, or the next time you open a page on this site.',
   keptModels: 'AI models you choose to download for the AI tools, so they run on your device and work offline.',
   keptSite: 'The site itself, cached so it works offline.',
   manage: 'None of it is synced or sent anywhere. See and manage it in <settings>Settings</settings>, or erase it all here:',

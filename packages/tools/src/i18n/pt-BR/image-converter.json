@@ -3,7 +3,7 @@
   "background": "Fundo (para áreas transparentes)",
   "nextFiles": "As configurações valem para os próximos arquivos que você adicionar.",
   "converting": "Convertendo…",
-  "drop": "Solte imagens para converter para {format} ou <u>escolha</u>",
+  "drop": "Solte as imagens aqui ou <u>escolha</u> os arquivos para converter em {format}",
   "unreadable": "Este navegador não consegue ler esse formato de imagem.",
   "elsewhereOne": "{name} é uma foto HEIC de celular ou RAW de câmera, que este navegador não consegue abrir. O HEIC & RAW Converter consegue.",
   "elsewhereMany": {

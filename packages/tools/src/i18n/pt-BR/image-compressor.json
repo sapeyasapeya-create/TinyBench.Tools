@@ -1,6 +1,6 @@
 {
   "drop": "Solte imagens JPEG, PNG ou WebP aqui ou <u>escolha</u>. Elas ficam no seu dispositivo.",
-  "maxSize": "Largura/altura máxima (0 = original)",
+  "maxSize": "Máximo do lado maior, em pixels (0 = manter)",
   "pngTip": "Dica: PNG não perde qualidade, então o ajuste de qualidade não muda os arquivos PNG. Escolha WebP ou JPEG para economizar bastante espaço.",
   "file": "Arquivo",
   "before": "Antes",
