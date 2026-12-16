@@ -4,8 +4,8 @@ import { t } from '../../design-system/components/text';
 import { html } from '../lib/text';
 import { ANALYTICS } from '../lib/build';
 
-interface Props { /** The tool talks to a server the visitor chooses. */ online?: boolean }
-const { online = false } = Astro.props;
+interface Props { /** The tool talks to a server the visitor chooses. */ online?: boolean; /** The tool can use the visitor's own AI provider. */ provider?: boolean }
+const { online = false, provider = false } = Astro.props;
 ---
 <div class="tb-meter" data-tb-meter>
   <div class="tb-stat">
@@ -13,6 +13,6 @@ const { online = false } = Astro.props;
     <b data-tb-sent aria-live="polite">{t('zeroBytes')}</b>
     <span class="tb-meter-net"><span class="tb-meter-dot" aria-hidden="true"></span><span data-tb-online>{t('online')}</span></span>
   </div>
-  <p set:html={html(t, online ? 'meterOnline' : 'meterText')} />
+  <p set:html={html(t, online ? 'meterOnline' : provider ? 'meterProvider' : 'meterText')} />
   {ANALYTICS && <p class="tb-meter-small" set:html={html(t, 'meterNot', { links: { privacy: '/privacy/#analytics' } })} />}
 </div>

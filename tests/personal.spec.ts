@@ -91,6 +91,29 @@ test('settings: erase all asks once, then clears everything', async ({ page }) =
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['unrelated']);
 });
 
+for (const [path, buttons] of [['/settings/', ['Erase all data', 'Yes, erase it all']], ['/privacy/', ['Erase local data']]] as const) {
+  test(`${path} erase also deletes AI Chat conversations, keys and the AI provider choice`, async ({ page }) => {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    const chats = () => page.evaluate(() => new Promise<number>((res, rej) => {
+      const r = indexedDB.open('pa-ai-chat', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('conversations', { keyPath: 'id' });
+      r.onerror = () => rej(r.error);
+      r.onsuccess = () => { const q = r.result.transaction('conversations').objectStore('conversations').count(); q.onsuccess = () => { r.result.close(); res(q.result); }; };
+    }));
+    expect(await chats()).toBe(0);
+    await page.evaluate(() => new Promise<void>((res) => {
+      const r = indexedDB.open('pa-ai-chat', 1);
+      r.onsuccess = () => { const t = r.result.transaction('conversations', 'readwrite'); t.objectStore('conversations').put({ id: 'a' }); t.oncomplete = () => { r.result.close(); res(); }; };
+    }));
+    await page.evaluate(() => { sessionStorage.setItem('pa:ai:key:x', 'secret'); localStorage.setItem('tb:llm:choice', '{"engine":"provider"}'); });
+    expect(await chats()).toBe(1);
+    for (const name of buttons) await page.getByRole('button', { name }).click();
+    await expect(page.locator('#erased:visible, .tb-set-msg')).toContainText(/erased/i);
+    expect(await chats()).toBe(0);
+    expect(await page.evaluate(() => [sessionStorage.length, localStorage.getItem('tb:llm:choice')])).toEqual([0, null]);
+  });
+}
+
 test('the invoice generator links to Settings', async ({ page }) => {
   await openTool(page, 'invoice-generator');
   await expect(page.locator('.tool-root a', { hasText: 'Settings' })).toHaveAttribute('href', '/settings/');

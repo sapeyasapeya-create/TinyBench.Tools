@@ -66,6 +66,7 @@
   "online": "En ligne",
   "meterText": "Vos fichiers et vos textes restent dans votre navigateur. Ce compteur mesure ce que la page envoie pendant que vous l’utilisez. <b>Essayez sans Wi-Fi :</b> l’outil continue de fonctionner.",
   "meterOnline": "Cet outil envoie ce que vous saisissez au serveur que vous choisissez, et rien à TinyBench. Ce compteur mesure ce que la page envoie pendant que vous l’utilisez.",
+  "meterProvider": "Avec l’IA sur cet appareil, vos fichiers et vos textes restent dans votre navigateur. Si vous choisissez votre propre fournisseur d’IA, le texte dont il a besoin lui est envoyé directement. Ce compteur mesure ce que la page envoie pendant que vous l’utilisez.",
   "meterNot": "Non compté : le comptage anonyme des visites, décrit sur la page <privacy>Confidentialité</privacy>.",
   "loadingTool": "Chargement de l’outil…",
   "markDownload": "Demande un téléchargement unique pour fonctionner hors connexion",

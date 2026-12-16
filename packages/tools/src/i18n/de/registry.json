@@ -155,7 +155,7 @@
       ],
       "about": [
         "Mit diesem Tool kannst du ein PDF verkleinern, damit es die zulässige Größe für E-Mail-Anhänge oder Uploads nicht überschreitet. Wähle eine von vier Stufen und vergleiche vor dem Herunterladen die Dateigrößen. Ist das Ergebnis nicht kleiner, weist dich das Tool darauf hin. Du kannst das Original behalten.",
-        "„Verlustfrei“ schreibt die Struktur der Datei neu und behält alles: Text bleibt markierbar, Links und Formularfelder funktionieren weiter. Meist spart das nur wenig. „Ausgewogen“, „Stark“ und „Extrem“ machen aus jeder Seite ein Bild mit 150, 110 oder 72 DPI. Das verkleinert Scans und PDFs mit vielen Fotos am stärksten, aber Text lässt sich nicht mehr markieren, und Links und Formularfelder werden entfernt. Du kannst die Seiten auch in Graustufen umwandeln, dann wird die Datei noch kleiner.",
+        "„Verlustfrei“ schreibt die Struktur der Datei neu, ohne Seiten in Bilder umzuwandeln: Text bleibt markierbar, Links und Formularfelder funktionieren weiter. Eine digitale Signatur ist danach nicht mehr gültig. Meist spart das nur wenig. „Ausgewogen“, „Stark“ und „Extrem“ machen aus jeder Seite ein Bild mit 150, 110 oder 72 DPI. Das verkleinert Scans und PDFs mit vielen Fotos am stärksten, aber Text lässt sich nicht mehr markieren, und Links und Formularfelder werden entfernt. Du kannst die Seiten auch in Graustufen umwandeln, dann wird die Datei noch kleiner.",
         "Viele Websites zum Komprimieren laden dein PDF auf ihren Server hoch und schicken das Ergebnis zurück. Dieses Tool erledigt alles in deinem Browser. Die Datei verlässt also nie dein Gerät, und der Zähler auf der Seite zeigt 0 hochgeladene Bytes. Das ist wichtig bei Dokumenten wie Gehaltsabrechnungen, Verträgen und Ausweiskopien."
       ],
       "faq": [
@@ -199,7 +199,7 @@
       "about": [
         "Dieses Tool holt den Text Seite für Seite aus einem PDF, mit Seitenmarkierungen. So kannst du ihn lesen, durchsuchen, kopieren oder als .txt-Datei speichern. Das ist praktisch, wenn du aus einem Bericht zitieren, den Text einer Broschüre wiederverwenden oder ein Dokument an ein anderes Tool weitergeben willst.",
         "Die meisten am Computer erstellten PDFs haben eine Textebene, die das Tool direkt ausliest. Bei Seiten ohne Textebene, etwa Scans, kannst du die Texterkennung (OCR) auf deinem Gerät nutzen. Wähle die Sprache des Dokuments und lade die Sprachdaten beim ersten Mal herunter. Je nach Sprache sind das etwa 0,4 bis 8 MB. Du hast 35 Sprachen zur Auswahl. Starte dann die Texterkennung. Danach geht das auch offline.",
-        "Alles passiert in deinem Browser. Dein PDF wird nie hochgeladen. Deshalb eignet sich das Tool auch für private Dokumente wie Kontoauszüge und Briefe, und der Zähler auf der Seite zeigt 0 gesendete Bytes. Das Layout wird einfach gehalten: Du bekommst reinen Text in Lesereihenfolge, ohne Schriften, Spalten oder Tabellen."
+        "Alles passiert in deinem Browser. Dein PDF wird nie hochgeladen. Deshalb eignet sich das Tool auch für private Dokumente wie Kontoauszüge und Briefe, und der Zähler auf der Seite zeigt 0 gesendete Bytes. Das Layout wird einfach gehalten: Du bekommst reinen Text ohne Schriften, Spalten oder Tabellen. Auf Seiten mit mehreren Spalten kann die Reihenfolge des Textes abweichen."
       ],
       "faq": [
         "privacy",

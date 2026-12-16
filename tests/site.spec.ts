@@ -75,6 +75,13 @@ test('privacy: lists every tool that uses the network (#16)', async ({ page }) =
   await page.goto('/privacy/');
   for (const slug of flagged) await expect(page.locator(`[data-testid="network-tools"] a[href="/tools/${slug}/"]`)).toHaveCount(1);
   await expect(page.locator('[data-testid="network-tools"]')).toContainText('model-hosting site');
+  // Tools that can use the visitor's own AI provider say so here and next to their upload counter.
+  const withProvider = readdirSync(impl).filter((f) => readFileSync(new URL(f, impl), 'utf8').includes('components/LlmEngine')).map((f) => f.replace(/\.tsx$/, '')).sort();
+  expect(tools.filter((t) => t.provider).map((t) => t.slug).sort()).toEqual(withProvider);
+  for (const slug of withProvider) {
+    await expect(page.locator(`[data-testid="network-tools"] a[href="/tools/${slug}/"]`)).toHaveCount(1);
+    expect(await (await page.request.get(`/tools/${slug}/`)).text()).toContain('If you choose your own AI provider');
+  }
 });
 
 test('offline marks: the registry matches the code, and the pages show them (#21)', async ({ page }) => {

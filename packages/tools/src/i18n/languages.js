@@ -7,7 +7,7 @@ export const LANGUAGES = [
   { code: 'en', name: 'English', live: true },
   { code: 'es', name: 'Español', live: true },
   { code: 'pt-BR', name: 'Português (Brasil)', live: true },
-  { code: 'fr', name: 'Français', live: false },
+  { code: 'fr', name: 'Français', live: true },
   { code: 'de', name: 'Deutsch', live: true },
   { code: 'hi', name: 'हिन्दी', live: false },
   { code: 'zh-Hans', name: '简体中文', live: false },

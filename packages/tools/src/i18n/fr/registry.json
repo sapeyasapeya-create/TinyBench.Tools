@@ -105,7 +105,10 @@
         "regrouper pdf",
         "mettre plusieurs pdf en un seul",
         "ajouter pages pdf",
-        "pdf merge"
+        "pdf merge",
+        "assembler des pdf",
+        "fusionner deux pdf",
+        "concaténer pdf"
       ],
       "howTo": [
         "Ajoutez au moins deux fichiers PDF.",
@@ -114,7 +117,7 @@
       ],
       "about": [
         "Cet outil réunit deux fichiers PDF ou plus en un seul document, dans l’ordre que vous choisissez. Ajoutez autant de fichiers que vous voulez, faites-les glisser à leur place ou utilisez les flèches, puis cliquez sur « Fusionner des PDF ». Les pages sont copiées telles quelles : le texte reste sélectionnable, et rien n’est recompressé ni rendu flou.",
-        "La plupart des sites gratuits de fusion de PDF vous demandent d’abord d’envoyer vos fichiers sur leur serveur. C’est accorder beaucoup de confiance pour un contrat, un relevé bancaire ou un formulaire médical. Ici, la fusion se fait dans votre navigateur, sur votre propre appareil. Les fichiers ne sont jamais envoyés, et vous pouvez le vérifier vous-même : le compteur de cette page affiche 0 octet envoyé pendant que vous l’utilisez.",
+        "La plupart des sites gratuits de fusion de PDF vous demandent d’abord d’envoyer vos fichiers sur leur serveur. Il faut vraiment faire confiance à ces sites pour leur envoyer un contrat, un relevé bancaire ou un formulaire médical. Ici, la fusion se fait dans votre navigateur, sur votre propre appareil. Les fichiers ne sont jamais envoyés, et vous pouvez le vérifier vous-même : le compteur de cette page affiche 0 octet envoyé pendant que vous l’utilisez.",
         "Le nombre de pages de chaque fichier s’affiche dès que vous l’ajoutez, pour que vous voyiez ce que vous allez réunir. Un fichier illisible est signalé, et vous pouvez le retirer avant la fusion. Pour les PDF protégés, retirez d’abord le mot de passe avec Unlock PDF. Les signets des fichiers d’origine ne sont pas repris dans le nouveau fichier."
       ],
       "faq": [
@@ -149,7 +152,10 @@
         "compression pdf",
         "pdf trop lourd",
         "compresser pdf gratuit",
-        "optimiser pdf"
+        "optimiser pdf",
+        "réduire poids pdf",
+        "diminuer le poids d'un pdf",
+        "alléger un pdf"
       ],
       "howTo": [
         "Ajoutez un PDF.",
@@ -158,7 +164,7 @@
       ],
       "about": [
         "Cet outil réduit la taille d’un PDF pour qu’il respecte la limite d’un e-mail ou d’un formulaire en ligne. Choisissez l’un des quatre niveaux et comparez la nouvelle taille à celle de l’original avant de télécharger. Si le résultat n’est pas plus léger, l’outil vous le dit, et vous pouvez garder l’original.",
-        "« Sans perte » réécrit la structure du fichier et conserve tout : le texte reste sélectionnable, les liens et les champs de formulaire continuent de fonctionner. Le gain est généralement faible. « Équilibrée », « Forte » et « Extrême » transforment chaque page en une image à 150, 110 ou 72 PPP. C’est ce qui réduit le plus les scans et les PDF remplis de photos, mais le texte n’est plus sélectionnable, et les liens et les champs de formulaire sont supprimés. Vous pouvez aussi convertir les pages en niveaux de gris pour obtenir un fichier encore plus léger.",
+        "« Sans perte » réécrit la structure du fichier sans convertir les pages en images : le texte reste sélectionnable, les liens et les champs de formulaire continuent de fonctionner. Une signature numérique ne sera plus valide. Le gain est généralement faible. « Équilibrée », « Forte » et « Extrême » transforment chaque page en une image à 150, 110 ou 72 PPP. C’est ce qui réduit le plus les scans et les PDF remplis de photos, mais le texte n’est plus sélectionnable, et les liens et les champs de formulaire sont supprimés. Vous pouvez aussi convertir les pages en niveaux de gris pour obtenir un fichier encore plus léger.",
         "Beaucoup de sites de compression envoient votre PDF sur leur serveur, puis vous renvoient le résultat. Ici, tout le travail se fait dans votre navigateur : le fichier ne quitte jamais votre appareil, et le compteur de la page affiche 0 octet envoyé. C’est important pour des documents comme les fiches de paie, les contrats et les copies de pièces d’identité."
       ],
       "faq": [
@@ -181,7 +187,7 @@
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",
-      "description": "Extrayez le texte d’un PDF en texte brut, avec des repères de page. Copiez-le ou téléchargez-le. Fonctionne avec les PDF dont le texte est sélectionnable.",
+      "description": "Extrayez la couche de texte d’un PDF au format texte brut, avec des repères de page. Copiez le résultat ou téléchargez-le. Fonctionne avec les PDF dont le texte est sélectionnable.",
       "keywords": [
         "pdf en texte",
         "convertir pdf en texte",
@@ -193,7 +199,10 @@
         "pdf to text",
         "ocr pdf",
         "pdf scanné en texte",
-        "reconnaissance de texte pdf"
+        "reconnaissance de texte pdf",
+        "pdf en texte modifiable",
+        "extraire texte pdf scanné",
+        "pdf vers txt"
       ],
       "howTo": [
         "Ajoutez un PDF.",
@@ -202,8 +211,8 @@
       ],
       "about": [
         "Cet outil extrait le texte d’un PDF, page par page, avec des repères de page. Vous pouvez le lire, y faire une recherche, le copier ou l’enregistrer dans un fichier .txt. C’est pratique pour citer un rapport, réutiliser le texte d’une brochure ou fournir un document à un autre outil.",
-        "La plupart des PDF créés sur un ordinateur ont une couche de texte, que l’outil lit directement. Les PDF scannés sont des images de pages, souvent sans couche de texte. Quand des pages n’ont pas de texte, l’outil propose de les lire avec la reconnaissance de texte (OCR), sur votre appareil. Choisissez la langue du document et téléchargez ses données de reconnaissance, une seule fois : elles font entre 0,4 et 8 Mo environ, selon celle des 35 langues que vous choisissez. Ensuite, lancez la reconnaissance. Les pages scannées fonctionnent alors aussi hors connexion.",
-        "Tout se passe dans votre navigateur. Votre PDF n’est jamais envoyé ; l’outil convient donc aussi aux documents privés, comme les relevés et les courriers, et le compteur de la page affiche 0 octet envoyé. La mise en page reste simple : vous obtenez du texte brut dans l’ordre de lecture, sans polices, colonnes ni tableaux."
+        "La plupart des PDF créés sur un ordinateur ont une couche de texte, que l’outil lit directement. Les PDF scannés sont des images de pages, souvent sans couche de texte. Quand des pages n’ont pas de texte, l’outil propose de les lire avec la reconnaissance de texte (OCR), sur votre appareil. Choisissez la langue du document et téléchargez ses données de reconnaissance, une seule fois : comptez environ 0,4 à 8 Mo selon la langue choisie parmi les 35 proposées. Ensuite, lancez la reconnaissance. Vous pourrez ensuite lire les pages scannées dans cette langue même hors connexion.",
+        "Tout se passe dans votre navigateur. Votre PDF n’est jamais envoyé ; l’outil convient donc aussi aux documents privés, comme les relevés et les courriers, et le compteur de la page affiche 0 octet envoyé. La mise en page reste simple : vous obtenez du texte brut, sans polices, colonnes ni tableaux. Sur les pages à plusieurs colonnes, l’ordre du texte peut varier."
       ],
       "faq": [
         "privacy",
@@ -213,7 +222,7 @@
         },
         {
           "q": "Peut-il lire les PDF scannés ?",
-          "a": "Oui. Pour les pages sans couche de texte, l’outil propose la reconnaissance de texte (OCR), qui fonctionne sur votre appareil. Les données de la langue se téléchargent une seule fois, la première fois, puis restent dans ce navigateur."
+          "a": "Oui. Pour les pages sans couche de texte, l’outil propose la reconnaissance de texte (OCR), qui fonctionne sur votre appareil. Téléchargez les données de la langue à la première utilisation. Elles restent ensuite dans ce navigateur."
         },
         {
           "q": "Puis-je convertir un PDF en texte sans l’envoyer sur un site ?",
@@ -238,7 +247,10 @@
         "compresser png",
         "compresser webp",
         "optimiser image",
-        "photo trop lourde"
+        "photo trop lourde",
+        "réduire taille image",
+        "diminuer poids photo",
+        "compresseur d'images"
       ],
       "howTo": [
         "Déposez une ou plusieurs images.",
@@ -246,7 +258,7 @@
         "Téléchargez les fichiers compressés."
       ],
       "about": [
-        "Cet outil réduit le poids des images JPEG, PNG et WebP pour un site web, un e-mail ou un formulaire avec une limite de taille. Déposez une image ou tout un lot, déplacez le curseur de qualité et fixez une taille maximale en pixels. Les nouveaux poids s’affichent à côté des originaux avant que vous ne téléchargiez.",
+        "Cet outil réduit le poids des images JPEG, PNG et WebP pour un site web, un e-mail ou un formulaire avec une limite de taille. Déposez une image ou tout un lot, déplacez le curseur de qualité et fixez une taille maximale en pixels. Comparez la taille des fichiers avant et après compression, puis téléchargez le résultat.",
         "La qualité compte surtout pour les formats JPEG et WebP : entre 70 et 80 % environ, l’image paraît généralement identique à l’original pour une fraction de son poids. Le PNG est sans perte, le curseur de qualité n’a donc aucun effet sur lui. Convertissez-le en WebP ou en JPEG pour gagner beaucoup de place, ou réduisez ses dimensions. Enregistrer de nouveau une photo supprime aussi ses informations cachées (EXIF), comme l’appareil utilisé et le lieu de la prise de vue.",
         "Le travail se fait dans votre navigateur : vos photos ne sont jamais envoyées. Beaucoup de sites de compression envoient chaque image sur leur serveur, puis vous la renvoient. Ici, le compteur de la page affiche 0 octet envoyé, et vous pouvez couper le Wi-Fi et continuer."
       ],
@@ -279,7 +291,10 @@
         "webp en png",
         "jpg en webp",
         "changer format image",
-        "convertir jpeg"
+        "convertir jpeg",
+        "png en webp",
+        "jpeg en png",
+        "convertir webp en jpg"
       ],
       "howTo": [
         "Choisissez un format de sortie.",
@@ -288,7 +303,7 @@
       ],
       "about": [
         "Cet outil convertit des images en PNG, JPEG ou WebP, une par une ou par lots. Il lit tous les formats que votre navigateur sait ouvrir, ce qui comprend généralement PNG, JPEG, WebP, GIF, BMP, AVIF et SVG. Choisissez le format, déposez les fichiers et téléchargez-les, séparément ou tous ensemble.",
-        "Choisissez WebP pour le web : il est généralement bien plus léger que le JPEG ou le PNG à qualité égale. Choisissez JPEG pour la compatibilité la plus large, et PNG si vous avez besoin de contours nets ou de transparence. Le JPEG ne gère pas la transparence : les zones transparentes prennent la couleur d’arrière-plan que vous choisissez. La conversion laisse aussi de côté les informations cachées de la photo, comme le lieu.",
+        "Choisissez WebP pour le web : il est généralement bien plus léger que le JPEG ou le PNG à qualité égale. Choisissez JPEG pour la compatibilité la plus large, et PNG si vous avez besoin de contours nets ou de transparence. Le JPEG ne gère pas la transparence : les zones transparentes prennent la couleur d’arrière-plan que vous choisissez. La copie convertie ne conserve pas les métadonnées de la photo, comme le lieu de la prise de vue.",
         "Les photos HEIC des téléphones et les fichiers RAW des appareils photo ont besoin de décodeurs que la plupart des navigateurs n’ont pas. Quand l’outil ne peut pas en lire un, il propose de l’ouvrir dans HEIC & RAW Converter. Dans les deux outils, les fichiers ne quittent jamais votre appareil : rien n’est envoyé, et le compteur de la page affiche 0 octet envoyé."
       ],
       "faq": [
@@ -318,7 +333,10 @@
         "agrandir image",
         "redimensionner image en pixels",
         "changer dimensions image",
-        "redimensionner plusieurs images"
+        "redimensionner plusieurs images",
+        "changer la résolution d'une image",
+        "réduire taille en pixels",
+        "redimensionner en lot"
       ],
       "howTo": [
         "Déposez des images.",
@@ -327,8 +345,8 @@
       ],
       "about": [
         "Cet outil change la taille d’une image ou de tout un lot. Indiquez une largeur ou une hauteur, et l’autre côté suit pour garder les proportions. Vous pouvez aussi faire tenir les images dans un cadre, les mettre à l’échelle de 5 à 200 % ou les étirer à des dimensions exactes. Les petites images ne sont agrandies que si vous l’autorisez ou si vous choisissez de les étirer.",
-        "Les images JPEG, PNG et WebP peuvent garder leur format, et les autres deviennent des JPEG. Vous pouvez aussi tout enregistrer en JPEG, PNG ou WebP, avec un curseur de qualité pour JPEG et WebP. Téléchargez les images une par une, ou toutes ensemble dans un ZIP. Les photos sont remises dans le bon sens d’après leur information d’orientation, et les copies redimensionnées laissent de côté les informations cachées, comme le lieu.",
-        "Tout se passe sur votre appareil. Contrairement à beaucoup d’autres sites, cet outil n’envoie jamais vos images sur un serveur, et le compteur de la page affiche 0 octet envoyé. Les grandes photos, comme celles de 20 mégapixels prises avec un téléphone, fonctionnent aussi. Sur un téléphone plus ancien, un gros lot peut prendre un peu de temps."
+        "Les images JPEG, PNG et WebP peuvent garder leur format, et les autres deviennent des JPEG. Vous pouvez aussi tout enregistrer en JPEG, PNG ou WebP, avec un curseur de qualité pour JPEG et WebP. Téléchargez les images une par une, ou toutes ensemble dans un ZIP. L’outil utilise les données d’orientation pour remettre les photos dans le bon sens. Les copies redimensionnées ne contiennent plus les métadonnées comme le lieu de la prise de vue.",
+        "Tout se passe sur votre appareil. Contrairement à beaucoup d’autres sites, cet outil n’envoie jamais vos images sur un serveur, et le compteur de la page affiche 0 octet envoyé. Vous pouvez aussi redimensionner de grandes photos, par exemple des clichés de 20 mégapixels pris avec un téléphone. Sur un téléphone plus ancien, un gros lot peut prendre un peu de temps."
       ],
       "faq": [
         "privacy",
@@ -346,7 +364,7 @@
     "json-formatter": {
       "name": "Formater du JSON",
       "summary": "Formatez, vérifiez et minifiez du JSON.",
-      "description": "Mettez du JSON en forme, vérifiez-le et minifiez-le, avec l’emplacement exact des erreurs. Triez les clés et choisissez l’indentation.",
+      "description": "Mettez du JSON en forme, vérifiez-le et minifiez-le. Repérez facilement les erreurs. Triez les clés et choisissez l’indentation.",
       "keywords": [
         "formater json",
         "json formatter",
@@ -359,10 +377,13 @@
         "indenter json",
         "json pretty print",
         "json lisible",
-        "json en ligne"
+        "json en ligne",
+        "embellir json",
+        "trier clés json",
+        "compacter json"
       ],
       "howTo": [
-        "Collez votre JSON dans l’entrée.",
+        "Collez votre JSON dans le champ « Entrée ».",
         "Choisissez l’indentation, ou « Minifier ».",
         "Copiez le résultat. Les erreurs indiquent la ligne et la colonne."
       ],
@@ -385,7 +406,7 @@
       ]
     },
     "base64": {
-      "name": "Encoder et décoder en Base64",
+      "name": "Encodeur et décodeur Base64",
       "summary": "Encodez et décodez du Base64, avec prise en charge complète d’Unicode.",
       "description": "Convertissez du texte en Base64 et inversement, y compris en Base64 compatible URL. Les caractères Unicode sont traités correctement.",
       "keywords": [
@@ -400,11 +421,14 @@
         "base64 en ligne",
         "base64url",
         "base64 decode",
-        "base64 encode"
+        "base64 encode",
+        "décoder du base64",
+        "décodage base64",
+        "encodage base64 url"
       ],
       "howTo": [
         "Choisissez « Encoder » ou « Décoder ».",
-        "Saisissez ou collez votre texte.",
+        "Saisissez ou collez le texte à encoder ou la chaîne Base64 à décoder.",
         "Copiez le résultat."
       ],
       "about": [
@@ -439,11 +463,14 @@
         "mot de passe sécurisé",
         "phrase de passe",
         "générateur phrase de passe",
-        "idée mot de passe"
+        "idée mot de passe",
+        "générateur de mots de passe",
+        "générer un mot de passe",
+        "générateur de phrase de passe"
       ],
       "howTo": [
         "Choisissez la longueur et les types de caractères, ou « Phrase de passe ».",
-        "Cliquez sur « Nouveau » pour obtenir un autre mot de passe ou une autre phrase de passe.",
+        "Cliquez sur « Générer » pour obtenir un autre mot de passe ou une autre phrase de passe.",
         "Copiez le mot de passe ou la phrase de passe."
       ],
       "about": [
@@ -485,10 +512,14 @@
         "code qr",
         "générer qr code",
         "qr code svg",
-        "qr code png"
+        "qr code png",
+        "générateur de code qr",
+        "créer un code qr",
+        "qr code wi-fi",
+        "url en qr code"
       ],
       "howTo": [
-        "Saisissez un lien ou un texte, ou remplissez les informations du Wi-Fi.",
+        "Saisissez un lien ou du texte, ou choisissez « Wi-Fi » et indiquez les paramètres du réseau.",
         "Réglez les couleurs et, pour un PNG, la taille.",
         "Téléchargez le résultat en PNG ou en SVG."
       ],

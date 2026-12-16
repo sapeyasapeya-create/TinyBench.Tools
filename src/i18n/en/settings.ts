@@ -42,14 +42,14 @@ export default {
   noModels: 'None. AI tools download their model the first time you use them, after you press Download, and keep it here so they work offline.',
 
   backup: 'Back up and move',
-  backupText: 'Download your favorites, history, settings and tool data as a file, and restore it in another browser. If you let a tool save passwords or keys, they are in the file too, so keep it safe.',
+  backupText: 'Download your favorites, history, settings and tool data as a file, and restore it in another browser. If you let a tool save passwords or keys, they are in the file too, so keep it safe. AI Chat conversations are not in it: export those in AI Chat.',
   download: 'Download backup',
   restore: 'Restore from a file',
   restored: { one: 'Restored {n} item.', other: 'Restored {n} items.' },
   notJson: 'That file is not valid JSON.',
 
   erase: 'Erase everything',
-  eraseText: 'Removes favorites, history, tool data, copies of dropped files, downloaded AI models, your language, your light or dark choice and the offline copy from this browser. Nothing else is affected: this site never stores anything anywhere else.',
+  eraseText: 'Removes favorites, history, tool data, AI Chat conversations, copies of dropped files, downloaded AI models, your language, your light or dark choice and the offline copy from this browser. Nothing else is affected: this site never stores anything anywhere else.',
   eraseAll: 'Erase all data',
   eraseYes: 'Yes, erase it all',
   cancel: 'Cancel',

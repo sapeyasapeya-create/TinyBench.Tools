@@ -15,6 +15,9 @@ const t = messages('privacy', en);
 const { language } = toolsConfig();
 // Tools that send requests to an address the user enters (#16): flagged `network` in the registry.
 const netTools = registry().tools.filter((x) => x.network);
+// Tools that run on the device, but can use the visitor's own AI provider instead.
+const providerTools = registry().tools.filter((x) => x.provider);
+const linked = (tools: typeof netTools) => ({ tools: listHtml(tools.map((x) => anchor(toolPath(x.slug), x.name))) });
 const links = {
   credits: '/credits/#models', analytics: '#analytics', settings: '/settings/',
   cloudflare: { href: 'https://www.cloudflare.com/web-analytics/', target: '_blank', rel: 'noopener noreferrer' },
@@ -27,12 +30,13 @@ const models = !SITE_MODELS ? 'modelsHub' : SELF_HOSTED ? 'modelsServer' : 'mode
     <h1 class="tb-display lg">{t('heading')}</h1>
     {language !== 'en' && <p data-testid="english-counts" set:html={html(t, 'englishCounts', { links: { english: { href: '/privacy/', hreflang: 'en' } } })} />}
     <p class="tb-lead" set:html={html(t, 'lead')} />
-    <p>{t('proof', { n: netTools.length })}</p>
+    <p>{t('proof', { n: netTools.length + providerTools.length })}</p>
 
     <h2 class="tb-display sm" id="network">{t('network')}</h2>
     <p>{t('networkLead')}</p>
     <ul data-testid="network-tools">
-      <li set:html={html(t, 'networkTools', { raw: { tools: listHtml(netTools.map((x) => anchor(toolPath(x.slug), x.name))) } })} />
+      <li set:html={html(t, 'networkTools', { raw: linked(netTools) })} />
+      <li set:html={html(t, 'providerTools', { raw: linked(providerTools) })} />
       <li set:html={html(t, models, { links })} />
       <li>{t('counter')}</li>
       <li set:html={html(t, SELF_HOSTED ? 'visitsSelfHosted' : 'visits', { links })} />
@@ -55,11 +59,14 @@ const models = !SITE_MODELS ? 'modelsHub' : SELF_HOSTED ? 'modelsServer' : 'mode
   <Footer />
   <script>
     import { clearKeptFiles } from '@pshetye/tools/lib/handoff';
+    import { eraseChats } from '@pshetye/tools/lib/ai-chat';
+    import { removeKeys, siteKeys } from '../../../design-system/components/personal';
     import { clearModels } from '@pshetye/tools/lib/ai-models';
     document.getElementById('erase')!.addEventListener('click', async () => {
+      await eraseChats();
       await clearKeptFiles();
       await clearModels();
-      Object.keys(localStorage).filter((k) => k.startsWith('pa:') || k.startsWith('tb-')).forEach((k) => localStorage.removeItem(k));
+      removeKeys(siteKeys());
       if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);
       document.getElementById('erased')!.hidden = false;
     });

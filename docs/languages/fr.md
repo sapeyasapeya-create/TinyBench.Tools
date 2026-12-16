@@ -42,6 +42,6 @@ its English name.
 - Wi-Fi is "Wi-Fi". A phone is "téléphone". A passphrase is "phrase de passe", a QR code "QR code".
 - File sizes are in octets: "8 Mo", "0 octet" (zero is singular). Resolution is "PPP".
 - "Encoder" and "décoder" for Base64; "chiffrer" only for encryption, never "crypter".
-- Names of buttons go in « guillemets » inside sentences: Cliquez sur « Nouveau ».
+- Names of buttons go in « guillemets » inside sentences: Cliquez sur « Générer ».
 - The apostrophe is ’.
 - "Flux" sounds like a feed, so a flow is "un enchaînement".

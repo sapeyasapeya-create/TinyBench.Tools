@@ -18,7 +18,7 @@ const pages = () => (readdirSync(`${DIST}/en-xa`, { recursive: true }) as string
 const left = tools.find((t) => t.slug === 'video-to-gif')!;
 const LEFT = `/tools/${left.slug}/`;
 // Text that is the same in every language.
-const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', ...LANGUAGES.map((l) => l.name), '⌘K', 'esc', 'TinyBench.Tools', ', and' /* Intl's own list wording */]);
+const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', ...LANGUAGES.map((l) => l.name), '⌘K', 'esc', 'TinyBench.Tools', ', and', 'and' /* Intl's own list wording */]);
 
 /** The 10 tools whose own text is translated too (tests/top10). */
 const TOP10 = [...new Set([...readFileSync('tests/top10/top10.spec.ts', 'utf8').matchAll(/test\(['`]([a-z0-9-]+):/g)].map((m) => m[1]))];

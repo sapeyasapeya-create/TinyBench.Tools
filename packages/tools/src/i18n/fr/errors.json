@@ -3,9 +3,9 @@
   "heicEmpty": "Aucune image trouvée dans ce fichier.",
   "heicFailed": "Impossible de décoder ce fichier HEIC.",
   "downloadFailed": "Le téléchargement a échoué (HTTP {status}). Vérifiez votre connexion et réessayez.",
-  "downloadTooBig": "Le téléchargement était plus volumineux que prévu ; il a donc été supprimé.",
+  "downloadTooBig": "Le fichier téléchargé était plus volumineux que prévu. Son contenu a été effacé.",
   "downloadStopped": "Le téléchargement s’est arrêté trop tôt. Réessayez pour le reprendre.",
-  "downloadChecksum": "Le fichier téléchargé ne correspondait pas à sa somme de contrôle publiée ; il a donc été supprimé. Réessayez.",
+  "downloadChecksum": "La somme de contrôle du fichier téléchargé ne correspondait pas à celle publiée. Le contenu du fichier a été effacé. Réessayez.",
   "modelNotOpen": "Le modèle n’est pas ouvert.",
   "speechNotOpen": "Le modèle vocal n’est pas ouvert.",
   "captionNotOpen": "Le modèle de description d’images n’est pas ouvert."

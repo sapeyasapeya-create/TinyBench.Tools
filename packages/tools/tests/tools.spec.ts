@@ -6,6 +6,19 @@ import { test, expect, openTool, toolText, download, unzip, imageSize, jpegMarke
 
 const out = (page: import('@playwright/test').Page, i = 1) => page.locator('textarea').nth(i);
 
+test('qr code: text that is too long leaves no earlier code to download', async ({ page }) => {
+  await openTool(page, 'qr-code-generator');
+  const root = page.locator('.tool-root');
+  await expect(root.locator('img')).toBeVisible();
+  await root.locator('textarea').fill('x'.repeat(5000));
+  await expect(root.locator('.error')).toBeVisible();
+  await expect(root.locator('img')).toHaveCount(0);
+  for (const name of [/PNG/, /SVG/]) await expect(root.getByRole('button', { name })).toBeDisabled();
+  await root.locator('textarea').fill('short again');
+  await expect(root.locator('img')).toBeVisible();
+  await expect(root.locator('.error')).toHaveCount(0);
+});
+
 test('timestamp converter', async ({ page }) => {
   await openTool(page, 'timestamp-converter');
   const input = page.locator('input[type=text]').first();

@@ -79,5 +79,6 @@
   "soon": "em breve",
   "backupWrong": "Este arquivo não é um backup do TinyBench.Tools.",
   "backupFull": "Este navegador está sem espaço de armazenamento.",
-  "meterOnline": "Esta ferramenta envia o que você digita para o servidor que você escolher, e nada para o TinyBench. Este contador mostra o que a página envia enquanto você a usa."
+  "meterOnline": "Esta ferramenta envia o que você digita para o servidor que você escolher, e nada para o TinyBench. Este contador mostra o que a página envia enquanto você a usa.",
+  "meterProvider": "Com a IA neste dispositivo, seus arquivos e textos ficam no seu navegador. Se você escolher seu próprio provedor de IA, o texto necessário vai direto para esse provedor. Este contador mostra o que a página envia enquanto você a usa."
 }

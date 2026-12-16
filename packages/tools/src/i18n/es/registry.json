@@ -148,7 +148,7 @@
       ],
       "about": [
         "Esta herramienta te ayuda a reducir el tamaño de un archivo PDF para enviarlo por correo o subirlo a un formulario. Elige uno de los cuatro niveles y compara el nuevo tamaño con el original antes de descargarlo. Si el resultado no es más pequeño, la herramienta te lo dice y puedes quedarte con el original.",
-        "Sin pérdida reescribe la estructura del archivo y lo conserva todo: el texto se puede seguir seleccionando, y los enlaces y los campos de formulario siguen funcionando. El ahorro suele ser pequeño. Equilibrado, Fuerte y Extremo convierten cada página en una imagen de 150, 110 o 72 DPI. Es lo que más reduce los documentos escaneados y los PDF con muchas fotos, pero el texto ya no se puede seleccionar y se quitan los enlaces y los campos de formulario. También puedes pasar las páginas a escala de grises para que el archivo sea aún más pequeño.",
+        "Sin pérdida reescribe la estructura del archivo sin convertir las páginas en imágenes: el texto se puede seguir seleccionando, y los enlaces y los campos de formulario siguen funcionando. Una firma digital dejará de ser válida. El ahorro suele ser pequeño. Equilibrado, Fuerte y Extremo convierten cada página en una imagen de 150, 110 o 72 DPI. Es lo que más reduce los documentos escaneados y los PDF con muchas fotos, pero el texto ya no se puede seleccionar y se quitan los enlaces y los campos de formulario. También puedes pasar las páginas a escala de grises para que el archivo sea aún más pequeño.",
         "Muchos sitios de compresión suben tu PDF a su servidor y te devuelven el resultado. Este hace todo el trabajo en tu navegador, así que el archivo nunca sale de tu dispositivo, y el contador de la página muestra 0 bytes subidos. Eso importa con documentos como recibos de sueldo, contratos y documentos de identidad escaneados."
       ],
       "faq": [
@@ -189,7 +189,7 @@
       "about": [
         "Esta herramienta extrae el texto de un PDF e indica dónde empieza cada página. Puedes leerlo, buscar en él, copiarlo o guardarlo como archivo .txt. Es útil para citar un informe, reutilizar las palabras de un folleto o pasar un documento a otra herramienta.",
         "La mayoría de los PDF creados digitalmente tienen una capa de texto, y la herramienta la lee directamente. Los PDF escaneados son fotos de páginas, sin capa de texto. Cuando algunas páginas no tienen texto, la herramienta ofrece leerlas con reconocimiento de texto (OCR), en tu dispositivo. Elige el idioma del documento. Sus datos de reconocimiento se descargan una sola vez, al usar ese idioma por primera vez. Ocupan entre unos 0,4 y 8 MB, según cuál de los 35 idiomas elijas. Después también puedes leer las páginas escaneadas sin conexión.",
-        "Todo ocurre en tu navegador. Tu PDF nunca se sube, por eso sirve para documentos privados como extractos y cartas, y el contador de la página muestra 0 bytes enviados. El diseño se simplifica: el resultado es texto sin formato en orden de lectura, sin fuentes, columnas ni tablas."
+        "Todo ocurre en tu navegador. Tu PDF nunca se sube, por eso sirve para documentos privados como extractos y cartas, y el contador de la página muestra 0 bytes enviados. El diseño se simplifica: el resultado es texto sin formato, sin fuentes, columnas ni tablas. En páginas con varias columnas, el orden del texto puede variar."
       ],
       "faq": [
         "privacy",

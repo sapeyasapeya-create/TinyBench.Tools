@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-16T08:59:00Z',
+    title: 'TinyBench in French',
+    href: '/fr/',
+    text: 'The home page, categories, Settings, Privacy and the first 10 tools are now in French too. Pick the language at the top of any page. AI translated the pages and no person has checked them yet, so each one links to a form for reporting mistakes. Also fixed: “Erase everything” in Settings now deletes AI Chat conversations and keys too, and the Privacy page names the two AI tools that can use your own AI provider.',
+  },
+  {
     date: '2026-12-16T05:55:00Z',
     title: 'TinyBench in German',
     href: '/de/',

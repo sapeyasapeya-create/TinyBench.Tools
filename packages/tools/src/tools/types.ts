@@ -33,6 +33,8 @@ export interface ToolMeta {
   about?: string[];
   /** Sends requests to an address the user enters (API Tester, AI Chat, MCP Server Tester). Listed on the site's Privacy page. */
   network?: true;
+  /** Runs on the device, but can send text to the AI provider the user set up, if they choose that. */
+  provider?: true;
   /**
    * Works offline only after a one-time download (#21), of an AI model or an engine: `note` is the
    * sentence for the tool page (offlineNotes in registry.js), and `partly` means only one feature

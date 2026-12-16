@@ -33,11 +33,13 @@ export default function QrCodeGenerator() {
   );
 
   useEffect(() => {
-    if (!payload) { setPng(''); setSvg(''); return; }
+    if (!payload) { setPng(''); setSvg(''); setErr(''); return; }
+    let current = true; // a slower, older code must not replace a newer one
     const opts = { errorCorrectionLevel: level, margin: 2, color: { dark: fg, light: bg } };
     Promise.all([QRCode.toDataURL(payload, { ...opts, width: size }), QRCode.toString(payload, { ...opts, type: 'svg' })])
-      .then(([p, s]) => { setPng(p); setSvg(s); setErr(''); })
-      .catch((e) => setErr(e.message));
+      .then(([p, s]) => { if (current) { setPng(p); setSvg(s); setErr(''); } })
+      .catch((e) => { if (current) { setPng(''); setSvg(''); setErr(e.message); } }); // never leave the previous code there to download
+    return () => { current = false; };
   }, [payload, fg, bg, size, level]);
 
   return (

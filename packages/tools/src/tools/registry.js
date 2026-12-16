@@ -94,7 +94,7 @@ export const tools = [
     keywords: ['merge', 'combine', 'join', 'pdf', 'append', 'concatenate'],
     howTo: ['Add two or more PDF files.', 'Drag or use the arrows to set their order.', 'Click Merge PDFs. The combined PDF downloads by itself.'],
     about: [
-      'Merge PDF joins two or more PDF files into one document, in the order you choose. Add as many files as you like, drag them into place or use the arrows, and click Merge. The pages are copied as they are, so text stays selectable and nothing is re-compressed or blurred.',
+      'Merge PDF joins two or more PDF files into one document, in the order you choose. Add as many files as you like, drag them into place or use the arrows, and click Merge PDFs. The pages are copied as they are, so text stays selectable and nothing is re-compressed or blurred.',
       'Most free sites that merge PDFs ask you to upload your files to their server first. That is a lot of trust for a contract, a bank statement or a medical form. Here the merging happens inside your browser, on your own device. The files are never uploaded, and the counter on this page shows 0 bytes sent while you use it, so you can check that yourself.',
       'Each file shows its page count as soon as you add it, so you can see what you are about to combine. A file that cannot be read is marked, so you can remove it before merging. Password-protected PDFs need their password removed first, with Unlock PDF. Bookmarks from the original files are not carried over to the merged file.',
     ],
@@ -138,7 +138,7 @@ export const tools = [
     howTo: ['Add a PDF.', 'Pick a compression level.', 'Click Compress PDF, compare the sizes and download.'],
     about: [
       'Compress PDF makes a PDF smaller so it fits under an email or upload limit. Pick one of four levels and compare the new size with the original before you download. If the result is not smaller, the tool says so, and you can keep the original.',
-      'Lossless rewrites the file’s structure and keeps everything: text stays selectable, links and form fields keep working. Savings are usually small. Balanced, Strong and Extreme turn each page into an image at 150, 110 or 72 DPI. That is what shrinks scans and photo-heavy PDFs the most, but the text is no longer selectable and links and form fields are removed. You can also convert the pages to grayscale for an even smaller file.',
+      'Lossless rewrites the file’s structure without turning pages into images: text stays selectable, links and form fields keep working. A digital signature will no longer be valid. Savings are usually small. Balanced, Strong and Extreme turn each page into an image at 150, 110 or 72 DPI. That is what shrinks scans and photo-heavy PDFs the most, but the text is no longer selectable and links and form fields are removed. You can also convert the pages to grayscale for an even smaller file.',
       'Many compression sites upload your PDF to their server and send back the result. This one does all the work in your browser, so the file never leaves your device, and the counter on the page shows 0 bytes uploaded. That matters for documents like payslips, contracts and ID scans.',
     ],
     faq: [
@@ -783,6 +783,7 @@ export const tools = [
   },
   {
     slug: 'summarize-rewrite',
+    provider: true,
     offline: { note: 'aiModel' },
     name: 'Summarize & Rewrite',
     icon: 'summarize',
@@ -800,6 +801,7 @@ export const tools = [
   },
   {
     slug: 'ask-documents',
+    provider: true,
     offline: { note: 'aiSearch' },
     name: 'Ask Your Documents',
     icon: 'askDocs',
@@ -809,7 +811,6 @@ export const tools = [
     keywords: ['chat with pdf', 'ask pdf questions', 'ask your documents', 'pdf question answering', 'search pdf by meaning', 'semantic search documents', 'local rag', 'private document ai', 'offline pdf ai', 'summarize pdf'],
     howTo: ['Download the search model once (about 24 MB) and drop your documents; they are indexed in the browser.', 'Choose how to answer: search only, an AI model on this device, or your own AI provider.', 'Ask a question. The answer lists its sources; open one to go to that page.'],
     faq: [
-      aiFaqs.documents,
       { q: 'Do my documents get uploaded?', a: 'No. Reading, indexing and searching all happen in your browser, and the index is kept only in this tab. With “AI on this device” nothing leaves your computer at all. With “Your AI provider”, only your question and the few matching passages are sent, to the address you set up in AI Chat, never the whole files.' },
       { q: 'How good are the answers?', a: 'The on-device models are small: good at finding and restating facts that are in your documents, weaker at long reasoning. The sources are always shown, so check them. For harder questions, use your own AI provider, or Search only to read the passages yourself.' },
       { q: 'What can it read?', a: 'PDFs with text, plain text and Markdown files. Scanned PDF pages can be read with OCR first, right in the tool. Search works best in English.' },
@@ -1281,7 +1282,7 @@ export const tools = [
     about: [
       'PDF to Text pulls the text out of a PDF, page by page, with page markers, so you can read it, search it, copy it or save it as a .txt file. It is handy for quoting a report, reusing the words from a brochure or feeding a document to another tool.',
       'Most PDFs made on a computer have a text layer, and the tool reads it directly. Scanned PDFs are pictures of pages, with no text layer. When some pages have no text, the tool offers to read them with text recognition (OCR), on your device. Pick the language of the document, and the recognition data for it downloads once, the first time; it is between about 0.4 and 8 MB, depending on which of the 35 languages you pick. After that, scanned pages work offline too.',
-      'Everything happens in your browser. Your PDF is never uploaded, which is why this works for private documents like statements and letters, and the counter on the page shows 0 bytes sent. Layout is kept simple: the output is plain text in reading order, without fonts, columns or tables.',
+      'Everything happens in your browser. Your PDF is never uploaded, which is why this works for private documents like statements and letters, and the counter on the page shows 0 bytes sent. Layout is kept simple: the output is plain text, without fonts, columns or tables. On pages with several columns, the order of the text can differ.',
     ],
     faq: [
       privacyFaq, { q: "Why is some of the text missing?", a: "A page with no text layer is a picture, usually a scan. Use the text recognition step the tool offers for those pages, and check the language is right." },

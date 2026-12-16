@@ -46,14 +46,14 @@ export const clearRecent = () => set(RECENT, null);
 
 /** Subscribe to changes from this tab and others. Returns the unsubscribe function. */
 export function onPersonalChange(fn: () => void) {
-  const onStorage = (e: StorageEvent) => { if (!e.key || e.key.startsWith('tb-') || e.key.startsWith('pa:')) fn(); };
+  const onStorage = (e: StorageEvent) => { if (!e.key || ours(e.key)) fn(); };
   window.addEventListener('tb:storage', fn);
   window.addEventListener('storage', onStorage);
   return () => { window.removeEventListener('tb:storage', fn); window.removeEventListener('storage', onStorage); };
 }
 
 /* ---------- All local data ---------- */
-const ours = (k: string) => k.startsWith('tb-') || k.startsWith('pa:');
+const ours = (k: string) => /^(tb[-:]|pa:)/.test(k);
 export const siteKeys = () => { try { return Object.keys(localStorage).filter(ours).sort(); } catch { return []; } };
 /** Data the tools saved: drafts, history, saved details. */
 export const toolKeys = () => siteKeys().filter((k) => !CORE.has(k));

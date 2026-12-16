@@ -341,6 +341,11 @@ function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T
 export const allConversations = () => tx<Conversation[]>('readonly', (s) => s.getAll()).then((l) => l.sort((a, b) => b.updated - a.updated));
 export const putConversation = (c: Conversation) => tx('readwrite', (s) => s.put(c));
 export const deleteConversation = (id: string) => tx('readwrite', (s) => s.delete(id));
+/** Deletes every chat and every key, also those kept for this session only (for "erase everything" buttons). */
+export async function eraseChats(): Promise<void> {
+  forgetAllKeys();
+  try { await tx('readwrite', (s) => s.clear()); } catch { /* storage blocked: nothing was saved */ }
+}
 
 /* ---------- Export / import ---------- */
 

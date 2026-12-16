@@ -10,6 +10,7 @@ import { link, toolPath } from '../../design-system/components/links';
 import { messages } from '@pshetye/tools/i18n';
 import en from '../i18n/en/settings';
 import { clearKeptFiles } from '@pshetye/tools/lib/handoff';
+import { eraseChats } from '@pshetye/tools/lib/ai-chat';
 import { listSavedModels, deleteModel, clearModels, onModelsChange, modelSource, modelSpec, type SavedModel } from '@pshetye/tools/lib/ai-models';
 import { modelName } from '@pshetye/tools/lib/model-name';
 
@@ -93,6 +94,7 @@ export default function Settings({ languages }: { languages?: { code: string; na
 
   const eraseAll = async () => {
     removeKeys(siteKeys());
+    await eraseChats(); // AI Chat's conversations and keys
     await clearKeptFiles(); // a file dropped on the home page (TOOL-103)
     await clearModels(); // downloaded AI models (TOOL-106)
     if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);

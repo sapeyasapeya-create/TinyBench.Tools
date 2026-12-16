@@ -79,5 +79,6 @@
   "soon": "pronto",
   "backupWrong": "Este archivo no es una copia de seguridad de TinyBench.Tools.",
   "backupFull": "Este navegador se ha quedado sin espacio.",
-  "meterOnline": "Esta herramienta envía lo que escribes al servidor que tú eliges, y nada a TinyBench. Aquí se cuenta lo que la página envía mientras la usas."
+  "meterOnline": "Esta herramienta envía lo que escribes al servidor que tú eliges, y nada a TinyBench. Aquí se cuenta lo que la página envía mientras la usas.",
+  "meterProvider": "Con la IA en este dispositivo, tus archivos y tu texto se quedan en tu navegador. Si eliges tu propio proveedor de IA, el texto que necesita va directamente a ese proveedor. Aquí se cuenta lo que la página envía mientras la usas."
 }

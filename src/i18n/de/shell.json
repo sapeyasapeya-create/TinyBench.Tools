@@ -79,5 +79,6 @@
   "soon": "bald",
   "backupWrong": "Diese Datei ist keine Sicherung von TinyBench.Tools.",
   "backupFull": "Der Speicherplatz dieses Browsers ist voll.",
-  "meterOnline": "Dieses Tool sendet, was du eingibst, an den Server, den du auswählst, und nichts an TinyBench. Hier wird gezählt, was die Seite sendet, während du sie nutzt."
+  "meterOnline": "Dieses Tool sendet, was du eingibst, an den Server, den du auswählst, und nichts an TinyBench. Hier wird gezählt, was die Seite sendet, während du sie nutzt.",
+  "meterProvider": "Mit KI auf diesem Gerät bleiben deine Dateien und Texte in deinem Browser. Wählst du deinen eigenen KI-Anbieter, geht der nötige Text direkt an diesen Anbieter. Hier wird gezählt, was die Seite sendet, während du sie nutzt."
 }

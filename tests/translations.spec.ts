@@ -68,6 +68,7 @@ test.describe('search', () => {
     expect(find('gen')).toEqual(['password-generator']);
   });
   test('Hindi keeps its marks, and Chinese works without spaces', () => {
+    expect(fold('d’un')).toBe(fold("d'un")); // phones type the curly one
     expect(fold('हिन्दी')).toBe('हिन्दी'.normalize('NFC'));
     expect(find('合并', [item('merge-pdf', '在线合并PDF')])).toEqual(['merge-pdf']);
     expect(find('병합', [item('merge-pdf', 'PDF 병합')])).toEqual(['merge-pdf']);

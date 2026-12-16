@@ -147,7 +147,7 @@
       ],
       "about": [
         "Esta ferramenta ajuda a reduzir o tamanho de um arquivo PDF para que ele fique dentro do limite de tamanho do e-mail ou do site de destino. Escolha um dos quatro níveis e compare o novo tamanho com o original antes de baixar. Se o resultado não for menor, a ferramenta avisa e você pode ficar com o original.",
-        "Sem perda reescreve a estrutura do arquivo e mantém tudo: o texto continua selecionável, e os links e campos de formulário continuam funcionando. A economia costuma ser pequena. Equilibrado, Forte e Extremo transformam cada página em uma imagem de 150, 110 ou 72 DPI. É o que mais reduz digitalizações e PDFs com muitas fotos, mas o texto deixa de ser selecionável, e os links e campos de formulário são removidos. Você também pode converter as páginas para tons de cinza e deixar o arquivo ainda menor.",
+        "Sem perda reescreve a estrutura do arquivo sem transformar as páginas em imagens: o texto continua selecionável, e os links e campos de formulário continuam funcionando. Uma assinatura digital deixa de ser válida. A economia costuma ser pequena. Equilibrado, Forte e Extremo transformam cada página em uma imagem de 150, 110 ou 72 DPI. É o que mais reduz digitalizações e PDFs com muitas fotos, mas o texto deixa de ser selecionável, e os links e campos de formulário são removidos. Você também pode converter as páginas para tons de cinza e deixar o arquivo ainda menor.",
         "Muitos sites de compressão enviam seu PDF para o servidor deles e devolvem o resultado. Este faz todo o trabalho no seu navegador, então o arquivo nunca sai do seu dispositivo, e o contador da página mostra 0 bytes enviados. Isso importa para documentos como holerites, contratos e documentos de identidade digitalizados."
       ],
       "faq": [
@@ -188,7 +188,7 @@
       "about": [
         "Esta ferramenta extrai o texto de um PDF e mostra onde cada página começa. Você pode ler, buscar, copiar ou salvar o texto como arquivo .txt. É útil para citar um relatório, reaproveitar o texto de um folheto ou passar um documento para outra ferramenta.",
         "A maioria dos PDFs criados no computador tem uma camada de texto, e a ferramenta a lê diretamente. PDFs digitalizados são fotos de páginas, sem camada de texto. Quando algumas páginas não têm texto, você pode usar o reconhecimento de texto (OCR) no seu dispositivo para ler essas páginas. Escolha o idioma do documento. Na primeira vez que você usa um idioma, o navegador baixa os dados de reconhecimento uma única vez. O tamanho varia de aproximadamente 0,4 a 8 MB, conforme o idioma escolhido entre os 35 disponíveis. Depois disso, você também pode ler páginas digitalizadas sem conexão.",
-        "Tudo acontece no seu navegador. Seu PDF nunca é enviado, por isso a ferramenta serve para documentos particulares, como extratos e cartas, e o contador da página mostra 0 bytes enviados. O layout é simplificado: o resultado é texto simples na ordem de leitura, sem fontes, colunas nem tabelas."
+        "Tudo acontece no seu navegador. Seu PDF nunca é enviado, por isso a ferramenta serve para documentos particulares, como extratos e cartas, e o contador da página mostra 0 bytes enviados. O layout é simplificado: o resultado é texto simples, sem fontes, colunas nem tabelas. Em páginas com várias colunas, a ordem do texto pode variar."
       ],
       "faq": [
         "privacy",

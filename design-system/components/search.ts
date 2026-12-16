@@ -10,10 +10,11 @@ export interface SearchItem extends ToolName {
 }
 
 /**
- * Text made simple for search: lower case, without Latin accents, so "contrasena" finds "contraseña".
+ * Text made simple for search: lower case, without Latin accents, so "contrasena" finds "contraseña",
+ * and with one kind of apostrophe, so "d’un" finds "d'un".
  * Only U+0300–U+036F: removing every mark would break Hindi words.
  */
-export const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC').toLowerCase();
+export const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC').replace(/’/g, "'").toLowerCase();
 
 /** Rank tools for a query: name starts with it > name contains it (the English name too) > search word > summary. Empty query = popular first. */
 export function searchTools(tools: SearchItem[], q: string, popular: string[] = []): SearchItem[] {
