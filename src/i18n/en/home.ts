@@ -1,6 +1,6 @@
 export default {
   title: 'TinyBench.Tools: tiny tools that run in your browser',
-  description: '{n} free browser tools for PDFs, images, code and text. Nothing is uploaded, most work offline, and you can self-host the whole site.',
+  description: '{n} free browser tools for PDFs, images, code and text. Your files stay on your device unless you choose to send them. Most tools work offline, and you can self-host the whole site.',
   siteDescription: '{n} free tools that run in your browser.',
   /** Each line is one line of the big heading. */
   headline: 'The toolbox \nyou actually \nown.',
@@ -8,7 +8,7 @@ export default {
   tools: 'Tools',
   uploaded: 'Uploaded',
   zeroBytes: '0 bytes',
-  note: '{n} free tools for PDFs, images, media, code and text. Use them in your browser, take them offline, or run them on your own server. Your files stay on your device. Free forever. No account, no ads.',
+  note: '{n} free tools for PDFs, images, media, code and text. Use them in your browser, take them offline, or run them on your own server. Your files stay on your device unless you choose to send them. Free forever. No account, no ads.',
   selfHost: 'Self-host TinyBench',
   categories: 'Categories',
   everyTool: 'Every tool',
@@ -16,7 +16,7 @@ export default {
   legendDownload: '{n} need a one-time download first',
   legendOnline: '{n} need a connection',
   step1: '<b>Open a tool.</b> Nothing to install, no sign-up.',
-  step2: '<b>Drop your file.</b> It\'s read on your device, never uploaded.',
+  step2: '<b>Drop your file.</b> It opens on your device, not on a server.',
   step3: '<b>Save the result.</b> Install the site and {ready} of {total} tools work offline right away. AI tools and a few others work offline after a one-time download.',
   whatsNew: 'What\'s new',
   allChanges: 'All changes',

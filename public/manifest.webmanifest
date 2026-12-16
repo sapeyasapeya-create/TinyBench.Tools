@@ -1,7 +1,7 @@
 {
   "name": "TinyBench.Tools",
   "short_name": "TinyBench",
-  "description": "Tiny tools for everyday work. They run in your browser: nothing is uploaded, and most work offline.",
+  "description": "Tiny tools for everyday work. They run in your browser, your files stay on your device unless you choose to send them, and most tools work offline.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",

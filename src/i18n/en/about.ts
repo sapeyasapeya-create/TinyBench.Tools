@@ -1,14 +1,14 @@
 export default {
   title: 'About · TinyBench.Tools',
-  description: 'Why TinyBench exists: small tools that run on your device, so nothing is uploaded. Built by one engineer with AI coding agents.',
+  description: 'Why TinyBench exists: small tools that run on your device, so your files stay there unless you choose to send them. Built by one engineer with AI coding agents.',
   heading: 'About TinyBench',
   lead: 'TinyBench is a set of small tools that run in your browser. One person built it, with help from AI coding agents.',
 
   why: 'Why',
-  whyText: 'Most "free online" tools ask you to upload your file to someone\'s server. For a bank statement, a contract or a photo of your passport, that\'s a lot of trust for a quick job. TinyBench does the work on your own device instead. Nothing is uploaded, there\'s no account, and once a page has loaded it keeps working with no connection.',
+  whyText: 'Most "free online" tools ask you to upload your file to someone\'s server. For a bank statement, a contract or a photo of your passport, that\'s a lot of trust for a quick job. TinyBench does the work on your own device instead. Your files stay with you unless you choose to send them, there\'s no account, and once a page has loaded it keeps working with no connection.',
 
   different: 'What\'s different',
-  differentDevice: '<b>Nothing leaves your device.</b> Each tool page shows a running count of what it sends: 0 bytes. Turn off Wi-Fi to check.',
+  differentDevice: '<b>Your files stay on your device.</b> Each tool page shows a running count of what it sends. Unless you choose to send something, it stays at 0 bytes. Turn off Wi-Fi to check.',
   differentPlace: '<b>One place.</b> PDFs, images, audio and video, text, developer and security tools.',
   differentInstall: '<b>Install it.</b> Keep it on your phone or laptop like an app. It works on a plane.',
 

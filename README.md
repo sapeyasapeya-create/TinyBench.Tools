@@ -12,7 +12,7 @@
 <p align="center">
   <b>The toolbox you actually own.</b><br>
   107 tools for PDFs, images, media, code, text and on-device AI.<br>
-  Use them in your browser, take them offline, or <a href="https://tinybench.tools/self-host/">run them on your own server</a>. Nothing is uploaded, there's no account, and it's free forever.
+  Use them in your browser, take them offline, or <a href="https://tinybench.tools/self-host/">run them on your own server</a>. Your files stay on your device unless you choose to send them, there's no account, and it's free forever.
 </p>
 
 <p align="center">
@@ -30,8 +30,8 @@
 
 | | |
 | --- | --- |
-| 🔒 **Nothing leaves your device** | Every tool does its work in your browser. There's no server to upload to. |
-| 📟 **Proof on every page** | Each tool page shows a live count of the bytes it sends. It stays at 0. |
+| 🔒 **Your files stay on your device** | The tools do their work in your browser. A few, such as API Tester and AI Chat, send what you enter to a server you choose, and they say so. |
+| 📟 **Proof on every page** | Each tool page shows a live count of the bytes it sends. It stays at 0 unless you choose to send something. |
 | ✈️ **Works offline** | After one visit most tools work with Wi-Fi off; AI tools and a few others need a one-time download first, and each tool's page says which. Install it like an app. |
 | 🤖 **AI that runs locally** | Background removal, transcription, translation, OCR and more run on your device. Models download only when you ask. |
 | 🙅 **No account, no ads** | Open a tool and use it. Favorites and recent tools stay in your browser. |

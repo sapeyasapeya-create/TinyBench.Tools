@@ -22,7 +22,7 @@ export default {
   feed: 'Feed',
   games: 'Games on prathamesh.tools',
   madeBy: 'Made by Prathamesh Shetye',
-  footer: '{n} tools that run in your browser. Nothing is uploaded, nothing to install, and most work offline.',
+  footer: '{n} tools that run in your browser. Your files stay on your device unless you choose to send them. Nothing to install, and most tools work offline.',
 
   language: 'Language',
   /** Shown to someone whose browser prefers this language. {language} is its own name. */
@@ -44,7 +44,7 @@ export default {
   hideTools: 'Hide tools',
   browseTools: 'Browse tools',
   browseToolsIn: 'Browse tools · {category}',
-  sideFoot: 'No uploads · No accounts · Works offline',
+  sideFoot: 'On your device · No accounts · Works offline',
 
   findTool: 'Find a tool',
   searchTools: 'Search tools',

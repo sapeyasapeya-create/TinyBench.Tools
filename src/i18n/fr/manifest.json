@@ -1,5 +1,5 @@
 {
-  "description": "De petits outils pour le travail de tous les jours. Ils fonctionnent dans votre navigateur : rien n’est envoyé, et la plupart fonctionnent hors connexion.",
+  "description": "De petits outils pour le travail de tous les jours. Ils fonctionnent dans votre navigateur, vos fichiers restent sur votre appareil sauf si vous choisissez de les envoyer, et la plupart des outils fonctionnent hors connexion.",
   "wide": "La page d’accueil de TinyBench",
   "narrow": "Fusionner des PDF sur un téléphone"
 }

@@ -82,8 +82,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | --- | --- |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| home | translated and checked by AI |
-| manifest | translated and checked by AI |
+| home | translated |
+| manifest | translated |
 | not-found | translated and checked by AI |
 | privacy | translated |
 | scripts | translated and checked by AI |
