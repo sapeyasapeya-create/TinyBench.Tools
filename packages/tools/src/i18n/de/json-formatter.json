@@ -1,0 +1,13 @@
+{
+  "spaces": {
+    "one": "{n} Leerzeichen",
+    "other": "{n} Leerzeichen"
+  },
+  "tab": "Tab",
+  "minify": "Minimieren",
+  "sortKeys": "Schlüssel sortieren",
+  "validate": "Mit einem Schema prüfen",
+  "input": "Eingabe",
+  "output": "Ausgabe",
+  "outputValid": "Ausgabe <ok>· gültiges JSON</ok>"
+}

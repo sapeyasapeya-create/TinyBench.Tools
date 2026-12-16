@@ -28,7 +28,7 @@ export default function PasswordGenerator() {
   const [mode, setMode] = useState<'chars' | 'words'>('chars');
   const [len, setLen] = useState(20);
   const [opts, setOpts] = useState({ lower: true, upper: true, digits: true, symbols: true, noAmbiguous: false });
-  const [nWords, setNWords] = useState(5);
+  const [nWords, setNWords] = useState(8); // about 68 bits: the meter says Strong
   const [sep, setSep] = useState('-');
   const [capWords, setCapWords] = useState(true);
   const [pw, setPw] = useState('');

@@ -1,0 +1,19 @@
+{
+  "unexpectedChar": "Unerwartetes Zeichen",
+  "openString": "Zeichenkette nicht abgeschlossen",
+  "lineBreak": "Zeilenumbruch in einer Zeichenkette",
+  "controlChar": "Steuerzeichen in einer Zeichenkette",
+  "badUnicode": "Ungültige \\u-Escapesequenz",
+  "badEscape": "Ungültige Escapesequenz",
+  "badNumber": "Ungültige Zahl",
+  "unexpectedEnd": "Unerwartetes Ende des JSON",
+  "trailingComma": "Überflüssiges Komma am Ende",
+  "quoteNames": "Setze Namen in doppelte Anführungszeichen",
+  "quoteStrings": "Setze Zeichenketten in doppelte Anführungszeichen",
+  "expectedName": "Name in Anführungszeichen erwartet",
+  "expectedColon": "„:“ erwartet",
+  "expectedCommaBrace": "„,“ oder „}“ erwartet",
+  "expectedCommaBracket": "„,“ oder „]“ erwartet",
+  "textAfter": "Unerwarteter Text nach dem JSON",
+  "at": "{reason} (Zeile {line}, Spalte {column})"
+}

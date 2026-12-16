@@ -224,5 +224,9 @@ test.describe('Text and security', () => {
     await page.getByRole('button', { name: '↻ New' }).click();
     await expect(pw).not.toHaveText(first);
     await expect(page.getByRole('meter', { name: 'Password strength' })).toHaveAttribute('aria-valuetext', /strong/i);
+    // The page says 8 words make a strong passphrase, so that is what it starts with.
+    await page.getByRole('radio', { name: 'Passphrase', exact: true }).click();
+    await expect(page.getByText('Words: 8')).toBeVisible();
+    await expect(page.getByRole('meter', { name: 'Password strength' })).toHaveAttribute('aria-valuetext', 'Strong');
   });
 });

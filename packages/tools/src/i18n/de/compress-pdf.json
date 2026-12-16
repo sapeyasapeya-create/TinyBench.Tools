@@ -1,0 +1,18 @@
+{
+  "lossless": "Verlustfrei",
+  "losslessNote": "Schreibt die Dateistruktur neu. Text bleibt markierbar. Spart nur wenig.",
+  "balanced": "Ausgewogen",
+  "balancedNote": "Seiten werden zu Bildern mit 150 DPI. Gut für Scans und Fotos.",
+  "strong": "Stark",
+  "strongNote": "Bilder mit 110 DPI. Kleiner, am Bildschirm noch gut lesbar.",
+  "extreme": "Extrem",
+  "extremeNote": "Bilder mit 72 DPI. Die kleinste Stufe, aber Text kann unscharf werden.",
+  "grayscale": "In Graustufen umwandeln (noch kleiner)",
+  "imageNote": "Hinweis: Bei den Stufen mit Bildern lässt sich Text nicht mehr markieren, und Links und Formularfelder werden entfernt.",
+  "compress": "PDF komprimieren",
+  "rewriting": "Wird neu geschrieben …",
+  "compressing": "Seite {page} von {total} wird komprimiert …",
+  "fileName": "{name}-komprimiert.pdf",
+  "alreadyLossless": "Dieses PDF ist auf dieser Stufe schon gut optimiert. Probier „Ausgewogen“ oder „Stark“.",
+  "alreadySmall": "Dieses PDF ist auf dieser Stufe schon gut optimiert. Probier eine stärkere Stufe oder behalte das Original."
+}

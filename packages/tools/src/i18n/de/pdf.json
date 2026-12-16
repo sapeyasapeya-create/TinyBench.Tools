@@ -1,0 +1,8 @@
+{
+  "encodeFailed": "Das Bild konnte nicht erzeugt werden",
+  "locked": "Dieses PDF ist mit einem Passwort geschützt. Entferne zuerst das Passwort mit Unlock PDF.",
+  "damaged": "Dieses PDF konnte nicht gelesen werden. Vielleicht ist es beschädigt.",
+  "notARange": "„{text}“ ist keine Seite und kein Seitenbereich.",
+  "outside": "„{text}“ liegt außerhalb der Seiten 1–{last}.",
+  "noPages": "Gib mindestens eine Seite oder einen Bereich ein."
+}

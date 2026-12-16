@@ -1,0 +1,20 @@
+{
+  "bytesOne": "Byte",
+  "bytesOther": "Byte",
+  "online": "Online",
+  "offline": "Offline, läuft weiter",
+  "iosShare": "Tippe in Safari auf „Teilen“.",
+  "iosAdd": "Wähle „Zum Home-Bildschirm“.",
+  "iosDone": "Tippe auf „Hinzufügen“.",
+  "foxMenu": "Öffne das Firefox-Menü (⋮).",
+  "foxInstall": "Wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“.",
+  "foxNo": "Die Desktop-Version von Firefox kann Websites noch nicht als Apps installieren.",
+  "foxBookmark": "Setze stattdessen ein Lesezeichen für diese Seite: Hast du ein Tool einmal geöffnet, funktioniert es auch offline weiter.",
+  "foxOther": "Oder öffne TinyBench in Chrome, Edge oder Safari, um es zu installieren.",
+  "safariMenu": "Öffne in Safari das Menü „Ablage“.",
+  "safariDock": "Wähle „Zum Dock hinzufügen“.",
+  "safariDone": "Klicke auf „Hinzufügen“.",
+  "menu": "Öffne das Browsermenü (⋮ oder …).",
+  "menuInstall": "Wähle „TinyBench installieren“ oder „Streamen, speichern und teilen“ → „Seite als App installieren“.",
+  "menuHave": "Wenn du das nicht siehst, ist TinyBench vielleicht schon installiert: Schau bei deinen Apps nach."
+}

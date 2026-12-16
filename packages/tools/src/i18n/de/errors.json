@@ -1,0 +1,12 @@
+{
+  "avifFailed": "Der AVIF-Encoder ist fehlgeschlagen.",
+  "heicEmpty": "In dieser Datei wurde kein Bild gefunden.",
+  "heicFailed": "Diese HEIC-Datei konnte nicht decodiert werden.",
+  "downloadFailed": "Das Herunterladen ist fehlgeschlagen (HTTP {status}). Prüfe deine Verbindung und versuch es noch einmal.",
+  "downloadTooBig": "Der Download war größer als erwartet und wurde deshalb verworfen.",
+  "downloadStopped": "Der Download wurde vorzeitig beendet. Versuch es noch einmal, um ihn fortzusetzen.",
+  "downloadChecksum": "Die heruntergeladene Datei passte nicht zu ihrer veröffentlichten Prüfsumme und wurde deshalb verworfen. Versuch es noch einmal.",
+  "modelNotOpen": "Das Modell ist nicht geöffnet.",
+  "speechNotOpen": "Das Sprachmodell für Audio ist nicht geöffnet.",
+  "captionNotOpen": "Das Modell für Bildbeschreibungen ist nicht geöffnet."
+}

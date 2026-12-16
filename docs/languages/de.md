@@ -16,7 +16,7 @@ every page.
 | tool | Tool |
 | flow | Ablauf |
 | on your device | auf deinem Gerät |
-| upload | hochladen |
+| upload | hochladen (verb), Upload (noun): "ohne Upload" |
 | download | herunterladen |
 | browser | Browser |
 | file | Datei |
@@ -36,6 +36,10 @@ its English name.
 
 ## Good to know
 
-- Buttons: verb at the end, "PDFs zusammenfügen".
+- Buttons: verb at the end, "PDF zusammenfügen".
+- "codieren" and "decodieren" with c in text. People also search with k, so both are in the search words.
+- Wi-Fi is "WLAN". A phone is "Handy" for photos and scanning, "Smartphone" for the device itself.
+- A space before % and units ("80 %", "8 MB"), a comma for decimals (0,4), and a space before "…" after a word.
+- Put the names of buttons in quotes inside sentences: Klicke auf „Neu“.
 - Long words break buttons on phones. Prefer two short words ("Maximale Breite") to one long compound.
 - Quotes are „so“.

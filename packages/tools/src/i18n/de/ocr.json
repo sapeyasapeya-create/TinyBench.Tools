@@ -1,0 +1,17 @@
+{
+  "onePage": "Seite {page} hat keine Textebene: Sie besteht wahrscheinlich aus gescannten Bildern. Lies sie mit Texterkennung (OCR), auf diesem Gerät:",
+  "manyPages": {
+    "one": "{n} Seite hat keine Textebene: Sie besteht wahrscheinlich aus gescannten Bildern. Lies sie mit Texterkennung (OCR), auf diesem Gerät:",
+    "other": "{n} Seiten haben keine Textebene: Sie bestehen wahrscheinlich aus gescannten Bildern. Lies sie mit Texterkennung (OCR), auf diesem Gerät:"
+  },
+  "language": "Sprache des Dokuments",
+  "readOne": "Gescannte Seite mit OCR lesen",
+  "readMany": {
+    "one": "{n} gescannte Seite mit OCR lesen",
+    "other": "{n} gescannte Seiten mit OCR lesen"
+  },
+  "progress": "OCR-Fortschritt",
+  "starting": "Texterkennung wird gestartet …",
+  "reading": "Seite {page} wird gelesen ({done} von {total}) …",
+  "noData": "Keine Erkennungsdaten für „{language}“."
+}

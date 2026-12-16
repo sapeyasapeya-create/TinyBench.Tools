@@ -1,0 +1,478 @@
+{
+  "categories": {
+    "pdf": {
+      "name": "PDF",
+      "blurb": "PDFs zusammenfügen, teilen, drehen, nummerieren, komprimieren und umwandeln, ganz privat."
+    },
+    "developer": {
+      "name": "Entwicklung",
+      "blurb": "Formatierer, Umwandler und Decoder für die tägliche Entwicklungsarbeit."
+    },
+    "text": {
+      "name": "Text",
+      "blurb": "Text zählen, bereinigen und umwandeln."
+    },
+    "design": {
+      "name": "Design",
+      "blurb": "Farben, Verläufe, Schatten und Prüfungen der Barrierefreiheit."
+    },
+    "images": {
+      "name": "Bilder",
+      "blurb": "Bilder komprimieren, in der Größe ändern, zuschneiden und umwandeln, ohne sie hochzuladen."
+    },
+    "utilities": {
+      "name": "Nützliches",
+      "blurb": "Umrechner, Rechner und Code-Generatoren."
+    },
+    "security": {
+      "name": "Sicherheit",
+      "blurb": "Passwörter, Hashes und Verschlüsselung, alles lokal auf deinem Gerät."
+    },
+    "media": {
+      "name": "Medien",
+      "blurb": "Audio und Video auf deinem Gerät aufnehmen, zuschneiden und umwandeln."
+    },
+    "ai": {
+      "name": "KI",
+      "blurb": "KI-Modelle auf deinem eigenen Gerät ausführen, mit eigenem Schlüssel mit jedem Modell chatten und KI-Server testen."
+    }
+  },
+  "faq": {
+    "privacy": {
+      "q": "Werden meine Daten irgendwohin hochgeladen?",
+      "a": "Nein. Dieses Tool läuft vollständig in deinem Browser. Nichts, was du eingibst oder öffnest, wird an einen Server gesendet."
+    },
+    "offline": {
+      "q": "Funktioniert es offline?",
+      "a": "Ja. Sobald dein Browser die Website geladen hat, funktioniert sie auch ohne Verbindung weiter. Wenn du TinyBench als App installierst, findest du leicht wieder zurück."
+    },
+    "scripts": {
+      "q": "Kann ich Hindi, Chinesisch, Arabisch oder andere Sprachen verwenden?",
+      "a": "Ja. Einfacher englischer Text verwendet die Standardschrift von PDF. Andere Schriftsysteme (Devanagari und andere indische Schriften, Chinesisch, Japanisch, Koreanisch, Arabisch, Hebräisch, Thailändisch, Kyrillisch, Griechisch und weitere) verwenden Noto Sans. Beim ersten Mal werden nur die Teile der Schrift heruntergeladen, die dein Text braucht. Emojis werden nicht unterstützt."
+    },
+    "network": {
+      "q": "Sendet dieses Tool meine Daten irgendwohin?",
+      "a": "Nur an die Adresse, die du angibst. Anfragen gehen direkt von deinem Browser an diese Adresse. Es gibt keinen Proxy, nichts wird protokolliert, und nichts wird woandershin oder im Hintergrund gesendet. Nur Tools dieser Art nutzen auf dieser Website das Netzwerk, denn das ist ihre Aufgabe."
+    },
+    "aiRecordings": {
+      "q": "Werden meine Aufnahmen zu einem KI-Dienst hochgeladen?",
+      "a": "Nein. Das KI-Modell läuft in deinem Browser, auf deinem eigenen Gerät. Beim ersten Verwenden lädt das Tool die Modelldatei einmalig herunter, von der auf der Seite angezeigten Adresse, und speichert sie in diesem Browser. Danach funktioniert das Tool offline. Deine Aufnahmen werden nie irgendwohin gesendet. Gespeicherte Modelle kannst du in den Einstellungen löschen."
+    },
+    "aiDocuments": {
+      "q": "Werden meine Dokumente zu einem KI-Dienst hochgeladen?",
+      "a": "Nein. Das KI-Modell läuft in deinem Browser, auf deinem eigenen Gerät. Beim ersten Verwenden lädt das Tool die Modelldatei einmalig herunter, von der auf der Seite angezeigten Adresse, und speichert sie in diesem Browser. Danach funktioniert das Tool offline. Deine Dokumente werden nie irgendwohin gesendet. Gespeicherte Modelle kannst du in den Einstellungen löschen."
+    },
+    "aiPhotos": {
+      "q": "Werden meine Fotos zu einem KI-Dienst hochgeladen?",
+      "a": "Nein. Das KI-Modell läuft in deinem Browser, auf deinem eigenen Gerät. Beim ersten Verwenden lädt das Tool die Modelldatei einmalig herunter, von der auf der Seite angezeigten Adresse, und speichert sie in diesem Browser. Danach funktioniert das Tool offline. Deine Fotos werden nie irgendwohin gesendet. Gespeicherte Modelle kannst du in den Einstellungen löschen."
+    },
+    "aiImages": {
+      "q": "Werden meine Bilder zu einem KI-Dienst hochgeladen?",
+      "a": "Nein. Das KI-Modell läuft in deinem Browser, auf deinem eigenen Gerät. Beim ersten Verwenden lädt das Tool die Modelldatei einmalig herunter, von der auf der Seite angezeigten Adresse, und speichert sie in diesem Browser. Danach funktioniert das Tool offline. Deine Bilder werden nie irgendwohin gesendet. Gespeicherte Modelle kannst du in den Einstellungen löschen."
+    }
+  },
+  "offline": {
+    "ready": "Funktioniert offline. Beim ersten Besuch speichert dein Browser die Website automatisch für die Offline-Nutzung.",
+    "online": "Braucht eine Verbindung zu der Adresse, die du eingibst. Ein Server auf deinem eigenen Rechner funktioniert auch ohne Internet.",
+    "aiModel": "Funktioniert offline, nachdem einmalig ein KI-Modell heruntergeladen wurde.",
+    "aiPairs": "Funktioniert offline, nachdem einmalig für jedes Sprachpaar ein KI-Modell heruntergeladen wurde.",
+    "aiSearch": "Funktioniert offline, nachdem einmalig ein KI-Suchmodell heruntergeladen wurde.",
+    "tokenizer": "Funktioniert offline, nachdem einmalig der ausgewählte Tokenizer heruntergeladen wurde.",
+    "pdfEncryption": "Funktioniert offline, nachdem einmalig das Modul für die PDF-Verschlüsselung heruntergeladen wurde.",
+    "textRecognition": "Funktioniert offline, nachdem einmalig die Texterkennungsdaten für deine Sprache heruntergeladen wurden.",
+    "photoDecoders": "Funktioniert offline, nachdem einmalig die HEIC- und RAW-Decoder heruntergeladen wurden.",
+    "aiNames": "Funktioniert offline. Um Namen, Orte und Organisationen zu finden, muss einmalig ein KI-Modell heruntergeladen werden.",
+    "aiVoices": "Funktioniert offline. Für natürliche Stimmen muss einmalig ein KI-Modell heruntergeladen werden.",
+    "aiStudio": "Funktioniert offline. Für Studioqualität muss einmalig ein KI-Modell heruntergeladen werden.",
+    "aiOrRaw": "Funktioniert offline. Für den KI-Modus und RAW-Fotos von Kameras muss einmalig ein KI-Modell oder der RAW-Decoder heruntergeladen werden.",
+    "avif": "Funktioniert offline. Zum Speichern als AVIF muss einmalig der AVIF-Encoder heruntergeladen werden.",
+    "scannedPages": "Funktioniert offline. Um gescannte Seiten zu lesen, müssen einmalig die Texterkennungsdaten für deine Sprache heruntergeladen werden."
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "PDF zusammenfügen",
+      "summary": "Füge mehrere PDFs in beliebiger Reihenfolge zu einem zusammen.",
+      "description": "Füge mehrere PDF-Dateien zu einem Dokument zusammen. Ordne sie vorher in der gewünschten Reihenfolge. Deine Dateien verlassen nie dein Gerät.",
+      "keywords": [
+        "pdf zusammenfügen",
+        "pdf zusammenführen",
+        "pdf verbinden",
+        "pdfs vereinen",
+        "pdf dateien zusammenfügen",
+        "mehrere pdf in eine",
+        "pdf merge"
+      ],
+      "howTo": [
+        "Füge zwei oder mehr PDF-Dateien hinzu.",
+        "Ziehe sie in die richtige Reihenfolge oder nutze die Pfeile.",
+        "Klicke auf „PDF zusammenfügen“. Der Download startet von selbst."
+      ],
+      "about": [
+        "Dieses Tool fügt zwei oder mehr PDF-Dateien in der gewünschten Reihenfolge zu einem Dokument zusammen. Füge so viele Dateien hinzu, wie du möchtest, ziehe sie an ihren Platz oder nutze die Pfeile, und klicke auf „PDF zusammenfügen“. Die Seiten werden unverändert kopiert: Text bleibt markierbar, und nichts wird neu komprimiert oder unscharf.",
+        "Die meisten kostenlosen Websites zum Zusammenfügen von PDFs verlangen, dass du deine Dateien zuerst auf ihren Server hochlädst. Bei einem Vertrag, einem Kontoauszug oder einem medizinischen Formular ist das viel Vertrauen. Hier werden die Dateien in deinem Browser zusammengefügt, auf deinem eigenen Gerät. Sie werden nie hochgeladen. Der Zähler auf dieser Seite zeigt 0 gesendete Bytes, während du sie nutzt, du kannst es also selbst überprüfen.",
+        "Bei jeder Datei siehst du gleich nach dem Hinzufügen die Seitenzahl und weißt so, was du zusammenfügst. Eine Datei, die nicht gelesen werden kann, wird markiert, damit du sie vorher entfernen kannst. Bei PDFs mit Passwortschutz musst du zuerst das Passwort entfernen, mit Unlock PDF. Lesezeichen aus den ursprünglichen Dateien werden nicht in die neue Datei übernommen."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Gibt es eine Grenze für die Dateigröße?",
+          "a": "Nur den Arbeitsspeicher deines Geräts. Sehr große Dateien (Hunderte MB) können auf Smartphones langsam sein."
+        },
+        {
+          "q": "Kann ich PDFs zusammenfügen, ohne sie hochzuladen?",
+          "a": "Ja, genau so funktioniert dieses Tool. Dein Browser liest die Dateien und erstellt das neue PDF auf deinem Gerät. Nichts wird an einen Server gesendet. Das zeigt der Zähler mit 0 Byte auf dieser Seite."
+        },
+        "offline",
+        {
+          "q": "Funktioniert es auf dem Smartphone?",
+          "a": "Ja, in jedem aktuellen Browser auf dem Smartphone. Große Dateien brauchen dort länger, und bei sehr großen (Hunderte MB) kann der Arbeitsspeicher nicht reichen. Ein Computer kommt damit besser zurecht."
+        }
+      ]
+    },
+    "compress-pdf": {
+      "name": "PDF komprimieren",
+      "summary": "Mach PDFs kleiner, für E-Mails und zum Hochladen.",
+      "description": "Verkleinere PDF-Dateien in deinem Browser. Wähle eine verlustfreie Optimierung oder eine starke Komprimierung, die Seiten in optimierte Bilder umwandelt.",
+      "keywords": [
+        "pdf komprimieren",
+        "pdf verkleinern",
+        "pdf kleiner machen",
+        "pdf dateigröße reduzieren",
+        "pdf größe ändern",
+        "pdf optimieren",
+        "pdf für e-mail"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Wähle eine Komprimierungsstufe.",
+        "Klicke auf „PDF komprimieren“, vergleiche die Größen und lade das Ergebnis herunter."
+      ],
+      "about": [
+        "Dieses Tool verkleinert ein PDF, damit es unter die Größengrenze einer E-Mail oder eines Uploads passt. Wähle eine von vier Stufen und vergleiche die neue Größe mit dem Original, bevor du es herunterlädst. Wenn das Ergebnis nicht kleiner ist, sagt dir das Tool Bescheid, und du kannst das Original behalten.",
+        "„Verlustfrei“ schreibt die Struktur der Datei neu und behält alles: Text bleibt markierbar, Links und Formularfelder funktionieren weiter. Meist spart das nur wenig. „Ausgewogen“, „Stark“ und „Extrem“ machen aus jeder Seite ein Bild mit 150, 110 oder 72 DPI. Das verkleinert Scans und PDFs mit vielen Fotos am stärksten, aber Text lässt sich nicht mehr markieren, und Links und Formularfelder werden entfernt. Du kannst die Seiten auch in Graustufen umwandeln, dann wird die Datei noch kleiner.",
+        "Viele Websites zum Komprimieren laden dein PDF auf ihren Server hoch und schicken das Ergebnis zurück. Dieses Tool erledigt alles in deinem Browser. Die Datei verlässt also nie dein Gerät, und der Zähler auf der Seite zeigt 0 hochgeladene Bytes. Das ist wichtig bei Dokumenten wie Gehaltsabrechnungen, Verträgen und Ausweiskopien."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Warum kann ich nach einer starken Komprimierung keinen Text markieren?",
+          "a": "Eine starke Komprimierung macht aus jeder Seite ein Bild. Dadurch werden Scans und PDFs mit vielen Bildern viel kleiner. Nimm die Stufe „Verlustfrei“, wenn der Text markierbar bleiben soll."
+        },
+        {
+          "q": "Welche Stufe soll ich nehmen?",
+          "a": "Beginne bei Scans und Fotos mit „Ausgewogen“: Die Seiten bleiben auch ausgedruckt lesbar. Nimm „Stark“ oder „Extrem“, wenn die Datei viel kleiner sein muss und du sie nur am Bildschirm liest. Nimm „Verlustfrei“ für Textdokumente, bei denen markierbarer Text und Links wichtig sind."
+        },
+        {
+          "q": "Kann ich ein PDF komprimieren, ohne es hochzuladen?",
+          "a": "Ja. Die Komprimierung läuft in deinem Browser, das PDF verlässt also nie dein Gerät. Der Zähler auf dieser Seite zeigt 0 gesendete Bytes: Nichts wird gesendet."
+        },
+        "offline"
+      ]
+    },
+    "pdf-to-text": {
+      "name": "PDF in Text umwandeln",
+      "summary": "Hol den Text aus einem PDF, Seite für Seite.",
+      "description": "Hol die Textebene eines PDFs als reinen Text heraus, mit Seitenmarkierungen, zum Kopieren oder Herunterladen. Funktioniert mit PDFs, deren Text markierbar ist.",
+      "keywords": [
+        "pdf in text umwandeln",
+        "pdf zu text",
+        "text aus pdf extrahieren",
+        "text aus pdf kopieren",
+        "pdf in txt",
+        "pdf texterkennung",
+        "ocr"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Lies oder durchsuche den Text.",
+        "Kopiere ihn oder lade ihn als .txt-Datei herunter."
+      ],
+      "about": [
+        "Dieses Tool holt den Text Seite für Seite aus einem PDF, mit Seitenmarkierungen. So kannst du ihn lesen, durchsuchen, kopieren oder als .txt-Datei speichern. Das ist praktisch, wenn du aus einem Bericht zitieren, den Text einer Broschüre wiederverwenden oder ein Dokument an ein anderes Tool weitergeben willst.",
+        "Die meisten am Computer erstellten PDFs haben eine Textebene, und das Tool liest sie direkt. Gescannte PDFs sind Bilder von Seiten, ohne Textebene. Wenn einige Seiten keinen Text haben, bietet das Tool an, sie mit Texterkennung (OCR) auf deinem Gerät zu lesen. Wähle die Sprache des Dokuments. Beim ersten Mal werden die Erkennungsdaten für diese Sprache einmalig heruntergeladen. Je nachdem, welche der 35 Sprachen du wählst, sind das etwa 0,4 bis 8 MB. Danach kannst du gescannte Seiten auch offline lesen.",
+        "Alles passiert in deinem Browser. Dein PDF wird nie hochgeladen. Deshalb eignet sich das Tool auch für private Dokumente wie Kontoauszüge und Briefe, und der Zähler auf der Seite zeigt 0 gesendete Bytes. Das Layout wird einfach gehalten: Du bekommst reinen Text in Lesereihenfolge, ohne Schriften, Spalten oder Tabellen."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Warum fehlt ein Teil des Textes?",
+          "a": "Eine Seite ohne Textebene ist ein Bild, meist ein Scan. Nutze für diese Seiten die Texterkennung, die das Tool anbietet, und prüfe, ob die Sprache stimmt."
+        },
+        {
+          "q": "Kann es gescannte PDFs lesen?",
+          "a": "Ja. Für Seiten ohne Textebene bietet das Tool Texterkennung (OCR) an, die auf deinem Gerät läuft. Die Sprachdaten dafür werden beim ersten Mal einmalig heruntergeladen und dann in diesem Browser gespeichert."
+        },
+        {
+          "q": "Kann ich ein PDF in Text umwandeln, ohne es hochzuladen?",
+          "a": "Ja. Der Text wird in deinem Browser ausgelesen, das PDF verlässt also nie dein Gerät. Der Zähler auf dieser Seite zeigt 0 gesendete Bytes: Nichts wird gesendet."
+        }
+      ]
+    },
+    "image-compressor": {
+      "name": "Bilder komprimieren",
+      "summary": "Verkleinere JPEG-, PNG- und WebP-Dateien in deinem Browser.",
+      "description": "Komprimiere Bilder lokal, mit einem Qualitätsregler und einer Höchstgröße. Vergleiche die Dateigrößen vor dem Herunterladen.",
+      "keywords": [
+        "bilder komprimieren",
+        "bild komprimieren",
+        "bilder verkleinern",
+        "foto verkleinern",
+        "dateigröße bild reduzieren",
+        "jpg komprimieren",
+        "png komprimieren",
+        "webp"
+      ],
+      "howTo": [
+        "Lege ein oder mehrere Bilder ab.",
+        "Stelle die Qualität und die Höchstlänge der längeren Seite ein.",
+        "Lade die komprimierten Dateien herunter."
+      ],
+      "about": [
+        "Dieses Tool macht JPEG-, PNG- und WebP-Bilder kleiner, für eine Website, eine E-Mail oder ein Formular mit Größengrenze. Lege ein Bild oder viele auf einmal ab, bewege den Qualitätsregler und lege fest, wie lang die längere Seite höchstens sein darf. Die neuen Größen stehen vor dem Herunterladen neben den ursprünglichen.",
+        "Am meisten bewirkt die Qualität bei JPEG und WebP: Mit etwa 70 bis 80 % sieht ein Bild meist aus wie das Original und ist nur einen Bruchteil so groß. PNG ist verlustfrei, deshalb hat der Qualitätsregler darauf keine Wirkung. Wandle es in WebP oder JPEG um, um viel zu sparen, oder verringere seine Abmessungen. Beim erneuten Speichern eines Fotos werden auch seine versteckten Angaben (EXIF) entfernt, etwa die Kamera und der Aufnahmeort.",
+        "Alles passiert in deinem Browser, deine Fotos werden also nie hochgeladen. Viele Websites zum Komprimieren schicken jedes Bild zu ihrem Server und zurück. Hier zeigt der Zähler auf der Seite 0 gesendete Bytes, und du kannst das WLAN ausschalten und weitermachen."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Kann ich Bilder komprimieren, ohne sie hochzuladen?",
+          "a": "Ja. Dein Browser speichert die Bilder auf deinem Gerät neu, sie verlassen es also nie. Der Zähler auf dieser Seite zeigt 0 gesendete Bytes: Nichts wird gesendet."
+        },
+        {
+          "q": "Entfernt es den Standort aus Fotos?",
+          "a": "Ja. Komprimierte Kopien werden ohne die versteckten Angaben des Fotos (EXIF) gespeichert, also auch ohne den GPS-Standort. Die ursprüngliche Datei auf deinem Gerät wird nicht verändert."
+        },
+        "offline"
+      ]
+    },
+    "image-converter": {
+      "name": "Bilder umwandeln",
+      "summary": "Wandle Bilder zwischen PNG, JPEG und WebP um.",
+      "description": "Wandle Bilder direkt in deinem Browser zwischen PNG, JPEG und WebP um, auch viele auf einmal.",
+      "keywords": [
+        "bilder umwandeln",
+        "bild konvertieren",
+        "bilder konvertieren",
+        "png in jpg",
+        "jpg in png",
+        "webp in jpg",
+        "bildformat ändern",
+        "jpeg"
+      ],
+      "howTo": [
+        "Wähle ein Ausgabeformat.",
+        "Lege Bilder ab.",
+        "Lade die umgewandelten Dateien herunter."
+      ],
+      "about": [
+        "Dieses Tool wandelt Bilder in PNG, JPEG oder WebP um, einzeln oder viele auf einmal. Es liest jedes Format, das dein Browser öffnen kann, meist sind das PNG, JPEG, WebP, GIF, BMP, AVIF und SVG. Wähle das Format, lege die Dateien ab und lade sie herunter, einzeln oder alle zusammen.",
+        "Nimm WebP fürs Web: Es ist bei gleicher Qualität meist viel kleiner als JPEG oder PNG. Nimm JPEG, wenn das Bild überall funktionieren soll, und PNG, wenn du scharfe Kanten oder Transparenz brauchst. JPEG kennt keine Transparenz, deshalb bekommen durchsichtige Bereiche die Hintergrundfarbe, die du auswählst. Beim Umwandeln fallen auch die versteckten Angaben des Fotos weg, etwa der Standort.",
+        "HEIC-Fotos vom Handy und RAW-Dateien von Kameras brauchen Decoder, die die meisten Browser nicht haben. Wenn das Tool ein solches Foto nicht lesen kann, bietet es an, es stattdessen in HEIC & RAW Converter zu öffnen. Die Dateien verlassen bei keinem der beiden Tools dein Gerät: Nichts wird hochgeladen, und der Zähler auf der Seite zeigt 0 gesendete Bytes."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Kann ich Bilder umwandeln, ohne sie hochzuladen?",
+          "a": "Ja. Die Umwandlung läuft in deinem Browser auf deinem Gerät, die Bilder verlassen es also nie. Der Zähler auf dieser Seite zeigt 0 gesendete Bytes: Nichts wird gesendet."
+        },
+        {
+          "q": "Kann es HEIC-Fotos vom Handy umwandeln?",
+          "a": "Nur wenn dein Browser HEIC lesen kann, und das können nur manche. Sonst bietet das Tool an, die Fotos in HEIC & RAW Converter zu öffnen. Dieses Tool bringt einen eigenen Decoder mit, der einmalig heruntergeladen wird."
+        },
+        "offline"
+      ]
+    },
+    "image-resizer": {
+      "name": "Bildgröße ändern",
+      "summary": "Ändere die Größe von Bildern in Pixeln oder Prozent, auch viele auf einmal.",
+      "description": "Ändere die Größe von einem oder vielen Bildern in Pixeln oder Prozent. Behalte das Seitenverhältnis bei oder strecke sie auf genaue Maße. Lade sie einzeln oder als ZIP herunter.",
+      "keywords": [
+        "bildgröße ändern",
+        "bild größe ändern",
+        "bilder skalieren",
+        "foto größe ändern",
+        "bild verkleinern",
+        "bild vergrößern",
+        "pixel ändern",
+        "auflösung ändern",
+        "breite",
+        "höhe"
+      ],
+      "howTo": [
+        "Lege Bilder ab.",
+        "Gib eine Breite, eine Höhe oder einen Prozentwert an.",
+        "Klicke auf „Größe … ändern“ und lade das Ergebnis herunter."
+      ],
+      "about": [
+        "Dieses Tool ändert die Größe von einem Bild oder vielen auf einmal. Gib eine Breite oder Höhe an, und die andere Seite passt sich dem Seitenverhältnis an. Du kannst die Bilder auch in einen Rahmen einpassen, sie auf 5 bis 200 % skalieren oder auf genaue Maße strecken. Kleinere Bilder werden nur vergrößert, wenn du es erlaubst oder „Strecken“ wählst.",
+        "JPEG-, PNG- und WebP-Bilder können ihr Format behalten, andere werden zu JPEG. Du kannst auch alle als JPEG, PNG oder WebP speichern, mit einem Qualitätsregler für JPEG und WebP. Lade die Bilder einzeln herunter oder alle zusammen als ZIP. Fotos werden anhand ihrer Ausrichtungsangabe richtig herum gedreht, und die neuen Kopien enthalten keine versteckten Angaben wie den Standort.",
+        "Alles passiert auf deinem Gerät. Die Bilder werden nie auf einen Server hochgeladen, wie es viele andere Websites tun, und der Zähler auf der Seite zeigt 0 gesendete Bytes. Auch große Fotos funktionieren, etwa 20 Megapixel aus einer Handykamera. Auf einem älteren Handy können viele Bilder auf einmal etwas dauern."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Kann ich die Größe von Bildern ändern, ohne sie hochzuladen?",
+          "a": "Ja. Dein Browser ändert die Größe auf deinem Gerät, die Bilder verlassen es also nie. Der Zähler auf dieser Seite zeigt 0 gesendete Bytes: Nichts wird gesendet."
+        },
+        {
+          "q": "Kann ich die Größe von vielen Bildern auf einmal ändern?",
+          "a": "Ja. Lege so viele ab, wie du möchtest. Für alle gelten dieselben Einstellungen, und „Alle herunterladen“ speichert sie in einer ZIP-Datei."
+        },
+        "offline"
+      ]
+    },
+    "json-formatter": {
+      "name": "JSON formatieren",
+      "summary": "JSON formatieren, prüfen und minimieren.",
+      "description": "Formatiere, prüfe und minimiere JSON, mit genauen Angaben, wo ein Fehler steckt. Sortiere Schlüssel und wähle die Einrückung.",
+      "keywords": [
+        "json formatieren",
+        "json formatter",
+        "json prüfen",
+        "json validieren",
+        "json validator",
+        "json lesbar machen",
+        "json minimieren",
+        "json beautifier"
+      ],
+      "howTo": [
+        "Füge dein JSON in die Eingabe ein.",
+        "Wähle eine Einrückung oder „Minimieren“.",
+        "Kopiere das Ergebnis. Bei Fehlern siehst du Zeile und Spalte."
+      ],
+      "about": [
+        "Dieses Tool macht JSON lesbar. Füge es ein, und es wird mit 2 Leerzeichen, 4 Leerzeichen oder Tabs eingerückt oder auf eine Zeile minimiert. Das JSON wird schon beim Tippen geprüft: Wenn etwas nicht stimmt, sagt dir das Tool, was und wo, mit Zeile und Spalte. So findest du das fehlende Komma oder Anführungszeichen.",
+        "„Schlüssel sortieren“ bringt die Schlüssel jedes Objekts in alphabetische Reihenfolge. Das macht es leichter, zwei Versionen zu vergleichen. Wenn das JSON gültig ist, kannst du das Ergebnis kopieren oder das eingefügte JSON in JSON Schema Validator & Generator öffnen, um es mit einem Schema zu prüfen. Die Eingabe folgt dem JSON-Standard: Kommentare und Kommas am Ende sind Fehler, wie in den meisten Programmen, die JSON lesen.",
+        "API-Antworten und Konfigurationsdateien enthalten oft Tokens, Schlüssel und persönliche Daten. Viele Online-Formatierer senden das, was du einfügst, an ihren Server. Dieser hier formatiert es in deinem Browser. Nichts, was du einfügst, verlässt dein Gerät, und der Zähler auf der Seite zeigt 0 gesendete Bytes."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Ist es sicher, API-Schlüssel oder private Daten einzufügen?",
+          "a": "Das JSON wird in deinem Browser formatiert und nie irgendwohin gesendet. Das zeigt der Zähler mit 0 Byte auf dieser Seite. Trotzdem ist es sinnvoll, jeden Schlüssel zu erneuern, den du außerhalb eines Passwort-Managers weitergegeben hast."
+        },
+        {
+          "q": "Warum heißt es, mein JSON sei ungültig?",
+          "a": "Häufige Ursachen sind ein fehlendes Komma, ein Komma am Ende, einfache statt doppelter Anführungszeichen oder Kommentare, die Standard-JSON nicht erlaubt. Die Fehlermeldung nennt die Zeile und Spalte, in der du nachsehen solltest."
+        },
+        "offline"
+      ]
+    },
+    "base64": {
+      "name": "Base64 codieren und decodieren",
+      "summary": "Base64 codieren und decodieren, mit voller Unicode-Unterstützung.",
+      "description": "Wandle Text in Base64 um und zurück, auch in URL-sicheres Base64. Unicode wird korrekt verarbeitet.",
+      "keywords": [
+        "base64 decodieren",
+        "base64 codieren",
+        "base64 dekodieren",
+        "base64 kodieren",
+        "base64 decoder",
+        "base64 encoder",
+        "text in base64",
+        "base64 in text",
+        "url sicher"
+      ],
+      "howTo": [
+        "Wähle „Codieren“ oder „Decodieren“.",
+        "Tippe deine Eingabe ein oder füge sie ein.",
+        "Kopiere die Ausgabe."
+      ],
+      "about": [
+        "Dieses Tool wandelt Text in Base64 um und wieder zurück. Base64 schreibt beliebige Daten nur mit Buchstaben, Ziffern und wenigen Sonderzeichen. So lassen sie sich in E-Mails, URLs, JSON und HTTP-Headern übertragen. Du findest es in Data-URLs, in Headern der Basic-Authentifizierung und in den Teilen eines JWT.",
+        "Der Text wird zuerst als UTF-8 codiert. So überstehen Umlaute, Akzente, nicht lateinische Schriften und Emojis den Weg hin und zurück, was die Browserfunktion btoa allein nicht schafft. Mit „URL-sicher“ werden - und _ statt + und / verwendet und das Füllzeichen = weggelassen, wie in URLs und JWTs. Beim Decodieren funktionieren beide Arten, mit oder ohne Füllzeichen. Das Tool sagt dir, wenn die Eingabe kein gültiges Base64 ist oder keinen Text ergibt.",
+        "Base64 ist eine Codierung, keine Verschlüsselung: Jeder kann es decodieren, es verbirgt also nichts. Wenn du Text schützen musst, nimm stattdessen Encrypt / Decrypt. Was du einfügst, bleibt in deinem Browser und wird nie an einen Server gesendet. Der Zähler auf der Seite zeigt 0 gesendete Bytes."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Ist Base64 eine Verschlüsselung?",
+          "a": "Nein. Base64 ändert nur die Schreibweise der Daten, und jeder kann es decodieren. Um Text geheim zu halten, nimm Encrypt / Decrypt, das ein Passwort verwendet."
+        },
+        {
+          "q": "Was ist URL-sicheres Base64?",
+          "a": "Eine Variante, die - und _ statt + und / verwendet und das Füllzeichen = meist weglässt. So kann das Ergebnis ohne Maskierung in einer URL oder einem Dateinamen stehen. JWTs verwenden sie."
+        },
+        "offline"
+      ]
+    },
+    "password-generator": {
+      "name": "Passwort-Generator",
+      "summary": "Erstelle starke, zufällige Passwörter und Passphrasen, die du dir leicht merken kannst.",
+      "description": "Erstelle Passwörter mit einem kryptografisch sicheren Zufallsgenerator oder Passphrasen aus Wörtern, mit einer Schätzung der Entropie.",
+      "keywords": [
+        "passwort generator",
+        "passwort erstellen",
+        "sicheres passwort",
+        "starkes passwort",
+        "zufälliges passwort",
+        "passwort generieren",
+        "passphrase",
+        "kennwort"
+      ],
+      "howTo": [
+        "Wähle Länge und Zeichenarten oder „Passphrase“.",
+        "Klicke auf „Neu“, wenn du ein anderes möchtest.",
+        "Kopiere das Passwort."
+      ],
+      "about": [
+        "Dieses Tool erstellt zufällige Passwörter und Passphrasen und zeigt, wie stark sie sind. Wähle für ein Passwort eine Länge von 6 bis 128 Zeichen und die Zeichenarten: Kleinbuchstaben, Großbuchstaben, Ziffern und Sonderzeichen. Jede gewählte Art kommt mindestens einmal vor, und du kannst ähnlich aussehende Zeichen wie I, l, 1, O und 0 weglassen. Eine Passphrase besteht aus 3 bis 12 kurzen, gängigen englischen Wörtern mit einem Trennzeichen dazwischen. Sie ist leichter zu tippen und zu merken.",
+        "Die Anzeige der Passwortstärke nennt die Entropie in Bit, berechnet aus der Länge und dem Vorrat an Zeichen oder Wörtern. Jedes Wort bringt etwa 8,5 Bit. Als grobe Orientierung gelten für ein Online-Konto 64 Bit oder mehr als stark und 100 Bit oder mehr als sehr stark. Das voreingestellte Passwort mit 20 Zeichen hat etwa 130 Bit.",
+        "Die Passwörter kommen aus dem kryptografischen Zufallsgenerator deines Browsers, derselben Quelle, die auch für Verschlüsselungsschlüssel verwendet wird, und nicht aus einer vorhersehbaren Folge. Sie entstehen auf deinem Gerät und werden nie irgendwohin gesendet oder gespeichert. Der Zähler auf der Seite zeigt 0 gesendete Bytes. Speichere das Passwort in einem Passwort-Manager, bevor du die Seite schließt."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wie zufällig sind die Passwörter?",
+          "a": "Sie kommen aus dem kryptografischen Zufallsgenerator des Browsers (crypto.getRandomValues)."
+        },
+        {
+          "q": "Ist es sicher, Passwörter online zu erstellen?",
+          "a": "Hier schon: Das Passwort entsteht in deinem Browser, auf deinem Gerät, und wird nie an einen Server gesendet oder gespeichert. Der Zähler mit 0 Byte auf dieser Seite zeigt, dass nichts gesendet wird. Das Tool funktioniert genauso, wenn das WLAN aus ist."
+        },
+        {
+          "q": "Passwort oder Passphrase?",
+          "a": "Eine Passphrase ist leichter zu tippen und zu merken. Nimm 8 oder mehr Wörter, damit sie stark ist. Nimm ein langes, zufälliges Passwort, wenn ein Passwort-Manager es für dich ausfüllt."
+        },
+        "offline"
+      ]
+    },
+    "qr-code-generator": {
+      "name": "QR-Code-Generator",
+      "summary": "Erstelle QR-Codes für Links, Text und WLAN als PNG oder SVG.",
+      "description": "Erstelle QR-Codes für URLs, Text oder WLAN-Netzwerke in eigenen Farben und lade sie als PNG oder SVG herunter.",
+      "keywords": [
+        "qr code generator",
+        "qr code erstellen",
+        "qr-code erstellen",
+        "qr code kostenlos",
+        "wlan qr code",
+        "qr code für link",
+        "svg",
+        "png"
+      ],
+      "howTo": [
+        "Gib einen Link oder Text ein oder trage die WLAN-Daten ein.",
+        "Passe die Farben an und, für ein PNG, die Größe.",
+        "Lade ein PNG oder SVG herunter."
+      ],
+      "about": [
+        "Dieses Tool erstellt einen QR-Code für einen Link, einen beliebigen Text oder ein WLAN. Gib für das WLAN den Netzwerknamen, die Art der Sicherheit und, falls vorhanden, das Passwort ein. Handys, die den Code scannen, können sich dann ohne Tippen verbinden. Wähle die Farben, die PNG-Größe von 128 bis 2048 Pixeln und die Stufe der Fehlerkorrektur, und lade ein PNG oder SVG herunter.",
+        "Mit einer höheren Fehlerkorrektur lässt sich ein Code auch dann noch scannen, wenn ein Teil beschädigt, schmutzig oder von einem Logo verdeckt ist. Dafür wird das Muster dichter. „Mittel“ passt für die meisten Zwecke. Nimm „Hoch“ für Gedrucktes, das verkratzen könnte. Nimm SVG für Druck und Schilder, denn es bleibt in jeder Größe scharf. Achte auf einen starken Kontrast, mit der dunklen Farbe auf hellem Hintergrund, damit jedes Handy den Code lesen kann.",
+        "Die Codes sind statisch: Was du eingibst, steckt im Muster selbst. Es gibt keine Weiterleitung über einen fremden Server. Deshalb laufen die Codes nie ab, können nicht abgeschaltet werden, und niemand verfolgt, wer sie scannt. Dein WLAN-Passwort und deine Links bleiben auf deinem Gerät, während du den Code erstellst. Nichts wird hochgeladen, wie der Zähler auf der Seite zeigt."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Laufen diese QR-Codes ab?",
+          "a": "Nein. Der Link oder Text steckt im Code selbst, ohne Weiterleitungsdienst dazwischen. Der Code funktioniert also, solange es das gibt, worauf er verweist."
+        },
+        {
+          "q": "Ist es sicher, mein WLAN-Passwort einzugeben?",
+          "a": "Der Code entsteht in deinem Browser, und das Passwort wird nie irgendwohin gesendet. Aber jeder, der den Code scannt, kann das Passwort lesen. Zeig ihn deshalb nur Leuten, denen du auch das Passwort geben würdest."
+        },
+        "offline"
+      ]
+    }
+  }
+}

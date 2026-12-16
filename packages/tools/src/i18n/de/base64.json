@@ -1,0 +1,9 @@
+{
+  "encode": "Codieren",
+  "decode": "Decodieren",
+  "urlSafe": "URL-sicher",
+  "swap": "Tauschen",
+  "text": "Text",
+  "notBase64": "Kein gültiges Base64, oder die decodierten Bytes sind kein UTF-8-Text.",
+  "cannotEncode": "Codieren nicht möglich."
+}

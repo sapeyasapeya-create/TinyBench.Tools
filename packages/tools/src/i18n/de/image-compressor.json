@@ -1,0 +1,10 @@
+{
+  "drop": "JPEG-, PNG- oder WebP-Bilder hier ablegen oder <u>auswählen</u>. Sie bleiben auf deinem Gerät.",
+  "maxSize": "Längere Seite, max. Pixel (0 = wie Original)",
+  "pngTip": "Tipp: PNG ist verlustfrei, deshalb wirkt sich die Qualität auf PNGs nicht aus. Mit WebP oder JPEG sparst du viel mehr.",
+  "file": "Datei",
+  "before": "Vorher",
+  "after": "Nachher",
+  "saved": "Gespart",
+  "noSavings": "Nichts gespart"
+}

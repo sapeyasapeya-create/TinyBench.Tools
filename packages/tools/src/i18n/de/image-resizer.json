@@ -1,0 +1,26 @@
+{
+  "drop": "Bilder hier ablegen oder <u>auswählen</u>",
+  "dropMore": {
+    "one": "{n} Bild hinzugefügt. Weitere ablegen oder <u>auswählen</u>",
+    "other": "{n} Bilder hinzugefügt. Weitere ablegen oder <u>auswählen</u>"
+  },
+  "unreadable": "{name} konnte nicht gelesen werden. Vielleicht unterstützt dieser Browser das Format nicht.",
+  "width": "Breite",
+  "height": "Höhe",
+  "fit": "Einpassen",
+  "percent": "Prozent",
+  "stretch": "Strecken",
+  "scale": "Skalierung: {percent} %",
+  "widthPx": "Breite (px)",
+  "heightPx": "Höhe (px)",
+  "format": "Format",
+  "enlarge": "Kleine Bilder vergrößern erlauben",
+  "save": "Speichern",
+  "resize": {
+    "one": "Größe von {n} Bild ändern",
+    "other": "Größe von {n} Bildern ändern"
+  },
+  "resizing": "Größe wird geändert …",
+  "downloadZip": "Alle herunterladen (ZIP)",
+  "zipName": "bilder-neue-groesse.zip"
+}

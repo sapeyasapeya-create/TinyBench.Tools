@@ -1,0 +1,23 @@
+{
+  "link": "Link / Text",
+  "wifi": "WLAN",
+  "linkLabel": "Link oder Text",
+  "ssid": "Netzwerkname (SSID)",
+  "security": "Sicherheit",
+  "none": "Keine",
+  "password": "Passwort",
+  "hidden": "Verstecktes Netzwerk",
+  "foreground": "Vordergrund",
+  "background": "Hintergrund",
+  "correction": "Fehlerkorrektur",
+  "low": "Niedrig (7 %)",
+  "medium": "Mittel (15 %)",
+  "quartile": "Höher (25 %)",
+  "high": "Hoch (30 %)",
+  "size": "PNG-Größe: {pixels} px",
+  "preview": "Vorschau des QR-Codes",
+  "empty": "Gib etwas ein, das in den Code soll",
+  "downloadPng": "PNG herunterladen",
+  "downloadSvg": "SVG herunterladen",
+  "fileName": "qr-code"
+}

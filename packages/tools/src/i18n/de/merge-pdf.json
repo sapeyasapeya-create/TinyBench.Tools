@@ -1,0 +1,8 @@
+{
+  "drop": "PDF-Dateien hier ablegen oder <u>auswählen</u>. Füge so viele hinzu, wie du möchtest.",
+  "merge": "PDF zusammenfügen",
+  "merging": "Wird zusammengefügt …",
+  "fileName": "zusammengefuegt.pdf",
+  "again": "Noch einmal herunterladen ({size})",
+  "unreadable": "Entferne Dateien, die nicht gelesen werden können, um fortzufahren."
+}

@@ -7,6 +7,7 @@ import { test, expect, overflow } from '../helpers';
 const LANGUAGES = [
   { code: 'es', counts: 'prevalece la versión en inglés', byAi: 'tradujo una IA', merge: 'Unir PDF', merged: 'unido.pdf', input: 'Entrada', error: /línea 1, columna \d/, strong: /Muy fuerte/, search: 'juntar pdf', sample: ['mañana', 'bWHDsWFuYQ=='] },
   { code: 'pt-BR', counts: 'prevalece a versão em inglês', byAi: 'traduzida por IA', merge: 'Juntar PDF', merged: 'pdf-unido.pdf', input: 'Entrada', error: /linha 1, coluna \d/, strong: /Muito forte/, search: 'unir pdf', sample: ['amanhã', 'YW1hbmjDow=='] },
+  { code: 'de', counts: 'gilt die englische Fassung', byAi: 'von einer KI übersetzt', merge: 'PDF zusammenfügen', merged: 'zusammengefuegt.pdf', input: 'Eingabe', error: /Zeile 1, Spalte \d/, strong: /Sehr stark/, search: 'pdf verbinden', sample: ['schön', 'c2Now7Zu'] },
 ];
 
 for (const l of LANGUAGES) test.describe(l.code, () => {
