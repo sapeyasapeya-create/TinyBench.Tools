@@ -75,7 +75,7 @@
 
 ## 🏠 Self-host
 
-The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. From version 1.2.0 it includes the Spanish and Brazilian Portuguese pages; German follows in the next release. It comes in two versions, both for amd64 and arm64 (sizes are the download):
+The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. From version 1.2.0 it includes the Spanish and Brazilian Portuguese pages, and from 1.3.0 the German ones too. It comes in two versions, both for amd64 and arm64 (sizes are the download):
 
 | Image | Size | AI models |
 |---|---|---|
