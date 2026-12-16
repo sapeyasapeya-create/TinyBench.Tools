@@ -37,7 +37,7 @@ const jsonLd = {
 const h = (heights as Record<string, { phone: number; wide: number }>)[tool.slug];
 const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` : undefined;
 ---
-<Base title={t('title', { tool: tool.name })} description={tool.description} cat={tool.category} ogCard={tool.slug} jsonLd={jsonLd}>
+<Base title={t(tool.network || tool.provider ? 'titleSends' : 'title', { tool: tool.name })} description={tool.description} cat={tool.category} ogCard={tool.slug} jsonLd={jsonLd}>
   <div class="tb-shell">
     <SidePanel client:idle current={tool.slug} open={tool.category} newSlugs={newSlugs} />
     <div class="tb-main">

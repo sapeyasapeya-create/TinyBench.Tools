@@ -1,7 +1,7 @@
 import { withMessages } from '../../i18n/load';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import ModelPanel from '../../components/ModelPanel';
-import { LlmSettings, useLlm } from '../../components/LlmEngine';
+import { dropNote, LlmSettings, useLlm } from '../../components/LlmEngine';
 import ChatMarkdown from '../../components/ChatMarkdown';
 import { Button, Dropzone, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Stack } from '../../components/ds';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
@@ -158,7 +158,7 @@ export default function AskDocuments() {
         <ModelPanel model={embedModel} />
       </Panel>
 
-      <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,text/plain,text/markdown" onFiles={add}>
+      <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,text/plain,text/markdown" onFiles={add} note={dropNote(mode === 'provider')}>
         {docs.length ? <>{docs.length} document{docs.length > 1 ? 's' : ''} added: drop more, or <u>browse</u></> : <>Drop PDFs, text or Markdown files, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

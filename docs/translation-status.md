@@ -8,7 +8,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| category | translated and checked by AI |
+| category | translated |
 | drop | translated and checked by AI |
 | home | translated |
 | manifest | translated |
@@ -17,7 +17,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | scripts | translated |
 | settings | translated |
 | shell | translated |
-| tool | translated and checked by AI |
+| tool | translated |
 | ai-model | translated |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
@@ -44,7 +44,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| category | translated and checked by AI |
+| category | translated |
 | drop | translated and checked by AI |
 | home | translated |
 | manifest | translated |
@@ -80,7 +80,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| category | translated and checked by AI |
+| category | translated |
 | drop | translated and checked by AI |
 | home | translated |
 | manifest | translated |
@@ -89,7 +89,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | scripts | translated and checked by AI |
 | settings | translated |
 | shell | translated |
-| tool | translated and checked by AI |
+| tool | translated |
 | ai-model | translated |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
@@ -116,7 +116,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| category | translated and checked by AI |
+| category | translated |
 | drop | translated and checked by AI |
 | home | translated |
 | manifest | translated |
@@ -125,7 +125,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | scripts | translated |
 | settings | translated |
 | shell | translated |
-| tool | translated and checked by AI |
+| tool | translated |
 | ai-model | translated |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |

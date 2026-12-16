@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ChatMarkdown from '../../components/ChatMarkdown';
 import ListenButton from '../../components/ListenButton';
-import { LlmSettings, useLlm } from '../../components/LlmEngine';
+import { dropNote, LlmSettings, useLlm } from '../../components/LlmEngine';
 import { Button, Checkbox, CopyButton, Dropzone, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Stack } from '../../components/ds';
 import { ACTIONS, SYSTEM, action, maxTokens, promptFor, split, tidy, words, type ActionId } from '../../lib/rewrite';
 import { diffWords } from '../../lib/diff';
@@ -128,7 +128,7 @@ export default function SummarizeRewrite() {
         <textarea id="sr-text" rows={10} value={text} onChange={(e) => { setText(e.target.value); setFileNote(''); }} placeholder="Paste an article, notes, an email, a report…" />
       </Field>
       <Row align="center">
-        <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" onFiles={open} multiple={false}>
+        <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" onFiles={open} multiple={false} note={dropNote(llm.engine === 'provider')}>
           Or drop a PDF, text or Markdown file, or <u>browse</u>
         </Dropzone>
         {!text && <Button compact onClick={() => setText(SAMPLE)}>Try a sample</Button>}

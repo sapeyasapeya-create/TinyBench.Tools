@@ -47,6 +47,11 @@ const networkFaq = {
   q: 'Does this tool send my data anywhere?',
   a: 'Only where you point it. Requests go straight from your browser to the address you enter, with no proxy, and none of it goes to TinyBench. If that server redirects a request, your browser follows it. This is the one kind of tool on this site that sends what you enter, because that is its job.',
 };
+/** For tools that can use the user's own AI provider. */
+const providerFaq = {
+  q: 'Can my AI provider see what I send?',
+  a: 'Yes. If you use your own AI provider, it can read everything you send it, and it may keep it or use it to train AI. That depends on its privacy terms, so check them first. TinyBench never receives any of it. A model on your own device avoids this.',
+};
 
 const aiFaqs = { recordings: onDeviceAi('recordings'), documents: onDeviceAi('documents'), photos: onDeviceAi('photos'), images: onDeviceAi('images') };
 
@@ -794,6 +799,7 @@ export const tools = [
     howTo: ['Choose AI on this device (download the model once) or your own AI provider.', 'Paste your text, or drop a PDF, text or Markdown file.', 'Pick an action, such as Key points, Fix grammar or Email. The result appears as it is written; stop it at any time, then copy it.'],
     faq: [
       { q: 'Is my text sent anywhere?', a: 'Not with AI on this device: the model runs in your browser and the text never leaves it. If you choose your own AI provider, the text goes straight from your browser to that provider and nowhere else.' },
+      providerFaq,
       { q: 'How long can the text be?', a: 'As long as you like. Long texts are worked through in parts: summaries are built from each part’s key points, and rewrites are done part by part.' },
       { q: 'Which model runs on my device?', a: 'A small open language model (Apache-2.0), downloaded once and stored in your browser. It is shared with Ask Your Documents, so you only download it once. It is fastest with WebGPU.' },
       { q: 'Can I see what a rewrite changed?', a: 'Yes. Rewrites and grammar fixes are shown with the removed words struck through and the new ones highlighted. Untick Show changes for the clean text.' },
@@ -812,6 +818,7 @@ export const tools = [
     howTo: ['Download the search model once (about 24 MB) and drop your documents; they are indexed in the browser.', 'Choose how to answer: search only, an AI model on this device, or your own AI provider.', 'Ask a question. The answer lists its sources; open one to go to that page.'],
     faq: [
       { q: 'Do my documents get uploaded?', a: 'No. Reading, indexing and searching all happen in your browser, and the index is kept only in this tab. With “AI on this device” nothing leaves your computer at all. With “Your AI provider”, only your question and the few matching passages are sent, to the address you set up in AI Chat, never the whole files.' },
+      providerFaq,
       { q: 'How good are the answers?', a: 'The on-device models are small: good at finding and restating facts that are in your documents, weaker at long reasoning. The sources are always shown, so check them. For harder questions, use your own AI provider, or Search only to read the passages yourself.' },
       { q: 'What can it read?', a: 'PDFs with text, plain text and Markdown files. Scanned PDF pages can be read with OCR first, right in the tool. Search works best in English.' },
     ],
@@ -828,6 +835,7 @@ export const tools = [
     howTo: ['Pick a connection (or add one under Connections), paste your API key, and load the models.', 'Type a message: Enter sends, Shift+Enter adds a line, Esc stops a reply.', 'Edit a past message to branch the chat, use the arrows to switch between versions, and export chats as Markdown or JSON.'],
     faq: [
       networkFaq,
+      providerFaq,
       { q: 'Where is my API key kept?', a: 'Only in this browser. By default it is kept for this session and forgotten when you close the browser; tick “Save the key” to keep it. Anyone who can use this browser profile could read a saved key, so prefer keys with a spending limit. “Forget all keys” removes every key at once.' },
       { q: 'Why does a provider fail with a CORS error?', a: 'Some providers don’t accept calls from web pages. The Anthropic Messages API does. For local servers, allow this site: set OLLAMA_ORIGINS for Ollama, or turn on “Enable CORS” in LM Studio’s server settings.' },
       { q: 'Can it work offline?', a: 'Yes, with a model running on your own computer (for example Ollama or LM Studio). The page itself works offline, and nothing leaves your machine.' },

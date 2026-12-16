@@ -82,6 +82,12 @@ test('privacy: lists every tool that uses the network (#16)', async ({ page }) =
     await expect(page.locator(`[data-testid="network-tools"] a[href="/tools/${slug}/"]`)).toHaveCount(1);
     expect(await (await page.request.get(`/tools/${slug}/`)).text()).toContain('If you choose your own AI provider');
   }
+  await expect(page.locator('[data-testid="network-tools"]')).toContainText('that provider can read everything you send it');
+  // A tool that can send what you enter doesn't promise "no upload" in its title.
+  for (const t of tools) {
+    const title = (await (await page.request.get(`/tools/${t.slug}/`)).text()).match(/<title>(.*?)<\/title>/)![1];
+    expect(title.includes('no upload'), t.slug).toBe(!t.network && !t.provider);
+  }
 });
 
 test('offline marks: the registry matches the code, and the pages show them (#21)', async ({ page }) => {

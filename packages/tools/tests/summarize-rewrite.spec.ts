@@ -60,8 +60,11 @@ test('on this device: key points of a pasted text, streamed from the local model
 test('your provider: grammar fix shown as a word diff; only the text is sent', async ({ page }) => {
   const bodies = await withProvider(page, () => ['Sure! Here is the corrected text:\n\n', 'They’re going to the store tomorrow, ', 'and we’ll meet them there.']);
   await openTool(page, 'summarize-rewrite');
+  await expect(page.locator('.dz-sub')).toContainText('Nothing is uploaded');
   await page.getByRole('radio', { name: 'Your AI provider' }).click();
   await expect(page.getByTestId('network-note')).toContainText('localhost:9999');
+  await expect(page.getByTestId('provider-warning')).toContainText('runs on your own device');
+  await expect(page.locator('.dz-sub')).toContainText('Adding a file sends nothing');
   await page.getByLabel('Your text').fill('Their going to the store tomorow, and we will meet them their.');
   await page.getByRole('button', { name: 'Fix grammar' }).click();
   const diff = page.getByTestId('sr-diff');

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Button, Checkbox, downloadBlob, ErrorText, Field, Fixed, IconButton, Note, Panel, Row, Stack } from '../../components/ds';
 import ChatMarkdown from '../../components/ChatMarkdown';
 import NetworkNote from '../../components/NetworkNote';
+import ProviderWarning from '../../components/ProviderWarning';
 import {
   DEFAULT_MODEL, PRESETS, addNode, allConversations, deepest, deleteConversation, explainError, exportJson, forgetAllKeys, getKey, isLocal,
   listModels, loadProfiles, newConversation, parseImport, path, putConversation, saveProfiles, setKey, siblings, streamChat,
@@ -263,6 +264,7 @@ export default function AiChat() {
             </Row>
           )}
           <NetworkNote what="your messages" />
+          <ProviderWarning baseUrl={profile.baseUrl} />
           {modelErr.length > 0 && <div className="api-fail" role="alert"><ErrorText>{modelErr[0]}</ErrorText><ul>{modelErr.slice(1).map((m) => <li key={m}>{m}</li>)}</ul></div>}
           {manage && (
             <fieldset className="sf-object ai-manage">

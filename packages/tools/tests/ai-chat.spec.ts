@@ -47,6 +47,7 @@ async function mockAnthropic(page: Page) {
 async function open(page: Page, key = 'sk-test') {
   await openTool(page, 'ai-chat');
   await expect(page.getByTestId('network-note')).toBeVisible();
+  await expect(page.getByTestId('provider-warning')).toContainText('can read everything you send it');
   if (key) await page.locator('#ai-key').fill(key);
 }
 async function say(page: Page, text: string) {

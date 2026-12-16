@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ModelPanel from './ModelPanel';
 import Icon from './Icon';
+import ProviderWarning from './ProviderWarning';
 import { Field, Fixed, Note, Row, Segmented } from './ds';
 import { checkModel, deviceInfo, useModel, type ModelState } from '../lib/ai-runtime';
 import { isModelSaved, modelSpec } from '../lib/ai-models';
@@ -111,6 +112,9 @@ export function useLlm(initial: Engine = 'local'): Llm {
   return { engine, setEngine, local, setLocal, model, profiles, profile, setProfileId, ready, host, generate, stop };
 }
 
+/** For the file box: undefined (the usual "Nothing is uploaded") unless the text can go to a provider. */
+export const dropNote = (provider: boolean) => (provider ? t('dropProvider') : undefined);
+
 /** The model or provider settings for the chosen engine. `sends` says what goes to a provider. */
 export function LlmSettings({ llm, sends, id = 'llm' }: { llm: Llm; sends: string; id?: string }) {
   if (llm.engine === 'local') {
@@ -140,6 +144,7 @@ export function LlmSettings({ llm, sends, id = 'llm' }: { llm: Llm; sends: strin
         <Icon name="network" size={15} />
         <span>{t.rich('sends', MARKS, { what: sends, host: llm.host })}</span>
       </p>
+      {llm.profile && <ProviderWarning baseUrl={llm.profile.baseUrl} />}
       {llm.profile && !llm.profile.keyless && !getKey(llm.profile.id) && <Note>{t.rich('addKey', { link: chatLink })}</Note>}
     </>
   );

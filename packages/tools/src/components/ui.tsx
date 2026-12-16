@@ -57,7 +57,7 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
   );
 }
 
-export function Dropzone({ accept, multiple = true, onFiles, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; children?: ReactNode }) {
+export function Dropzone({ accept, multiple = true, onFiles, note, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; /** Instead of "Nothing is uploaded", for a tool where that isn't the whole story. */ note?: string; children?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
   // Files handed over from another page (e.g. a site's "drop a file" router) open here, once.
   const slug = useToolSlug();
@@ -92,7 +92,7 @@ export function Dropzone({ accept, multiple = true, onFiles, children }: { accep
       </div>
       <div>
         <span className="dz-title">{children ?? t.rich(multiple ? 'dropFiles' : 'dropFile', MARKS)}</span>
-        <span className="dz-sub">{t('dropPrivate')}</span>
+        <span className="dz-sub">{note ?? t('dropPrivate')}</span>
       </div>
       <div className="dz-over" aria-hidden="true">
         <span className="tile solid"><Icon name="download" size={22} stroke={2.2} /></span>

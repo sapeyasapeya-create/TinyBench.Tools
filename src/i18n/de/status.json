@@ -1,6 +1,6 @@
 {
   "category": {
-    "title": "checked:d3b2fcb2",
+    "title": "draft:986d5d81",
     "description": "checked:4ef6c098"
   },
   "drop": {
@@ -96,6 +96,7 @@
     "networkLead": "checked:346b4de9",
     "networkTools": "draft:d0b940b8",
     "providerTools": "draft:a1c40cf1",
+    "providerReads": "draft:5cf818ce",
     "modelsSite": "draft:19a1ddb9",
     "modelsServer": "draft:41ba8a70",
     "modelsHub": "draft:a9d2d757",
@@ -271,6 +272,7 @@
   },
   "tool": {
     "title": "checked:35724062",
+    "titleSends": "draft:df87bd95",
     "how": "checked:8adffc57",
     "privacy": "checked:d4e11841",
     "offline": "checked:cff17bc0",

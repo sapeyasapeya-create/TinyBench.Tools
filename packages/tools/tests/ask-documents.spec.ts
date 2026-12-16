@@ -92,7 +92,7 @@ test('AI on this device: the answer streams in, with its sources', async ({ page
   await page.getByRole('radio', { name: 'AI on this device' }).click();
   await expect(page.getByTestId('model-panel').last()).toHaveAttribute('data-status', 'ready');
   await page.getByLabel('Your question').fill('Can I keep a large dog?');
-  await page.getByRole('button', { name: 'Ask' }).click();
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
   await expect(page.getByTestId('ask-answer')).toContainText('Found it.', { timeout: 60_000 });
   await expect(page.getByTestId('ask-answer')).toContainText('on this device');
   await expect(page.getByTestId('ask-sources').locator('li').first().getByRole('link')).toHaveText('handbook.pdf, page 27');
@@ -111,10 +111,13 @@ test('your AI provider: only the question and matching passages are sent', async
   await searchModel(page);
   await page.locator('.dropzone input[type=file]').first().setInputFiles({ name: 'handbook.pdf', mimeType: 'application/pdf', buffer: await handbook() });
   await expect(page.getByTestId('ask-indexed')).toBeVisible({ timeout: 120_000 });
+  await expect(page.locator('.dz-sub')).toContainText('Nothing is uploaded');
   await page.getByRole('radio', { name: 'Your AI provider' }).click();
   await expect(page.getByTestId('network-note')).toContainText('localhost:9999');
+  await expect(page.getByTestId('provider-warning')).toContainText('runs on your own device');
+  await expect(page.locator('.dz-sub')).toContainText('Adding a file sends nothing');
   await page.getByLabel('Your question').fill('How much is the late fee?');
-  await page.getByRole('button', { name: 'Ask' }).click();
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
   await expect(page.getByTestId('ask-answer')).toContainText('The late fee is 75 dollars.');
   await expect(page.getByTestId('ask-answer')).toContainText('Answered by Test server (test-model)');
   expect(body).toContain('How much is the late fee?');
