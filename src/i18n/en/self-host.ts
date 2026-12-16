@@ -3,7 +3,7 @@ export default {
   title: 'Self-host TinyBench · TinyBench.Tools',
   description: 'Run all {n} TinyBench tools on your own server: a small container image for amd64 and arm64, with no visit counter and no outside requests.',
   heading: 'Self-host TinyBench',
-  lead: 'Run the whole site on your own machine. The container image is about a 42 MB download, works on amd64 and arm64, has no visit counter, and makes no requests to other sites on its own.',
+  lead: 'Run the whole site on your own machine. The container image is about a 42 MB download, works on amd64 and arm64, has no visit counter, and makes no requests to other sites on its own. From version 1.2.0 it includes the Spanish and Brazilian Portuguese pages.',
 
   start: 'Start it',
   startText: 'Then open <code>http://localhost:8080</code>. Or use <compose>the compose file</compose> from the repo:',

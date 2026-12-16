@@ -45,7 +45,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | --- | --- |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| home | translated and checked by AI |
+| home | translated |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
 | privacy | translated |
