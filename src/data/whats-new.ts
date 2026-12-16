@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-16T20:02:00Z',
+    title: 'Clearer privacy wording',
+    href: '/privacy/',
+    text: 'AI Chat, Summarize & Rewrite and Ask Your Documents now warn you that your own AI provider can read what you send it, and may keep it or use it to train AI. The site also says “Your files stay on your device unless you choose to send them” instead of “Nothing is uploaded”, because a few tools can send what you enter to a server you choose.',
+  },
+  {
     date: '2026-12-16T08:59:00Z',
     title: 'TinyBench in French',
     href: '/fr/',
