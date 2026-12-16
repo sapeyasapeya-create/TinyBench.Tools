@@ -9,7 +9,7 @@ export default {
   startText: 'Then open <code>http://localhost:8080</code>. Or use <compose>the compose file</compose> from the repo:',
 
   ai: 'AI models',
-  aiText: 'The default image leaves out the AI models. An AI tool downloads its model the first time you choose to, from TinyBench\'s copy on a public model-hosting site, and keeps it in your browser. To have the container serve every model itself, so the AI tools never reach another site, use <code>{image}:latest-ai</code> instead: about a 193 MB download. Use it if the browsers you open TinyBench in can\'t reach the internet.',
+  aiText: 'The default image leaves out the AI models. An AI tool downloads its model the first time you choose to, from TinyBench\'s copy on a public model-hosting site, and keeps it in your browser. To have the container serve the smaller models itself, use <code>{image}:latest-ai</code> instead: about a 193 MB download. It covers text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest models, for translation, text to speech, writing text and a few others, still download from that site the first time you choose to use one. After that they work offline too.',
 
   https: 'From other devices, use HTTPS',
   httpsText: 'Browsers allow the AI tools (they save models on the device) and offline use only on <code>https://</code> or <code>localhost</code>. At a plain <code>http://</code> network address, like <code>http://192.168.1.20:8080</code>, the other tools work but the AI tools won\'t run. Put the container behind your HTTPS reverse proxy; any domain or port works.',
