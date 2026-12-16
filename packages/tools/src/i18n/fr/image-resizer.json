@@ -1,0 +1,26 @@
+{
+  "drop": "Déposez des images ici, ou <u>parcourez</u> vos fichiers",
+  "dropMore": {
+    "one": "{n} image ajoutée. Déposez-en d’autres, ou <u>parcourez</u> vos fichiers",
+    "other": "{n} images ajoutées. Déposez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "unreadable": "Impossible de lire {name}. Ce navigateur ne prend peut-être pas ce format en charge.",
+  "width": "Largeur",
+  "height": "Hauteur",
+  "fit": "Cadre",
+  "percent": "Pourcentage",
+  "stretch": "Étirer",
+  "scale": "Échelle : {percent} %",
+  "widthPx": "Largeur (px)",
+  "heightPx": "Hauteur (px)",
+  "format": "Format",
+  "enlarge": "Autoriser l’agrandissement des petites images",
+  "save": "Enregistrer",
+  "resize": {
+    "one": "Redimensionner {n} image",
+    "other": "Redimensionner {n} images"
+  },
+  "resizing": "Redimensionnement…",
+  "downloadZip": "Tout télécharger (ZIP)",
+  "zipName": "images-redimensionnees.zip"
+}

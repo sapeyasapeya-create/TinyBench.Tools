@@ -98,7 +98,7 @@
   const fmt = (n) => (n < 1000 ? `${n} ${n === 1 ? s('bytesOne', 'byte') : s('bytesOther', 'bytes')}` : n < 1e6 ? `${one(n / 1e3)} KB` : `${one(n / 1e6)} MB`);
   const paint = () => {
     document.querySelectorAll('[data-tb-sent]').forEach((el) => {
-      el.textContent = fmt(state.bytes);
+      if (state.bytes) el.textContent = fmt(state.bytes); // until then, the page's own "0 bytes": its grammar differs by language
       el.closest('[data-tb-meter]')?.toggleAttribute('data-sent', state.bytes > 0);
     });
     document.querySelectorAll('[data-tb-online]').forEach((el) => {

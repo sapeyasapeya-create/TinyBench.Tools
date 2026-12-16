@@ -1,0 +1,17 @@
+{
+  "onePage": "La page {page} n’a pas de couche de texte : il s’agit probablement d’images scannées. Lisez-la avec la reconnaissance de texte (OCR), sur cet appareil :",
+  "manyPages": {
+    "one": "{n} page n’a pas de couche de texte : il s’agit probablement d’images scannées. Lisez-la avec la reconnaissance de texte (OCR), sur cet appareil :",
+    "other": "{n} pages n’ont pas de couche de texte : il s’agit probablement d’images scannées. Lisez-les avec la reconnaissance de texte (OCR), sur cet appareil :"
+  },
+  "language": "Langue du document",
+  "readOne": "Lire la page scannée (OCR)",
+  "readMany": {
+    "one": "Lire {n} page scannée (OCR)",
+    "other": "Lire {n} pages scannées (OCR)"
+  },
+  "progress": "Progression de l’OCR",
+  "starting": "Démarrage de la reconnaissance de texte…",
+  "reading": "Lecture de la page {page} ({done} sur {total})…",
+  "noData": "Aucune donnée de reconnaissance pour « {language} »."
+}

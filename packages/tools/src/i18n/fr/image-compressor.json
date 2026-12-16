@@ -1,0 +1,10 @@
+{
+  "drop": "Déposez des images JPEG, PNG ou WebP ici, ou <u>parcourez</u> vos fichiers. Elles restent sur votre appareil.",
+  "maxSize": "Côté le plus long, en pixels (0 = taille d’origine)",
+  "pngTip": "Conseil : le PNG est sans perte, la qualité n’a donc aucun effet sur les PNG. Choisissez WebP ou JPEG pour gagner beaucoup de place.",
+  "file": "Fichier",
+  "before": "Avant",
+  "after": "Après",
+  "saved": "Gain",
+  "noSavings": "Aucun gain"
+}

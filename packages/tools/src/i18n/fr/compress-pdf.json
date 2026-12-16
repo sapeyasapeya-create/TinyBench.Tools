@@ -1,0 +1,18 @@
+{
+  "lossless": "Sans perte",
+  "losslessNote": "Réécrit la structure du fichier. Le texte reste sélectionnable. Gain faible.",
+  "balanced": "Équilibrée",
+  "balancedNote": "Les pages deviennent des images à 150 PPP. Idéal pour les scans et les photos.",
+  "strong": "Forte",
+  "strongNote": "Images à 110 PPP. Plus léger, encore lisible à l’écran.",
+  "extreme": "Extrême",
+  "extremeNote": "Images à 72 PPP. Compression maximale, le texte peut devenir flou.",
+  "grayscale": "Convertir en niveaux de gris (encore plus léger)",
+  "imageNote": "Remarque : avec les niveaux qui créent des images, le texte n’est plus sélectionnable, et les liens et les champs de formulaire sont supprimés.",
+  "compress": "Compresser un PDF",
+  "rewriting": "Réécriture…",
+  "compressing": "Compression de la page {page} sur {total}…",
+  "fileName": "{name}-compresse.pdf",
+  "alreadyLossless": "Ce PDF est déjà bien optimisé à ce niveau. Essayez « Équilibrée » ou « Forte ».",
+  "alreadySmall": "À ce niveau, ce PDF ne devient pas vraiment plus léger. Gardez l’original ou essayez, si possible, un niveau plus fort."
+}

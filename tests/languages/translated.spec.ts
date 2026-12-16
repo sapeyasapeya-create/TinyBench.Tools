@@ -8,6 +8,7 @@ const LANGUAGES = [
   { code: 'es', counts: 'prevalece la versión en inglés', byAi: 'tradujo una IA', merge: 'Unir PDF', merged: 'unido.pdf', input: 'Entrada', error: /línea 1, columna \d/, strong: /Muy fuerte/, search: 'juntar pdf', sample: ['mañana', 'bWHDsWFuYQ=='] },
   { code: 'pt-BR', counts: 'prevalece a versão em inglês', byAi: 'traduzida por IA', merge: 'Juntar PDF', merged: 'pdf-unido.pdf', input: 'Entrada', error: /linha 1, coluna \d/, strong: /Muito forte/, search: 'unir pdf', sample: ['amanhã', 'YW1hbmjDow=='] },
   { code: 'de', counts: 'gilt die englische Fassung', byAi: 'von einer KI übersetzt', merge: 'PDF zusammenfügen', merged: 'zusammengefuegt.pdf', input: 'Eingabe', error: /Zeile 1, Spalte \d/, strong: /Sehr stark/, search: 'pdf verbinden', sample: ['schön', 'c2Now7Zu'] },
+  { code: 'fr', counts: 'version anglaise qui fait foi', byAi: 'traduite par une IA', merge: 'Fusionner des PDF', merged: 'pdf-fusionne.pdf', input: 'Entrée', error: /ligne 1, colonne \d/, strong: /Très fort/, search: 'assembler pdf', sample: ['déjà', 'ZMOpasOg'] },
 ];
 
 for (const l of LANGUAGES) test.describe(l.code, () => {
@@ -59,8 +60,12 @@ for (const l of LANGUAGES) test.describe(l.code, () => {
   });
 
   test('search finds tools by its own words', async ({ page }) => {
-    await page.goto(`${base}/`, { waitUntil: 'networkidle' }); // the shortcut works once the page's code has loaded
-    await page.keyboard.press('/');
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+    // The shortcut works once the page's code has loaded, so press it until the search opens.
+    await expect(async () => {
+      if (!(await page.getByRole('combobox').first().isVisible())) await page.keyboard.press('/');
+      await expect(page.getByRole('combobox').first()).toBeFocused({ timeout: 500 });
+    }).toPass();
     await page.keyboard.type(l.search);
     await expect(page.getByRole('option').first()).toContainText(l.merge);
   });

@@ -1,0 +1,8 @@
+{
+  "drop": "Déposez des fichiers PDF ici, ou <u>parcourez</u> vos fichiers. Ajoutez-en autant que vous voulez.",
+  "merge": "Fusionner des PDF",
+  "merging": "Fusion…",
+  "fileName": "pdf-fusionne.pdf",
+  "again": "Télécharger de nouveau ({size})",
+  "unreadable": "Retirez les fichiers illisibles pour continuer."
+}

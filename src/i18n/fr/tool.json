@@ -1,0 +1,10 @@
+{
+  "title": "{tool} : gratuit, privé, sans envoi · TinyBench.Tools",
+  "how": "Comment ça marche",
+  "privacy": "Confidentialité",
+  "offline": "Hors connexion",
+  "questions": "Questions",
+  "more": "Autres outils : {category}",
+  "about": "À propos de l’outil « {tool} »",
+  "needsBrowser": "Nécessite JavaScript et un navigateur récent."
+}

@@ -74,6 +74,42 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-resizer | translated |
 | pdf-to-text | translated |
 
+## Français (`fr`)
+
+10 tools are translated. Not on the site yet.
+
+| Page or tool | |
+| --- | --- |
+| category | translated |
+| drop | translated |
+| home | translated |
+| manifest | translated |
+| not-found | translated |
+| privacy | translated |
+| scripts | translated |
+| settings | translated |
+| shell | translated |
+| tool | translated |
+| ai-model | translated |
+| errors | translated |
+| image | translated |
+| json-error | translated |
+| model-names | translated |
+| ocr | translated |
+| pdf | translated |
+| ui | translated |
+| categories, shared questions and offline notes | translated |
+| merge-pdf | translated |
+| compress-pdf | translated |
+| json-formatter | translated |
+| base64 | translated |
+| image-compressor | translated |
+| image-converter | translated |
+| qr-code-generator | translated |
+| password-generator | translated |
+| image-resizer | translated |
+| pdf-to-text | translated |
+
 ## Deutsch (`de`)
 
 10 tools are translated.

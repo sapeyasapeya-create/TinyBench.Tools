@@ -1,6 +1,7 @@
 // The whole site in the test language (#62): npm run test:languages builds dist-langs/ with it on.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
+import { LANGUAGES } from '@pshetye/tools/i18n/languages.js';
 import { tools } from '@pshetye/tools/registry';
 import scripts from '../../src/i18n/en/scripts';
 import manifest from '../../src/i18n/en/manifest';
@@ -8,20 +9,23 @@ import { preferred } from '../../src/lib/lang-match';
 import { test, expect, openTool, overflow } from '../helpers';
 
 const DIST = 'dist-langs';
+/** The languages in this build besides English, in the picker's order. */
+const OTHERS = LANGUAGES.filter((l) => l.code !== 'en' && existsSync(`${DIST}/${l.code.toLowerCase()}/index.html`));
+const inOther = new RegExp(`^/?(${OTHERS.map((l) => l.code.toLowerCase()).join('|')})/`);
 const pages = () => (readdirSync(`${DIST}/en-xa`, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html')).map((f) => `/${f.replace(/index\.html$/, '')}`);
 
 // One tool is left in English on purpose (UNTRANSLATED in src/lib/languages.ts).
 const left = tools.find((t) => t.slug === 'video-to-gif')!;
 const LEFT = `/tools/${left.slug}/`;
 // Text that is the same in every language.
-const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', 'English', 'Español', 'Português (Brasil)', 'Deutsch', '⌘K', 'esc', 'TinyBench.Tools', ', and' /* Intl's own list wording */]);
+const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', ...LANGUAGES.map((l) => l.name), '⌘K', 'esc', 'TinyBench.Tools', ', and' /* Intl's own list wording */]);
 
 /** The 10 tools whose own text is translated too (tests/top10). */
 const TOP10 = [...new Set([...readFileSync('tests/top10/top10.spec.ts', 'utf8').matchAll(/test\(['`]([a-z0-9-]+):/g)].map((m) => m[1]))];
 
 test.describe('built pages', () => {
   test('every English page has a version, except Credits and What\'s new', () => {
-    const en = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html') && !/^(en-xa|es|pt-br|de|og)\//.test(f)).map((f) => `/${f.replace(/index\.html$/, '')}`);
+    const en = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html') && !/^(en-xa|og)\//.test(f) && !inOther.test(f)).map((f) => `/${f.replace(/index\.html$/, '')}`);
     expect(en.filter((p) => !pages().includes(p)).sort()).toEqual(['/credits/', LEFT, '/whats-new/']);
   });
 
@@ -30,8 +34,8 @@ test.describe('built pages', () => {
     const problems: string[] = [];
     for (const path of pages()) {
       const html = readFileSync(`${DIST}/en-xa${path}index.html`, 'utf8');
-      const own = ['es', 'pt-BR', 'de'].filter((c) => existsSync(`${DIST}/${c.toLowerCase()}${path}index.html`));
-      const found = await page.evaluate(({ html, path, same, LEFT, own }) => {
+      const own = OTHERS.map((l) => l.code).filter((c) => existsSync(`${DIST}/${c.toLowerCase()}${path}index.html`));
+      const found = await page.evaluate(({ html, path, same, LEFT, own, others }) => {
         const out: string[] = [];
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const want = (what: string, got: unknown, exp: unknown) => { if (got !== exp) out.push(`${what}: ${got}, not ${exp}`); };
@@ -42,19 +46,19 @@ test.describe('built pages', () => {
         for (const a of doc.querySelectorAll('a[href^="/"]')) {
           const href = a.getAttribute('href')!;
           if (href.startsWith('/en-xa/')) continue;
-          if (a.hasAttribute('data-lang-choice') && /^\/(es|pt-br|de)\//.test(href)) continue;
+          if (a.hasAttribute('data-lang-choice') && others.some((c) => href.startsWith(`/${c.toLowerCase()}/`))) continue;
           const marked = a.getAttribute('hreflang')?.toLowerCase() === 'en';
           if (!marked || !(a.hasAttribute('data-lang-choice') || /^\/(credits|whats-new)\//.test(href) || href === LEFT || (path === '/privacy/' && href === '/privacy/'))) out.push(`link to English: ${href}`);
         }
         // Text left in plain English: the test language puts an accent in nearly every word.
         const plain = (s: string) => !/~\]\s*$/.test(s) && /[a-z]{2}/i.test(s) && !/[^\x00-\x7f‘-”…·→⌘—–]/.test(s) && !same.includes(s.trim());
-        doc.querySelectorAll('script, style, code, pre, [lang="en"], [lang="es"], [lang="pt-BR"], [lang="de"], head, .kbd').forEach((el) => el.remove());
+        doc.querySelectorAll(['script, style, code, pre, [lang="en"], head, .kbd', ...others.map((c) => `[lang="${c}"]`)].join(', ')).forEach((el) => el.remove());
         const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
         while (walk.nextNode()) { const s = walk.currentNode.textContent!; if (plain(s)) out.push(`plain English: ${s.trim().slice(0, 80)}`); }
         for (const el of doc.body.querySelectorAll('[aria-label], [title], [placeholder]')) for (const n of ['aria-label', 'title', 'placeholder']) { const s = el.getAttribute(n); if (s && plain(s)) out.push(`plain English ${n}: ${s}`); }
         if (plain(doc.title)) out.push(`plain English title: ${doc.title}`);
         return out;
-      }, { html, path, same: [...same], LEFT, own });
+      }, { html, path, same: [...same], LEFT, own, others: OTHERS.map((l) => l.code) });
       problems.push(...found.map((p) => `${path} ${p}`));
     }
     expect([...new Set(problems)]).toEqual([]);
@@ -150,7 +154,7 @@ test.describe('picker', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await picker(page).locator('summary').click();
     await expect(picker(page).locator('ul')).toBeVisible();
-    await page.locator('h1').click();
+    await page.locator('h1').click({ position: { x: 5, y: 5 } }); // the open list can cover its middle
     await expect(picker(page).locator('ul')).toBeHidden();
   });
 
@@ -253,7 +257,7 @@ test.describe('in the browser', () => {
     const scheme = page.locator('[data-scheme-toggle]');
     await scheme.click();
     await expect(scheme).toHaveAttribute('aria-label', /^\[Swítçh tó líght/);
-    await expect(page.locator('[data-tb-meter] [data-tb-sent]')).toHaveText(/^0 \[býtés/);
+    await expect(page.locator('[data-tb-meter] [data-tb-sent]')).toHaveText(/^\[0 býtés/);
     await page.locator('[data-install]').first().click();
     await expect(page.locator('#tb-install li').first()).toHaveText(/^\[Ópéñ/);
   });

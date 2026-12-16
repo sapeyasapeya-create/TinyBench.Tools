@@ -1,0 +1,14 @@
+{
+  "reading": "Lecture de la page {page} sur {total}…",
+  "loadingOcr": "Chargement de l’OCR…",
+  "words": {
+    "one": "{n} mot",
+    "other": "{n} mots"
+  },
+  "markers": "Repères de page",
+  "marker": "--- Page {page} ---",
+  "find": "Rechercher dans le texte…",
+  "findLabel": "Rechercher dans le texte",
+  "found": "page {page} ({count})",
+  "noMatches": "Aucun résultat."
+}

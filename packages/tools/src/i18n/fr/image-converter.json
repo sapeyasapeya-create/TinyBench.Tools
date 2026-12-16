@@ -1,0 +1,14 @@
+{
+  "convertTo": "Convertir en",
+  "background": "Arrière-plan (pour la transparence)",
+  "nextFiles": "Les réglages s’appliquent aux prochains fichiers que vous ajoutez.",
+  "converting": "Conversion…",
+  "drop": "Déposez des images à convertir en {format}, ou <u>parcourez</u> vos fichiers",
+  "unreadable": "Ce navigateur ne peut pas lire ce format d’image.",
+  "elsewhereOne": "{name} est une photo HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. HEIC & RAW Converter le peut.",
+  "elsewhereMany": {
+    "one": "{n} fichier est une photo HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. HEIC & RAW Converter le peut.",
+    "other": "{n} fichiers sont des photos HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. HEIC & RAW Converter le peut."
+  },
+  "openThere": "Ouvrir dans HEIC & RAW Converter"
+}

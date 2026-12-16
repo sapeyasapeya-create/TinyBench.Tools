@@ -1,0 +1,20 @@
+{
+  "bytesOne": "octet",
+  "bytesOther": "octets",
+  "online": "En ligne",
+  "offline": "Hors connexion, ça marche toujours",
+  "iosShare": "Touchez « Partager ». Si vous ne le voyez pas, touchez d’abord •••.",
+  "iosAdd": "Choisissez « Sur l’écran d’accueil ».",
+  "iosDone": "Activez « Ouvrir comme app web », si l’option apparaît, puis touchez « Ajouter ».",
+  "foxMenu": "Ouvrez le menu du navigateur (⋮).",
+  "foxInstall": "Choisissez « Installer » ou « Ajouter à l’écran d’accueil ».",
+  "foxNo": "Sous Windows, les versions récentes de Firefox peuvent ajouter cette page à la barre des tâches : cherchez l’icône dans la barre d’adresse.",
+  "foxBookmark": "Pas d’icône ? Ajoutez plutôt cette page à vos marque-pages. La plupart des outils continuent de fonctionner hors connexion une fois que vous les avez ouverts.",
+  "foxOther": "Ou ouvrez TinyBench dans Chrome, Edge ou Safari pour l’installer.",
+  "safariMenu": "Ouvrez le menu « Fichier ».",
+  "safariDock": "Choisissez « Ajouter au Dock ».",
+  "safariDone": "Cliquez sur « Ajouter ».",
+  "menu": "Ouvrez le menu du navigateur (⋮ ou …).",
+  "menuInstall": "Choisissez « Installer TinyBench », ou « Caster, enregistrer et partager » → « Installer la page en tant qu’appli ».",
+  "menuHave": "Si vous ne voyez pas cette option, TinyBench est peut-être déjà installé : regardez dans vos applications."
+}

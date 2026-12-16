@@ -1,0 +1,12 @@
+{
+  "avifFailed": "L’encodeur AVIF a échoué.",
+  "heicEmpty": "Aucune image trouvée dans ce fichier.",
+  "heicFailed": "Impossible de décoder ce fichier HEIC.",
+  "downloadFailed": "Le téléchargement a échoué (HTTP {status}). Vérifiez votre connexion et réessayez.",
+  "downloadTooBig": "Le téléchargement était plus volumineux que prévu ; il a donc été supprimé.",
+  "downloadStopped": "Le téléchargement s’est arrêté trop tôt. Réessayez pour le reprendre.",
+  "downloadChecksum": "Le fichier téléchargé ne correspondait pas à sa somme de contrôle publiée ; il a donc été supprimé. Réessayez.",
+  "modelNotOpen": "Le modèle n’est pas ouvert.",
+  "speechNotOpen": "Le modèle vocal n’est pas ouvert.",
+  "captionNotOpen": "Le modèle de description d’images n’est pas ouvert."
+}

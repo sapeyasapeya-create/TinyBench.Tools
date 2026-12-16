@@ -1,0 +1,19 @@
+{
+  "unexpectedChar": "Caractère inattendu",
+  "openString": "Chaîne non fermée",
+  "lineBreak": "Saut de ligne dans une chaîne",
+  "controlChar": "Caractère de contrôle dans une chaîne",
+  "badUnicode": "Séquence \\u incorrecte",
+  "badEscape": "Séquence d’échappement incorrecte",
+  "badNumber": "Nombre incorrect",
+  "unexpectedEnd": "Fin du JSON inattendue",
+  "trailingComma": "Virgule en trop à la fin",
+  "quoteNames": "Utilisez des guillemets doubles pour les noms",
+  "quoteStrings": "Utilisez des guillemets doubles pour les chaînes",
+  "expectedName": "Nom entre guillemets attendu",
+  "expectedColon": "« : » attendu",
+  "expectedCommaBrace": "« , » ou « } » attendu",
+  "expectedCommaBracket": "« , » ou « ] » attendu",
+  "textAfter": "Texte inattendu après le JSON",
+  "at": "{reason} (ligne {line}, colonne {column})"
+}

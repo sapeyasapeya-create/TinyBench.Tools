@@ -63,6 +63,7 @@ a:hover { text-decoration-thickness: 2px; }
 .tb-side { flex: 1 1 var(--tb-side-w); max-width: var(--tb-side-w); border-right: var(--tb-rule) solid var(--color-text); display: flex; flex-direction: column; background: var(--color-bg); }
 .tb-side-toggle { display: none; }
 @media (max-width: 860px) {
+  .tb-shell { align-content: flex-start; } /* or the page is stretched to the screen, then jumps up, while it is still arriving */
   .tb-side { max-width: none; border-right: 0; border-bottom: var(--tb-rule) solid var(--color-text); }
   .tb-side-toggle { display: flex; justify-content: space-between; align-items: center; min-height: var(--tb-touch); padding: 0 var(--space-5); border: 0; border-bottom: var(--border-w) solid var(--color-text); background: transparent; color: var(--color-text); font: 700 1rem var(--font-display); cursor: pointer; }
   .tb-side-list:not([data-shown]), .tb-side-foot { display: none; }

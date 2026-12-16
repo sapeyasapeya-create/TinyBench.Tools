@@ -38,4 +38,10 @@ its English name.
 
 - "Télécharger" can mean both directions. Use it only for downloads, and "envoyer" for uploads.
 - A narrow no-break space (U+202F) goes before ; ! ? and a no-break space (U+00A0) before : and inside « ».
+- Upload as a noun is "envoi": "sans envoi". Never "upload" or "téléverser".
+- Wi-Fi is "Wi-Fi". A phone is "téléphone". A passphrase is "phrase de passe", a QR code "QR code".
+- File sizes are in octets: "8 Mo", "0 octet" (zero is singular). Resolution is "PPP".
+- "Encoder" and "décoder" for Base64; "chiffrer" only for encryption, never "crypter".
+- Names of buttons go in « guillemets » inside sentences: Cliquez sur « Nouveau ».
+- The apostrophe is ’.
 - "Flux" sounds like a feed, so a flow is "un enchaînement".
