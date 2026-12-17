@@ -20,8 +20,14 @@
   <img src="https://img.shields.io/badge/tools-107-111111?style=flat-square" alt="107 tools">
   <img src="https://img.shields.io/badge/uploads-0_bytes-111111?style=flat-square" alt="0 bytes uploaded">
   <img src="https://img.shields.io/badge/works-offline-111111?style=flat-square" alt="Works offline">
-  <a href="#-self-host"><img src="https://img.shields.io/badge/self--host-docker-111111?style=flat-square" alt="Self-host with Docker"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-FSL--1.1--ALv2-111111?style=flat-square" alt="License: FSL-1.1-ALv2"></a>
+</p>
+
+<p align="center">
+  🏠 <b>It's a website you can also run yourself.</b> Start it with one Docker command, or install it from the community apps on TrueNAS and Unraid.<br>
+  <a href="#-self-host"><img src="https://img.shields.io/badge/self--host-docker-2b6cb0?style=for-the-badge" alt="Self-host with Docker"></a>
+  <a href="#on-truenas"><img src="https://img.shields.io/badge/TrueNAS-community_app-2b6cb0?style=for-the-badge" alt="TrueNAS: community app"></a>
+  <a href="#on-unraid"><img src="https://img.shields.io/badge/Unraid-community_apps-2b6cb0?style=for-the-badge" alt="Unraid: Community Apps"></a>
 </p>
 
 ---
@@ -36,7 +42,7 @@
 | 🤖 **AI that runs locally** | Background removal, transcription, translation, OCR and more run on your device. Models download only when you ask. |
 | 🙅 **No account, no ads** | Open a tool and use it. Favorites and recent tools stay in your browser. |
 | 🌐 **In Spanish, Portuguese, German and French too** | The site and the first 10 tools are [in Spanish](https://tinybench.tools/es/), [in Brazilian Portuguese](https://tinybench.tools/pt-br/), [in German](https://tinybench.tools/de/) and [in French](https://tinybench.tools/fr/). More tools and languages are coming, and [you can help with translations](docs/translating.md). |
-| 🏠 **Self-hostable** | One small Docker image serves the whole site from your own machine. |
+| 🏠 **Self-hostable** | One small Docker image serves the whole site from your own machine. It is also in the TrueNAS and Unraid community apps. |
 
 <p align="center">
   <picture>
@@ -88,7 +94,14 @@ docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
 
 Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .` (add `--build-arg MODELS=1` to include the models).
 
-**On Unraid:** search for **TinyBench** in the Apps tab. The template is in [techeretic/tinybench-unraid](https://github.com/techeretic/tinybench-unraid).
+### On TrueNAS
+
+TinyBench.Tools is in the TrueNAS **community** app catalog. Go to **Apps → Discover Apps**, search for **TinyBench** and press **Install**. If it doesn't show up yet, press **Refresh Catalog** first. The app uses the default image (without models) and is in [truenas/apps](https://github.com/truenas/apps/tree/master/ix-dev/community/tinybench).
+
+### On Unraid
+
+Search for **TinyBench** in the **Apps** tab (Community Applications). The template is in [techeretic/tinybench-unraid](https://github.com/techeretic/tinybench-unraid).
+
 
 **From other devices, use HTTPS.** Browsers allow the AI tools (they save models on the device) and offline use only on `https://` or `localhost`. At a plain `http://` network address, like `http://192.168.1.20:8080`, the other tools work but the AI tools won't run. Put the container behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
 
