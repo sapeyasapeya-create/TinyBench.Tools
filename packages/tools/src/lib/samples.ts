@@ -8,12 +8,10 @@ const pdfBlob = (bytes: Uint8Array) => new Blob([bytes as BlobPart], { type: 'ap
 /**
  * 'pdfs' is two documents and 'photos' three pictures, for tools that combine files. 'exif-photo'
  * carries a made-up camera and location, 'compare' is a photo before and after an edit, 'scan' is a
- * PDF that is only a picture of text, 'locked-pdf' opens with the password SAMPLE_PASSWORD.
+ * PDF that is only a picture of text.
  */
-export type Sample = 'pdf' | 'pdfs' | 'photo' | 'photos' | 'exif-photo' | 'compare' | 'logo' | 'scan' | 'locked-pdf' | 'heic' | 'video' | 'speech' | 'noisy-speech' | 'text-photo' | 'small-photo' | 'grainy-photo' | 'cabin-photo' | 'portrait' | 'group';
+export type Sample = 'pdf' | 'pdfs' | 'photo' | 'photos' | 'exif-photo' | 'compare' | 'logo' | 'scan' | 'heic' | 'video' | 'speech' | 'noisy-speech' | 'text-photo' | 'small-photo' | 'grainy-photo' | 'cabin-photo' | 'portrait' | 'group';
 
-/** The password of the 'locked-pdf' sample. */
-export const SAMPLE_PASSWORD = 'sample';
 
 const SCENES = [
   { sky: ['#4a90d9', '#cfe6f7'], sun: '#fff6d8', hills: ['#7d9bb5', '#56788c', '#3f6650', '#2c4a35'], at: 0.72 },
@@ -339,6 +337,9 @@ async function grainyPhoto(): Promise<Blob> {
 /** A 400 × 300 two-colour picture saved by a phone (made-up EXIF, turned a quarter turn), 1.5 KB. */
 const HEIC = 'AAAAHGZ0eXBoZWljAAAAAG1pZjFoZWljbWlhZgAAAaJtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAADRpbG9jAAAAAERAAAIAAQAAAAABxgABAAAAAAAAAwwAAgAAAAAE0gABAAAAAAAAAOIAAAA4aWluZgAAAAAAAgAAABVpbmZlAgAAAAABAABodmMxAAAAABVpbmZlAgAAAQACAABFeGlmAAAAAA5waXRtAAAAAAABAAAA4WlwcnAAAADBaXBjbwAAAHlodmNDAQNwAAAAkAAAAAAAPPAA/P34+AAADwNgAAEAGEABDAH//wNwAAADAJAAAAMAAAMAPLoCQGEAAQAsQgEBA3AAAAMAkAAAAwAAAwA8oAyIBMfeW6kkprm4CGgwIAAAAwMgAAADACFiAAEAB0QBwXKwYkAAAAATY29scm5jbHgAAQANAAaAAAAAFGlzcGUAAAAAAAABkAAAASwAAAAQcGl4aQAAAAADCAgIAAAACWlyb3QDAAAAGGlwbWEAAAAAAAAAAQABBYECAwSFAAAAGmlyZWYAAAAAAAAADmNkc2MAAgABAAEAAAP2bWRhdAAAAwgoAa8E8oiwmpaVgEEyadv/rI///+tEfZf294aT0cYM7GDOTinQihDrdmD2mHfe3rH+R+Xen/93IJPQr5kgU4E7qzg5pNrwfw+U/l+D5pjlZYK+Nv3Wjwr2mb2VofUPpV+p4wEvxjcpE+SwtPwqkxiw2NC+3N5sB6mVxpiIquvQP/mJqqBpN1fPWD9rbZW0ClYQmPs7J9AHvOP61NM1GcPnx8L8qQSgXmlavt1NaVr116lAAAADAAADAAAo4ABlUvVKAAADAAFwDPBnUVlPDwgesCyDc/a5P2ud9P7zU/1Xdkpl7h92J6N4ixfa530/vMzQH039AeAe15Y88gmA/UGHVz8UAz0I7zGocTw6j0BmPqDDq5+KhdikoiK9A/8OKKwIge567oPWttlbQEXCSf/vJU2MCDRezW21n9zYXZvU+QW+k98t7t4TLr5fb7kAAAMAAAMAAAeMAAADAAADAAAFKXOEQ5Xp+4rpzoFGu1yftc76f3mp/qvQ7PTwEwgSSB0+19rnfT+8zNAf2vn2bzNMgpQj8QH6gw6ufigGeiEZ7H1jDKfoAZj6gw6ufioXYugFtvQP/DiisCIHueu6D1rbZW0BFwkn/7yVNjAg0Xs1ttZ/c2F2b1PkFvpPfLe7eEy6+X2+5AAAAwAAAwAClgAAAwAAAwAHsha9+U8PCB6wLKo/7XJ+1zvp/ean+q+Ps9PATCBMQ5JYvw+U/l+DdoECEPOzeZpkFMi3iA/UGHVz8UAz0RjPY+sYZVYADMfUGHVz8VC7FyssAwD/7kGXwIge567oPWttlbQEXCSf/vJU2MCDRezW21n9zYXZvU+QW+k98t7t4TLr5fb7kAAAAwAAAwA4oAAAAwAAAwAAAwAlgCl34cyvT9xXTnRe888b/UGHVz8VA2DUMPsvcPuxW2yIsX2ud9P7zM0CBjPQaqHdU8PG4mA/UGHVz8UAz0UjPY+sYZWo4DMfUGHVz8VC7GESpKNRJA70Hx6JKD9Nu/PRglMBjm5dyCI/rHAaQ+AAAAMAAAMAAAMCygAAAAZFeGlmAABNTQAqAAAACAAFAQ8AAgAAAAoAAABKARAAAgAAAAkAAABUARIAAwAAAAEABgAAATIAAgAAABQAAABeiCUABAAAAAEAAAByAAAAAFRlc3RNYWtlcgBQaG9uZSAxMgAAMjAyNjoxMjowOCAxMDowMDowMAAABAABAAIAAAACTgAAAAACAAUAAAADAAAAqAADAAIAAAACVwAAAAAEAAUAAAADAAAAwAAAAAAAAAAlAAAAAQAAAC4AAAABAAAAHgAAAAEAAAB6AAAAAQAAABkAAAABAAAACgAAAAE=';
 
+/** The sample report as bytes, for a tool that changes it before opening it. */
+export const samplePdf = async () => new Uint8Array(await (await report()).arrayBuffer());
+
 export async function sampleFiles(kind: Sample): Promise<File[]> {
   const pdf = async (name: string, b: Promise<Blob>) => new File([await b], name, { type: 'application/pdf' });
   const jpg = async (n: number) => new File([await photo(n)], n ? `sample-photo-${n + 1}.jpg` : 'sample-photo.jpg', { type: 'image/jpeg' });
@@ -359,11 +360,6 @@ export async function sampleFiles(kind: Sample): Promise<File[]> {
   if (kind === 'speech') return [new File([(await speechBytes()) as BlobPart], 'sample-speech.mp3', { type: 'audio/mpeg' })];
   if (kind === 'noisy-speech') return [new File([await noisySpeech()], 'sample-noisy-speech.wav', { type: 'audio/wav' })];
   if (kind === 'scan') return [await pdf('sample-scan.pdf', scan())];
-  if (kind === 'locked-pdf') {
-    const { encrypt } = await import('./qpdf');
-    const locked = await encrypt(new Uint8Array(await (await report()).arrayBuffer()), SAMPLE_PASSWORD, { print: true, copy: true, edit: true });
-    return [await pdf('sample-locked.pdf', Promise.resolve(pdfBlob(locked)))];
-  }
   const first = await pdf('sample-report.pdf', report());
   return kind === 'pdf' ? [first] : [first, await pdf('sample-invoice.pdf', invoice())];
 }

@@ -1,8 +1,16 @@
 import { useState } from 'react';
 import { Button, Dropzone, ErrorText, Field, Note, OkText, Panel, Row, Stack, downloadBlob, formatBytes } from '../../components/ds';
 import { baseName, pdfBlob } from '../../lib/pdf';
-import { decrypt, protection, type Protection } from '../../lib/qpdf';
-import { SAMPLE_PASSWORD } from '../../lib/samples';
+import { decrypt, encrypt, protection, type Protection } from '../../lib/qpdf';
+
+const SAMPLE_PASSWORD = 'sample';
+
+/** The sample report, locked with SAMPLE_PASSWORD (shown next to the password field). */
+async function lockedSample(): Promise<File[]> {
+  const { samplePdf } = await import('../../lib/samples');
+  const locked = await encrypt(await samplePdf(), SAMPLE_PASSWORD, { print: true, copy: true, edit: true });
+  return [new File([pdfBlob(locked)], 'sample-locked.pdf', { type: 'application/pdf' })];
+}
 
 export default function UnlockPdf() {
   const [file, setFile] = useState<File | null>(null);
@@ -36,7 +44,7 @@ export default function UnlockPdf() {
 
   return (
     <Stack>
-      <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={load} sample="locked-pdf" onSample={() => setSample(true)}>
+      <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={load} sample={lockedSample} onSample={() => setSample(true)}>
         {file ? <><b>{file.name}</b> · {formatBytes(file.size)} · drop another to replace</> : <>Drop a password-protected PDF here, or <u>browse</u></>}
       </Dropzone>
       {busy === 'Checking…' && <Note>Loading the PDF engine…</Note>}

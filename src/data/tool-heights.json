@@ -88,7 +88,7 @@
   "wide": 728
  },
  "certificate-decoder": {
-  "phone": 346,
+  "phone": 374,
   "wide": 880
  },
  "ssh-key-generator": {
@@ -124,7 +124,7 @@
   "wide": 834
  },
  "unlock-pdf": {
-  "phone": 117,
+  "phone": 163,
   "wide": 812
  },
  "csv-viewer": {
@@ -136,7 +136,7 @@
   "wide": 926
  },
  "transcribe-audio": {
-  "phone": 460,
+  "phone": 543,
   "wide": 1047
  },
  "ai-chat": {
@@ -176,7 +176,7 @@
   "wide": 705
  },
  "background-remover": {
-  "phone": 413,
+  "phone": 512,
   "wide": 1160
  },
  "image-resizer": {
@@ -192,7 +192,7 @@
   "wide": 794
  },
  "remove-image-metadata": {
-  "phone": 193,
+  "phone": 240,
   "wide": 726
  },
  "unit-converter": {
@@ -200,7 +200,7 @@
   "wide": 663
  },
  "encrypt-decrypt": {
-  "phone": 425,
+  "phone": 465,
   "wide": 771
  },
  "pdf-to-text": {
@@ -288,7 +288,7 @@
   "wide": 749
  },
  "audio-trimmer": {
-  "phone": 117,
+  "phone": 163,
   "wide": 752
  },
  "voice-recorder": {
@@ -300,27 +300,27 @@
   "wide": 752
  },
  "video-to-gif": {
-  "phone": 117,
+  "phone": 163,
   "wide": 771
  },
  "image-to-text": {
-  "phone": 384,
+  "phone": 449,
   "wide": 1091
  },
  "searchable-pdf": {
-  "phone": 384,
+  "phone": 449,
   "wide": 1045
  },
  "image-upscaler": {
-  "phone": 394,
+  "phone": 478,
   "wide": 1091
  },
  "blur-faces": {
-  "phone": 330,
+  "phone": 413,
   "wide": 1114
  },
  "ask-documents": {
-  "phone": 561,
+  "phone": 679,
   "wide": 1025
  },
  "photo-editor": {
@@ -332,19 +332,19 @@
   "wide": 1091
  },
  "compress-video": {
-  "phone": 117,
+  "phone": 163,
   "wide": 1005
  },
  "trim-video": {
-  "phone": 117,
+  "phone": 163,
   "wide": 1028
  },
  "convert-video": {
-  "phone": 117,
+  "phone": 163,
   "wide": 936
  },
  "extract-audio": {
-  "phone": 117,
+  "phone": 163,
   "wide": 916
  },
  "summarize-rewrite": {
@@ -352,7 +352,7 @@
   "wide": 1049
  },
  "translate": {
-  "phone": 786,
+  "phone": 814,
   "wide": 1113
  },
  "text-to-speech": {
@@ -360,23 +360,23 @@
   "wide": 1182
  },
  "alt-text": {
-  "phone": 479,
+  "phone": 581,
   "wide": 1159
  },
  "object-eraser": {
-  "phone": 348,
+  "phone": 431,
   "wide": 1070
  },
  "portrait-blur": {
-  "phone": 396,
+  "phone": 480,
   "wide": 1136
  },
  "noise-remover": {
-  "phone": 339,
+  "phone": 386,
   "wide": 1225
  },
  "find-personal-info": {
-  "phone": 860,
+  "phone": 888,
   "wide": 1205
  },
  "token-counter": {
@@ -388,7 +388,7 @@
   "wide": 1159
  },
  "id-photo": {
-  "phone": 700,
+  "phone": 747,
   "wide": 1228
  },
  "add-text-watermark": {
@@ -396,7 +396,7 @@
   "wide": 1200
  },
  "image-compare": {
-  "phone": 242,
+  "phone": 278,
   "wide": 1179
  },
  "image-splitter": {
@@ -404,7 +404,7 @@
   "wide": 1205
  },
  "heic-raw-converter": {
-  "phone": 401,
+  "phone": 447,
   "wide": 1156
  },
  "json-schema-validator": {
@@ -420,7 +420,7 @@
   "wide": 1255
  },
  "photo-noise-remover": {
-  "phone": 467,
+  "phone": 514,
   "wide": 1133
  },
  "fit-upload": {

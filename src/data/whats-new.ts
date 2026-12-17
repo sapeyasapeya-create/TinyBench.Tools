@@ -23,6 +23,11 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-17T12:00:00Z',
+    title: 'Samples for video, audio and AI tools',
+    text: 'Almost every tool that starts empty now has a “Try with a sample” button: video and audio tools, the AI image tools, Unlock PDF, Make PDF Searchable, the EXIF viewer and more. Text tools such as Find Personal Info, Translate and Certificate Decoder fill in an example. The samples are made on your device or come with the site; the speech is a computer voice and the people in the sample photos do not exist. Pressing the button never downloads an AI model: that stays your choice.',
+  },
+  {
     date: '2026-12-17T00:45:00Z',
     title: 'Sample files, whole names and a JWT warning',
     text: 'PDF and image tools now have a “Try with a sample” button, so you can see what they do without looking for a file. Find Personal Info no longer leaves part of a name behind after a label or greeting, and it warns you clearly that many names are missed until you download its model. JWT Decoder now says that a decoded token is not a verified one, and why.',

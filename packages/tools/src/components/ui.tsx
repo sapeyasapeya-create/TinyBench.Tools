@@ -58,7 +58,7 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
   );
 }
 
-export function Dropzone({ accept, multiple = true, onFiles: give, note, sample, onSample, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; /** Offer "Try with a sample" until a file is opened. */ sample?: Sample; /** Called after the sample is handed over, e.g. to suggest a question. */ onSample?: () => void; /** Instead of "Nothing is uploaded", for a tool where that isn't the whole story. */ note?: string; children?: ReactNode }) {
+export function Dropzone({ accept, multiple = true, onFiles: give, note, sample, onSample, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; /** Offer "Try with a sample" until a file is opened: a kind of sample, or a function that makes one. */ sample?: Sample | (() => Promise<File[]>); /** Called after the sample is handed over, e.g. to suggest a question. */ onSample?: () => void; /** Instead of "Nothing is uploaded", for a tool where that isn't the whole story. */ note?: string; children?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
   const [opened, setOpened] = useState(false);
   const [making, setMaking] = useState(false);
@@ -66,7 +66,7 @@ export function Dropzone({ accept, multiple = true, onFiles: give, note, sample,
   const onFiles = (files: File[]) => { if (files.length) setOpened(true); give(files); };
   const trySample = async () => {
     setMaking(true); setFailed(false);
-    try { onFiles(await (await import('../lib/samples')).sampleFiles(sample!)); onSample?.(); } catch { setFailed(true); } finally { setMaking(false); }
+    try { onFiles(typeof sample === 'function' ? await sample() : await (await import('../lib/samples')).sampleFiles(sample!)); onSample?.(); } catch { setFailed(true); } finally { setMaking(false); }
   };
   // Files handed over from another page (e.g. a site's "drop a file" router) open here, once.
   const slug = useToolSlug();
