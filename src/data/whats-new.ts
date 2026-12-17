@@ -23,6 +23,11 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-17T00:45:00Z',
+    title: 'Sample files, whole names and a JWT warning',
+    text: 'PDF and image tools now have a “Try with a sample” button, so you can see what they do without looking for a file. Find Personal Info no longer leaves part of a name behind after a label or greeting, and it warns you clearly that many names are missed until you download its model. JWT Decoder now says that a decoded token is not a verified one, and why.',
+  },
+  {
     date: '2026-12-16T20:02:00Z',
     title: 'Clearer privacy wording',
     href: '/privacy/',

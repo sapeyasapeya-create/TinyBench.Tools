@@ -51,7 +51,7 @@ export default function ImageCompressor() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*" onFiles={add}>{t.rich('drop', MARKS)}</Dropzone>
+      <Dropzone sample="photo" accept="image/*" onFiles={add}>{t.rich('drop', MARKS)}</Dropzone>
       <Row>
         <div><label>{tu('quality', { percent: Math.round(quality * 100) })}</label><input type="range" min={0.1} max={1} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} /></div>
         <div><label>{t('maxSize')}</label><input type="number" min={0} step={100} value={maxDim} onChange={(e) => setMaxDim(Number(e.target.value))} /></div>

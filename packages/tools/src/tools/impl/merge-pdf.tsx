@@ -55,7 +55,7 @@ export default function MergePdf() {
 
   return (
     <Stack>
-      <Dropzone accept="application/pdf,.pdf" onFiles={add}>{t.rich('drop', MARKS)}</Dropzone>
+      <Dropzone sample="pdfs" accept="application/pdf,.pdf" onFiles={add}>{t.rich('drop', MARKS)}</Dropzone>
       {items.length > 0 && (
         <SortableList
           items={items}

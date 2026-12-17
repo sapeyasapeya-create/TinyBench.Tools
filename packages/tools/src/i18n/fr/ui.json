@@ -14,6 +14,7 @@
   "dropPrivate": "Rien n’est envoyé. Vos données restent sur cet appareil.",
   "dropMany": "Relâchez pour les ajouter",
   "dropOne": "Relâchez pour l’ajouter",
+  "trySample": "Essayer avec un exemple",
   "smaller": "−{percent} % plus léger",
   "larger": "+{percent} % plus lourd",
   "sameSize": "Même taille",

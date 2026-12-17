@@ -182,7 +182,7 @@ export default function CollageMaker() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*,.avif,.heic" onFiles={add}>
+      <Dropzone sample="photos" accept="image/*,.avif,.heic" onFiles={add}>
         {n ? <>Add more photos ({n} of {MAX}), or <u>browse</u></> : <>Drop 2 to {MAX} photos, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

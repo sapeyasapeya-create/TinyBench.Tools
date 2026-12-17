@@ -45,7 +45,7 @@ export default function ImageCropper() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*" multiple={false} onFiles={load}>{file ? <><b>{file.name}</b> · {formatBytes(file.size)} — drop another to replace</> : <>Drop an image here, or <u>browse</u></>}</Dropzone>
+      <Dropzone sample="photo" accept="image/*" multiple={false} onFiles={load}>{file ? <><b>{file.name}</b> · {formatBytes(file.size)} — drop another to replace</> : <>Drop an image here, or <u>browse</u></>}</Dropzone>
       {error && <p className="error">{error}</p>}
       {bmp && (
         <>

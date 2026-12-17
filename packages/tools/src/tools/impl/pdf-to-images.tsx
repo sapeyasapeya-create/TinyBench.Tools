@@ -52,7 +52,7 @@ export default function PdfToImages() {
 
   return (
     <Stack>
-      <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={pick}>
+      <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={pick}>
         {file ? <><b>{file.name}</b> · {formatBytes(file.size)} — drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
       </Dropzone>
       <Row>

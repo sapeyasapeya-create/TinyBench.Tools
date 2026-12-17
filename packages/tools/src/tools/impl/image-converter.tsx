@@ -50,7 +50,7 @@ export default function ImageConverter() {
         {format === 'image/jpeg' && <Fixed><label>{t('background')}</label><input className="u-w-64-h-40" type="color" value={bg} onChange={(e) => setBg(e.target.value)} /></Fixed>}
       </Row>
       <p className="muted small">{t('nextFiles')}</p>
-      <Dropzone accept="image/*" onFiles={convert}>{busy ? t('converting') : t.rich('drop', MARKS, { format: EXT[format].toUpperCase() })}</Dropzone>
+      <Dropzone sample="photo" accept="image/*" onFiles={convert}>{busy ? t('converting') : t.rich('drop', MARKS, { format: EXT[format].toUpperCase() })}</Dropzone>
       {elsewhere.length > 0 && (
         <Panel className="stack" data-testid="ic-elsewhere">
           <Note>{elsewhere.length === 1 ? t('elsewhereOne', { name: elsewhere[0].name }) : t('elsewhereMany', { n: elsewhere.length })}</Note>

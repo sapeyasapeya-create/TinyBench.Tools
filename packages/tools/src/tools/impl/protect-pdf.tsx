@@ -45,7 +45,7 @@ export default function ProtectPdf() {
 
   return (
     <Stack>
-      <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={load}>
+      <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
         {file ? <><b>{file.name}</b> · {formatBytes(file.size)} · drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
       </Dropzone>
       {busy === 'Checking…' && <Note>Loading the PDF engine…</Note>}

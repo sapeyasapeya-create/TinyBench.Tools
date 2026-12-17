@@ -1,26 +1,26 @@
 {
  "merge-pdf": {
-  "phone": 117,
+  "phone": 163,
   "wide": 728
  },
  "split-pdf": {
-  "phone": 117,
+  "phone": 163,
   "wide": 708
  },
  "organize-pdf": {
-  "phone": 117,
+  "phone": 163,
   "wide": 708
  },
  "compress-pdf": {
-  "phone": 562,
+  "phone": 609,
   "wide": 726
  },
  "images-to-pdf": {
-  "phone": 117,
+  "phone": 163,
   "wide": 663
  },
  "pdf-to-images": {
-  "phone": 229,
+  "phone": 276,
   "wide": 686
  },
  "json-formatter": {
@@ -40,7 +40,7 @@
   "wide": 663
  },
  "jwt-decoder": {
-  "phone": 685,
+  "phone": 831,
   "wide": 728
  },
  "regex-tester": {
@@ -72,11 +72,11 @@
   "wide": 640
  },
  "image-compressor": {
-  "phone": 284,
+  "phone": 331,
   "wide": 663
  },
  "image-converter": {
-  "phone": 224,
+  "phone": 271,
   "wide": 663
  },
  "qr-code-generator": {
@@ -100,27 +100,27 @@
   "wide": 663
  },
  "rotate-pdf": {
-  "phone": 117,
+  "phone": 163,
   "wide": 728
  },
  "pdf-page-numbers": {
-  "phone": 117,
+  "phone": 163,
   "wide": 749
  },
  "watermark-pdf": {
-  "phone": 117,
+  "phone": 163,
   "wide": 791
  },
  "sign-pdf": {
-  "phone": 164,
+  "phone": 211,
   "wide": 923
  },
  "redact-pdf": {
-  "phone": 201,
+  "phone": 248,
   "wide": 877
  },
  "protect-pdf": {
-  "phone": 117,
+  "phone": 163,
   "wide": 834
  },
  "unlock-pdf": {
@@ -180,15 +180,15 @@
   "wide": 1160
  },
  "image-resizer": {
-  "phone": 401,
+  "phone": 482,
   "wide": 663
  },
  "image-cropper": {
-  "phone": 117,
+  "phone": 163,
   "wide": 686
  },
  "image-color-picker": {
-  "phone": 117,
+  "phone": 163,
   "wide": 794
  },
  "remove-image-metadata": {
@@ -204,11 +204,11 @@
   "wide": 771
  },
  "pdf-to-text": {
-  "phone": 117,
+  "phone": 163,
   "wide": 705
  },
  "pdf-metadata": {
-  "phone": 117,
+  "phone": 163,
   "wide": 663
  },
  "curl-converter": {
@@ -324,11 +324,11 @@
   "wide": 1025
  },
  "photo-editor": {
-  "phone": 117,
+  "phone": 163,
   "wide": 1070
  },
  "screenshot-beautifier": {
-  "phone": 163,
+  "phone": 210,
   "wide": 1091
  },
  "compress-video": {
@@ -376,7 +376,7 @@
   "wide": 1225
  },
  "find-personal-info": {
-  "phone": 721,
+  "phone": 860,
   "wide": 1205
  },
  "token-counter": {
@@ -384,7 +384,7 @@
   "wide": 1202
  },
  "collage-maker": {
-  "phone": 117,
+  "phone": 163,
   "wide": 1159
  },
  "id-photo": {
@@ -392,7 +392,7 @@
   "wide": 1228
  },
  "add-text-watermark": {
-  "phone": 671,
+  "phone": 718,
   "wide": 1200
  },
  "image-compare": {
@@ -400,7 +400,7 @@
   "wide": 1179
  },
  "image-splitter": {
-  "phone": 636,
+  "phone": 683,
   "wide": 1205
  },
  "heic-raw-converter": {
@@ -424,11 +424,11 @@
   "wide": 1133
  },
  "fit-upload": {
-  "phone": 452,
+  "phone": 499,
   "wide": 961
  },
  "image-flows": {
-  "phone": 1298,
+  "phone": 1345,
   "wide": 1037
  }
 }

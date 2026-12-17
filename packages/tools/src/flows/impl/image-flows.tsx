@@ -209,7 +209,7 @@ export default function ImageFlows() {
         <Note>{detailsSummary(recipe.steps)}</Note>
       </Panel>
 
-      <Dropzone accept="image/*" onFiles={addFiles}>{items.length ? <>{items.length} photo{items.length === 1 ? '' : 's'}: drop more, or <u>browse</u></> : <>Drop photos here, or <u>browse</u>. They stay on your device.</>}</Dropzone>
+      <Dropzone sample="photos" accept="image/*" onFiles={addFiles}>{items.length ? <>{items.length} photo{items.length === 1 ? '' : 's'}: drop more, or <u>browse</u></> : <>Drop photos here, or <u>browse</u>. They stay on your device.</>}</Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
 
       {items.length > 0 && (

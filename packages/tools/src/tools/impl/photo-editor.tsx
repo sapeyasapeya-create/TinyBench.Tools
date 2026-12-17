@@ -240,7 +240,7 @@ export default function PhotoEditor() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*,.avif,.heic" onFiles={add}>
+      <Dropzone sample="photo" accept="image/*,.avif,.heic" onFiles={add}>
         {photos.length ? <>{photos.length} photo{photos.length > 1 ? 's' : ''}: drop more, or <u>browse</u></> : <>Drop photos here, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

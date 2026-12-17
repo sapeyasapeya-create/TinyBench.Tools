@@ -370,7 +370,7 @@ export default function SignPdf() {
 
   return (
     <Stack>
-      <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={load}>
+      <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
         {file ? <><b>{file.name}</b> · {formatBytes(file.size)} · drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
       </Dropzone>
       <Note>This adds a visual signature (an image of your signature on the page), not a certificate-based digital signature.</Note>

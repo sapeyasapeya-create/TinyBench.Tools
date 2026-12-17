@@ -56,7 +56,7 @@ export default function FitUpload() {
     finally { setBusy(false); }
   }}>
     <fieldset disabled={busy}><legend>JPEG upload requirements</legend><Stack>
-      <Dropzone multiple={false} accept="image/*" onFiles={files => { if (!busy && files[0]) { reset(); setFile(files[0]); } }}>
+      <Dropzone sample="photo" multiple={false} accept="image/*" onFiles={files => { if (!busy && files[0]) { reset(); setFile(files[0]); } }}>
         {file?.name ?? 'Drop a photo here'}, or <u>browse</u>
       </Dropzone>
       <label>Maximum width (px)<input required type="number" min="1" value={width} onChange={e => { reset(); setWidth(e.target.value); }} /></label>

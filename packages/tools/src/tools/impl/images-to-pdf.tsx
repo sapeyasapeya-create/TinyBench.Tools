@@ -62,7 +62,7 @@ export default function ImagesToPdf() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*" onFiles={add}>Drop JPG, PNG, or WebP images here, or <u>browse</u></Dropzone>
+      <Dropzone sample="photos" accept="image/*" onFiles={add}>Drop JPG, PNG, or WebP images here, or <u>browse</u></Dropzone>
       {items.length > 0 && (
         <>
           <SortableList items={items} onChange={setItems} getKey={(i) => i.id} render={(it, i) => (

@@ -164,7 +164,7 @@ export default function RedactPdf() {
   if (!doc || !file) {
     return (
       <Stack>
-        <Dropzone accept="application/pdf" multiple onFiles={openFiles}>Drop a PDF here, or <u>browse</u></Dropzone>
+        <Dropzone sample="pdf" accept="application/pdf" multiple onFiles={openFiles}>Drop a PDF here, or <u>browse</u></Dropzone>
         {error && <ErrorText>{error}</ErrorText>}
         <Note>Draw black boxes over anything you need to hide. When you save, each page with a box is rebuilt as an image with the boxes burned in, so the hidden text and images are gone from the file, not just covered.</Note>
       </Stack>

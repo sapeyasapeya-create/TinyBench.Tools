@@ -14,6 +14,7 @@
   "dropPrivate": "No se sube nada. Se queda en este dispositivo.",
   "dropMany": "Suelta para añadirlos",
   "dropOne": "Suelta para añadirlo",
+  "trySample": "Probar con un ejemplo",
   "smaller": "−{percent} % de tamaño",
   "larger": "+{percent} % de tamaño",
   "sameSize": "Mismo tamaño",

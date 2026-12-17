@@ -72,7 +72,7 @@ export default function CompressPdf() {
 
   return (
     <Stack>
-      <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={pick}>
+      <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={pick}>
         <DropText file={file} pdf />
       </Dropzone>
       <div className="u-d-grid-cols-repeat-auto-fit-minmax-200px-1fr-gap-0_75rem">

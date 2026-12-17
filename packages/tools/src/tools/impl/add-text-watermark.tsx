@@ -158,7 +158,7 @@ export default function AddTextWatermark() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*" onFiles={add}>{items.length ? <>{items.length === 1 ? items[0].file.name : `${items.length} photos`}: drop more, or <u>browse</u></> : <>Drop one photo or many, or <u>browse</u></>}</Dropzone>
+      <Dropzone sample="photo" accept="image/*" onFiles={add}>{items.length ? <>{items.length === 1 ? items[0].file.name : `${items.length} photos`}: drop more, or <u>browse</u></> : <>Drop one photo or many, or <u>browse</u></>}</Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
       <Panel className="stack">
         <Segmented<Mark['kind']> label="Watermark type" value={mark.kind} onChange={(v) => { setMark((m) => ({ ...m, kind: v, opacity: v === 'caption' ? 100 : m.opacity === 100 && m.kind === 'caption' ? DEFAULT_MARK.opacity : m.opacity })); setDone(null); }} options={[{ value: 'text', label: 'Text' }, { value: 'logo', label: 'Logo' }, { value: 'caption', label: 'Top & bottom captions' }]} />

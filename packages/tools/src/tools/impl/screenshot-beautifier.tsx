@@ -163,7 +163,7 @@ export default function ScreenshotBeautifier() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*" multiple={false} onFiles={(f) => f[0] && void load(f[0], f[0].name)}>
+      <Dropzone sample="photo" accept="image/*" multiple={false} onFiles={(f) => f[0] && void load(f[0], f[0].name)}>
         {img ? <>Drop or paste another screenshot to replace this one</> : <>Paste a screenshot (⌘V or Ctrl+V), drop one here, or <u>browse</u></>}
       </Dropzone>
       {!img && <Row><Button onClick={pasteButton} icon="copy">Paste from clipboard</Button></Row>}

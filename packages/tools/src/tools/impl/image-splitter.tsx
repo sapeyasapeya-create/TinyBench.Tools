@@ -100,7 +100,7 @@ function Split() {
 
   return (
     <>
-      <Dropzone accept="image/*" multiple={false} onFiles={load}>{pic ? <>{pic.file.name} ({W} × {H}): drop another, or <u>browse</u></> : <>Drop an image to split, or <u>browse</u></>}</Dropzone>
+      <Dropzone sample="photo" accept="image/*" multiple={false} onFiles={load}>{pic ? <>{pic.file.name} ({W} × {H}): drop another, or <u>browse</u></> : <>Drop an image to split, or <u>browse</u></>}</Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
       <Panel className="stack">
         <Segmented<Kind> label="Split into" value={kind} onChange={(v) => { setKind(v); setDone(''); }} options={[{ value: 'grid', label: 'Grid' }, { value: 'sprite', label: 'Sprite sheet frames' }]} />

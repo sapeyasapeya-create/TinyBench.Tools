@@ -17,6 +17,7 @@ export default {
   dropPrivate: 'Nothing is uploaded. It stays on this device.',
   dropMany: 'Let go to add them',
   dropOne: 'Let go to add it',
+  trySample: 'Try with a sample',
   // A new size next to the old one
   smaller: '−{percent}% smaller',
   larger: '+{percent}% larger',

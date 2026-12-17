@@ -57,7 +57,7 @@ export default function PdfToText() {
 
   return (
     <Stack>
-      <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={load}>
+      <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
         <DropText file={file} pdf />
       </Dropzone>
       {progress && <p className="muted">{progress}</p>}

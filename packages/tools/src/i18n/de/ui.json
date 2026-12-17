@@ -14,6 +14,7 @@
   "dropPrivate": "Nichts wird hochgeladen. Deine Daten bleiben auf diesem Gerät.",
   "dropMany": "Loslassen, um die Dateien hinzuzufügen",
   "dropOne": "Loslassen, um die Datei hinzuzufügen",
+  "trySample": "Mit einem Beispiel ausprobieren",
   "smaller": "{percent} % kleiner",
   "larger": "{percent} % größer",
   "sameSize": "Gleiche Größe",

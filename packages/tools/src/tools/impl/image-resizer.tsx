@@ -88,7 +88,7 @@ export default function ImageResizer() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*" onFiles={add}>{items.length ? t.rich('dropMore', MARKS, { n: items.length }) : t.rich('drop', MARKS)}</Dropzone>
+      <Dropzone sample="photo" accept="image/*" onFiles={add}>{items.length ? t.rich('dropMore', MARKS, { n: items.length }) : t.rich('drop', MARKS)}</Dropzone>
       {error && <p className="error">{error}</p>}
       <Panel className="stack">
         <Segmented<Mode> value={mode} onChange={setMode} options={[{ value: 'width', label: t('width') }, { value: 'height', label: t('height') }, { value: 'fit', label: t('fit') }, { value: 'percent', label: t('percent') }, { value: 'exact', label: t('stretch') }]} />

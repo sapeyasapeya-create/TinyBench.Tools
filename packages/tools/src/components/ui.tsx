@@ -3,6 +3,7 @@ import { confettiFrom, countTo } from '../lib/celebrate';
 import Icon from './Icon';
 import { useToolSlug } from '../lib/tool-context';
 import { takeHandOff } from '../lib/handoff';
+import type { Sample } from '../lib/samples';
 import { messages } from '../i18n';
 import en from '../i18n/en/ui';
 import { formatBytes } from '../lib/bytes';
@@ -57,8 +58,15 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
   );
 }
 
-export function Dropzone({ accept, multiple = true, onFiles, note, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; /** Instead of "Nothing is uploaded", for a tool where that isn't the whole story. */ note?: string; children?: ReactNode }) {
+export function Dropzone({ accept, multiple = true, onFiles: give, note, sample, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; /** Offer "Try with a sample" until a file is opened. */ sample?: Sample; /** Instead of "Nothing is uploaded", for a tool where that isn't the whole story. */ note?: string; children?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
+  const [opened, setOpened] = useState(false);
+  const [making, setMaking] = useState(false);
+  const onFiles = (files: File[]) => { if (files.length) setOpened(true); give(files); };
+  const trySample = async () => {
+    setMaking(true);
+    try { onFiles(await (await import('../lib/samples')).sampleFiles(sample!)); } finally { setMaking(false); }
+  };
   // Files handed over from another page (e.g. a site's "drop a file" router) open here, once.
   const slug = useToolSlug();
   const got = useRef(onFiles);
@@ -73,7 +81,7 @@ export function Dropzone({ accept, multiple = true, onFiles, note, children }: {
   const [over, setOver] = useState(false);
   const isPdf = accept?.includes('pdf');
   const isImage = accept?.includes('image');
-  return (
+  const area = (
     <div
       className={'dropzone' + (over ? ' over' : '')}
       role="button"
@@ -100,6 +108,8 @@ export function Dropzone({ accept, multiple = true, onFiles, note, children }: {
       </div>
     </div>
   );
+  // Not inside the drop area, which is a button itself.
+  return <>{area}{sample && !opened && <button type="button" className="btn dz-sample" disabled={making} onClick={trySample}>{t('trySample')}</button>}</>;
 }
 
 /**

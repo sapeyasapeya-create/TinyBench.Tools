@@ -114,7 +114,7 @@ export default function ImageColorPicker() {
 
   return (
     <Stack>
-      <Dropzone accept="image/*" multiple={false} onFiles={(f) => f[0] && load(f[0])}>
+      <Dropzone sample="photo" accept="image/*" multiple={false} onFiles={(f) => f[0] && load(f[0])}>
         {img ? <>{img.name}: drop another, paste, or <u>browse</u></> : <>Drop an image, paste one, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
