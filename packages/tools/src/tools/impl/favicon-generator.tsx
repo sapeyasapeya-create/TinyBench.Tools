@@ -111,7 +111,7 @@ export default function FaviconGenerator() {
   return (
     <Stack>
       <Segmented<Src> value={o.src} onChange={(v) => set('src', v)} options={[{ value: 'text', label: 'Letter or emoji' }, { value: 'image', label: 'From an image' }]} />
-      {o.src === 'image' && <Dropzone accept="image/*" multiple={false} onFiles={load}>{img ? <>Image loaded ({img.width}×{img.height}) — drop another to replace</> : <>Drop a square-ish image (PNG or SVG works best), or <u>browse</u></>}</Dropzone>}
+      {o.src === 'image' && <Dropzone accept="image/*" multiple={false} onFiles={load} sample="logo">{img ? <>Image loaded ({img.width}×{img.height}) — drop another to replace</> : <>Drop a square-ish image (PNG or SVG works best), or <u>browse</u></>}</Dropzone>}
       <Grid2 top>
         <Panel className="stack">
           {o.src === 'text' && (

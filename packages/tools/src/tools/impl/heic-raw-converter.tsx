@@ -93,7 +93,7 @@ export default function HeicRawConverter() {
 
   return (
     <Stack>
-      <Dropzone accept=".heic,.heif,.hif,image/heic,image/heif,.dng,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.rw2,.rwl,.orf,.pef,.srw,.x3f,.3fr,.fff,.iiq,.mos,.mef,.mrw,.erf,.kdc,.dcr,.raw" onFiles={add}>
+      <Dropzone accept=".heic,.heif,.hif,image/heic,image/heif,.dng,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.rw2,.rwl,.orf,.pef,.srw,.x3f,.3fr,.fff,.iiq,.mos,.mef,.mrw,.erf,.kdc,.dcr,.raw" onFiles={add} sample="heic">
         {items.length ? <>{items.length} {items.length === 1 ? 'photo' : 'photos'}: drop more, or <u>browse</u></> : <>Drop HEIC photos from a phone or RAW files from a camera, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

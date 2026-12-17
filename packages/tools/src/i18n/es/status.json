@@ -380,6 +380,8 @@
     "dropMany": "checked:6b363cb7",
     "dropOne": "checked:b6bdbda2",
     "trySample": "checked:9bd09c80",
+    "preparingSample": "checked:83e5b255",
+    "sampleFailed": "checked:e3e40b32",
     "smaller": "checked:c735245d",
     "larger": "checked:3d40fc37",
     "sameSize": "checked:c2203ad1",

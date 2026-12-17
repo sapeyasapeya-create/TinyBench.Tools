@@ -58,14 +58,15 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
   );
 }
 
-export function Dropzone({ accept, multiple = true, onFiles: give, note, sample, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; /** Offer "Try with a sample" until a file is opened. */ sample?: Sample; /** Instead of "Nothing is uploaded", for a tool where that isn't the whole story. */ note?: string; children?: ReactNode }) {
+export function Dropzone({ accept, multiple = true, onFiles: give, note, sample, onSample, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; /** Offer "Try with a sample" until a file is opened. */ sample?: Sample; /** Called after the sample is handed over, e.g. to suggest a question. */ onSample?: () => void; /** Instead of "Nothing is uploaded", for a tool where that isn't the whole story. */ note?: string; children?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
   const [opened, setOpened] = useState(false);
   const [making, setMaking] = useState(false);
+  const [failed, setFailed] = useState(false);
   const onFiles = (files: File[]) => { if (files.length) setOpened(true); give(files); };
   const trySample = async () => {
-    setMaking(true);
-    try { onFiles(await (await import('../lib/samples')).sampleFiles(sample!)); } finally { setMaking(false); }
+    setMaking(true); setFailed(false);
+    try { onFiles(await (await import('../lib/samples')).sampleFiles(sample!)); onSample?.(); } catch { setFailed(true); } finally { setMaking(false); }
   };
   // Files handed over from another page (e.g. a site's "drop a file" router) open here, once.
   const slug = useToolSlug();
@@ -109,13 +110,18 @@ export function Dropzone({ accept, multiple = true, onFiles: give, note, sample,
     </div>
   );
   // Not inside the drop area, which is a button itself.
-  return <>{area}{sample && !opened && <button type="button" className="btn dz-sample" disabled={making} onClick={trySample}>{t('trySample')}</button>}</>;
+  return <>{area}{sample && !opened && <button type="button" className="btn dz-sample" disabled={making} onClick={trySample}>{t(making ? 'preparingSample' : 'trySample')}</button>}{failed && !opened && <p className="error small" role="alert">{t('sampleFailed')}</p>}</>;
 }
 
 /**
  * "Watch the size drop": counts the new size down from the original, then pops a
  * savings badge. Confetti when the file shrank by more than 80%.
  */
+/** "Try with a sample" for a tool whose input is text: fills it in with an example. */
+export function SampleButton({ onClick }: { onClick: () => void }) {
+  return <button type="button" className="btn compact" onClick={onClick}>{t('trySample')}</button>;
+}
+
 export function SizeResult({ before, after, children }: { before: number; after: number; children?: ReactNode }) {
   const [shown, setShown] = useState(before);
   const [done, setDone] = useState(false);

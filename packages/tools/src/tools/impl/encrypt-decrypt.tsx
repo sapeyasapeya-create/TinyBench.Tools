@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Icon from '../../components/Icon';
-import { CopyButton, downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
+import { CopyButton, downloadBlob, Dropzone, formatBytes, SampleButton, Segmented } from '../../components/ui';
 import { decrypt, encrypt, fromB64, kindOf, packFile, toB64, unpackFile } from '../../lib/crypt';
 import { Button, Checkbox, Panel, Row, Stack } from '../../components/ds';
 import { useHandOffPending } from '../../lib/tool-context';
@@ -65,10 +65,11 @@ export default function EncryptDecrypt() {
         <Segmented<Src> value={src} onChange={(v) => { setSrc(v); reset(); }} options={[{ value: 'text', label: 'Text' }, { value: 'file', label: 'File' }]} />
         <Segmented<Dir> value={dir} onChange={(v) => { setDir(v); reset(); }} options={[{ value: 'enc', label: 'Encrypt' }, { value: 'dec', label: 'Decrypt' }]} />
       </Row>
-      {src === 'text' ? (
+      {src === 'text' ? (<>
         <textarea className="u-minh-150" value={text} onChange={(e) => { setText(e.target.value); reset(); }} spellCheck={false}
           placeholder={dir === 'enc' ? 'Text to encrypt…' : 'Paste encrypted text (Base64)…'} />
-      ) : (
+        {dir === 'enc' && !text && <Row><SampleButton onClick={() => setText('Meet at the north trail at 9. The gate code is 4821.')} /></Row>}
+      </>) : (
         <Dropzone multiple={false} onFiles={pickFile}>
           {file ? <><b>{file.name}</b> · {formatBytes(file.size)} — drop another to replace</> : <>Drop a file to {dir === 'enc' ? 'encrypt' : 'decrypt'}, or <u>browse</u></>}
         </Dropzone>

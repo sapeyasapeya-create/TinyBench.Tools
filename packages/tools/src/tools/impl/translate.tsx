@@ -6,7 +6,7 @@ import { stripTags } from '../../lib/strip-tags';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ListenButton from '../../components/ListenButton';
 import ModelPanel from '../../components/ModelPanel';
-import { Button, CopyButton, Dropzone, ErrorText, Field, Grid2, Meter, Note, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
+import { Button, CopyButton, Dropzone, SampleButton, ErrorText, Field, Grid2, Meter, Note, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
 import { useModel, type ModelState } from '../../lib/ai-runtime';
 import { assetUrl } from '../../config';
 import {
@@ -74,6 +74,9 @@ const kindOf = (name: string): Kind | null => {
   const ext = name.toLowerCase().split('.').pop();
   return ext === 'srt' ? 'srt' : ext === 'vtt' ? 'vtt' : ext === 'md' || ext === 'markdown' ? 'md' : ext === 'txt' || ext === 'text' ? 'text' : null;
 };
+
+
+const SAMPLE = 'The north trail reopened in spring after repairs to the bridge. The path is dry, the signs are new, and the view from the ridge is worth the climb. Bring water: there is no shop on the way.';
 
 export default function Translate() {
   const [from, setFrom] = useState<Lang | 'auto'>('auto');
@@ -187,6 +190,7 @@ export default function Translate() {
         <Grid2 top>
           <Field label={src ? `Text (${langName(src)})` : 'Text'} htmlFor="tr-in">
             <textarea id="tr-in" rows={10} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type or paste text to translate" />
+            {!input && <SampleButton onClick={() => setInput(SAMPLE)} />}
           </Field>
           <Field label={`Translation (${langName(to)})`} htmlFor="tr-out">
             <textarea id="tr-out" rows={10} value={output} readOnly placeholder="The translation appears here" data-testid="tr-output" />

@@ -156,7 +156,7 @@ export default function ImageCompare() {
     <Stack>
       <Row align="start" className="ic-drops">
         <div className="ic-drop">
-          <Dropzone accept="image/*" onFiles={(f) => load(f, 'a')}>{A ? <>First: {A.name}. Drop another, or <u>browse</u></> : <>First image (before), or drop both. <u>Browse</u></>}</Dropzone>
+          <Dropzone accept="image/*" onFiles={(f) => load(f, 'a')} sample="compare">{A ? <>First: {A.name}. Drop another, or <u>browse</u></> : <>First image (before), or drop both. <u>Browse</u></>}</Dropzone>
         </div>
         <div className="ic-drop">
           <Dropzone accept="image/*" multiple={false} onFiles={(f) => load(f, 'b')}>{B ? <>Second: {B.name}. Drop another, or <u>browse</u></> : <>Second image (after), or <u>browse</u></>}</Dropzone>

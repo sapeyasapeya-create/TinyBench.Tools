@@ -15,6 +15,8 @@
   "dropMany": "Solte para adicionar os arquivos",
   "dropOne": "Solte para adicionar o arquivo",
   "trySample": "Testar com um exemplo",
+  "preparingSample": "Preparando o exemplo…",
+  "sampleFailed": "Não foi possível preparar o exemplo neste navegador.",
   "smaller": "{percent}% menor",
   "larger": "{percent}% maior",
   "sameSize": "Mesmo tamanho",

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CopyButton, Dropzone, ErrorText, KV, Note, Panel, Stack } from '../../components/ds';
+import { CopyButton, Dropzone, SampleButton, ErrorText, KV, Note, Panel, Stack } from '../../components/ds';
 import { blocks, decode, dnString, fingerprint, type Decoded } from '../../lib/x509';
 
 interface Item { d?: Decoded; error?: string; label: string; sha256?: string; sha1?: string }
@@ -14,6 +14,22 @@ function validity(d: Decoded, now: Date) {
   const left = Math.floor((+d.notAfter - +now) / day);
   return { cls: left < 30 ? 'warn' : 'ok', text: `Valid: ${left} days left` };
 }
+
+/** A self-signed certificate for example.com, made for this sample: its key was thrown away. */
+const SAMPLE = `-----BEGIN CERTIFICATE-----
+MIICMTCCAdegAwIBAgIUMpF/pVA5CxC8yyk/AnR7Y7ycKBowCgYIKoZIzj0EAwIw
+RjELMAkGA1UEBhMCVVMxHTAbBgNVBAoMFEV4YW1wbGUgT3JnIChzYW1wbGUpMRgw
+FgYDVQQDDA93d3cuZXhhbXBsZS5jb20wHhcNMjYxMjE3MDYyNDIwWhcNMzYxMjE0
+MDYyNDIwWjBGMQswCQYDVQQGEwJVUzEdMBsGA1UECgwURXhhbXBsZSBPcmcgKHNh
+bXBsZSkxGDAWBgNVBAMMD3d3dy5leGFtcGxlLmNvbTBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABNr5wMgHa4A6qGDTLVTdsWgjlaLhxOjM1Uxo9Q32CRaMDRHorUTD
+ppAt4brtxjbtrH6/CopT8TUbYDAA/Jpjp7GjgaIwgZ8wHQYDVR0OBBYEFMt0o2YW
+WPhsb58V6ROe5CZCw/GPMB8GA1UdIwQYMBaAFMt0o2YWWPhsb58V6ROe5CZCw/GP
+MA8GA1UdEwEB/wQFMAMBAf8wJwYDVR0RBCAwHoIPd3d3LmV4YW1wbGUuY29tggtl
+eGFtcGxlLmNvbTAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEw
+CgYIKoZIzj0EAwIDSAAwRQIhAJv/KPwkxYCcMwaCItcKkMUI8lEaLQuyBPV/rDS6
+E58bAiAkOd4UD3fbzJ1XOWxiTuBujwPeWlxIu7e7tw1I/Zzybw==
+-----END CERTIFICATE-----`;
 
 const SAMPLE_HINT = 'Paste a certificate (-----BEGIN CERTIFICATE-----), a whole chain, or a certificate request (CSR).';
 
@@ -61,6 +77,7 @@ export default function CertificateDecoder() {
       <div>
         <label htmlFor="cd-in">Certificate, chain or request</label>
         <textarea id="cd-in" className="u-minh-120-wb-break-all mono" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} placeholder={SAMPLE_HINT} />
+        {!text && <SampleButton onClick={() => setText(SAMPLE)} />}
       </div>
       <Dropzone accept=".pem,.crt,.cer,.der,.csr,.req,application/x-x509-ca-cert,application/pkix-cert" multiple={false} onFiles={(f) => f[0] && onFile(f[0])}>Or drop a .pem, .crt, .cer, .der or .csr file</Dropzone>
 

@@ -36,7 +36,7 @@ export default function RemoveImageMetadata() {
 
   return (
     <Stack>
-      <Dropzone accept="image/jpeg,image/png,image/webp" onFiles={add}>Drop photos to inspect and clean, or <u>browse</u></Dropzone>
+      <Dropzone accept="image/jpeg,image/png,image/webp" onFiles={add} sample="exif-photo">Drop photos to inspect and clean, or <u>browse</u></Dropzone>
       {ok.length > 1 && (
         <Row>
           <Button variant="primary" onClick={downloadAll}><Icon name="download" size={15} />Download all clean copies (ZIP)</Button>

@@ -18,6 +18,8 @@ export default {
   dropMany: 'Let go to add them',
   dropOne: 'Let go to add it',
   trySample: 'Try with a sample',
+  preparingSample: 'Preparing the sample…',
+  sampleFailed: 'Couldn’t prepare the sample in this browser.',
   // A new size next to the old one
   smaller: '−{percent}% smaller',
   larger: '+{percent}% larger',

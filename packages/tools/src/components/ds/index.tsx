@@ -12,7 +12,7 @@ import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, ReactNo
 import Icon from '../Icon';
 import type { IconName } from '../../lib/icons';
 
-export { CopyButton, Segmented, Dropzone, SizeResult, downloadBlob, formatBytes } from '../ui';
+export { CopyButton, Segmented, Dropzone, SampleButton, SizeResult, downloadBlob, formatBytes } from '../ui';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 

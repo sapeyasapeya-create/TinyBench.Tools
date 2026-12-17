@@ -82,7 +82,7 @@ export default function SearchablePdf() {
         <ModelPanel model={model} />
       </Panel>
 
-      <Dropzone accept="application/pdf" multiple={false} onFiles={load}>
+      <Dropzone accept="application/pdf" multiple={false} onFiles={load} sample="scan">
         {file ? <>{file.name} ({pages} page{pages === 1 ? '' : 's'}, {formatBytes(file.size)}): drop another, or <u>browse</u></> : <>Drop a scanned PDF, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

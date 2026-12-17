@@ -36,7 +36,7 @@ export default function CompressVideo() {
 
   return (
     <Stack>
-      <Dropzone accept={VIDEO_ACCEPT} multiple={false} onFiles={v.load}>{v.file ? <>Drop another video to replace this one</> : <>Drop a video here, or <u>browse</u></>}</Dropzone>
+      <Dropzone accept={VIDEO_ACCEPT} multiple={false} onFiles={v.load} sample="video">{v.file ? <>Drop another video to replace this one</> : <>Drop a video here, or <u>browse</u></>}</Dropzone>
       {v.loading && <Note aria-live="polite">Reading the video…</Note>}
       {v.error && <ErrorText>{v.error}</ErrorText>}
       {v.file && info && (

@@ -5,7 +5,7 @@
 // boxes over every finding, and Redact PDF removes the content for real when it saves.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
-import { Button, Checkbox, CopyButton, Dropzone, ErrorText, Field, Note, Panel, Row, Segmented, Stack, Warning, downloadBlob } from '../../components/ds';
+import { Button, Checkbox, CopyButton, Dropzone, SampleButton, ErrorText, Field, Note, Panel, Row, Segmented, Stack, Warning, downloadBlob } from '../../components/ds';
 import { toolsConfig } from '../../config';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
 import { modelFile } from '../../lib/ai-models';
@@ -24,6 +24,23 @@ interface Part { page: number; text: string; findings: Finding[] }
 interface Source { name: string; pdf?: { file: File; doc: PdfHandle } }
 
 const key = (p: number, f: Finding) => `${p}:${f.start}:${f.end}`;
+
+
+/** Made up: example.com, a 555-01xx phone number and a test card number. */
+const SAMPLE = `Hi team,
+
+A new customer signed up today. Their details are below.
+
+Name: Maria Lopez
+Email: maria.lopez@example.com
+Phone: (555) 010-0142
+Address: 42 Example Street, Springfield, IL 62704
+Card: 4111 1111 1111 1111
+
+Dear Maria, thanks for joining. Maria asked us to call her after 5 pm.
+
+Best,
+Dr. Sam Patel`;
 
 export default function FindPersonalInfo() {
   const model = useModel(MODEL);
@@ -166,6 +183,7 @@ export default function FindPersonalInfo() {
       {!source?.pdf && (
         <Field label="Or paste text" htmlFor="pi-text">
           <textarea id="pi-text" rows={8} value={text} onChange={(e) => { setText(e.target.value); setSource(null); setParts(null); }} placeholder="Paste an email, a form, a chat log, a config file…" />
+          {!text && <SampleButton onClick={() => { setText(SAMPLE); setSource(null); setParts(null); }} />}
         </Field>
       )}
       <Row>

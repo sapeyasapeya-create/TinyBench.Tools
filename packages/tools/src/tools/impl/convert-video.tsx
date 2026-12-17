@@ -16,7 +16,7 @@ export default function ConvertVideo() {
   const f = FORMATS.find((x) => x.value === to)!;
   return (
     <Stack>
-      <Dropzone accept={VIDEO_ACCEPT} multiple={false} onFiles={v.load}>{v.file ? <>Drop another video to replace this one</> : <>Drop a video (MP4, MOV, WebM, MKV) here, or <u>browse</u></>}</Dropzone>
+      <Dropzone accept={VIDEO_ACCEPT} multiple={false} onFiles={v.load} sample="video">{v.file ? <>Drop another video to replace this one</> : <>Drop a video (MP4, MOV, WebM, MKV) here, or <u>browse</u></>}</Dropzone>
       {v.loading && <Note aria-live="polite">Reading the video…</Note>}
       {v.error && <ErrorText>{v.error}</ErrorText>}
       {v.file && v.info && (

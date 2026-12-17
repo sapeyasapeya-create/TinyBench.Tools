@@ -158,7 +158,7 @@ export default function AskDocuments() {
         <ModelPanel model={embedModel} />
       </Panel>
 
-      <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,text/plain,text/markdown" onFiles={add} note={dropNote(mode === 'provider')}>
+      <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,text/plain,text/markdown" onFiles={add} note={dropNote(mode === 'provider')} sample="pdf" onSample={() => setQuestion('Which month had the most visitors?')}>
         {docs.length ? <>{docs.length} document{docs.length > 1 ? 's' : ''} added: drop more, or <u>browse</u></> : <>Drop PDFs, text or Markdown files, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

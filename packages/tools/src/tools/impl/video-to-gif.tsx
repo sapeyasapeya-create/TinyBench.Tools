@@ -102,7 +102,7 @@ export default function VideoToGif() {
 
   return (
     <Stack>
-      <Dropzone accept="video/*,.mp4,.webm,.mov,.m4v,.ogv,.mkv" multiple={false} onFiles={load}>
+      <Dropzone accept="video/*,.mp4,.webm,.mov,.m4v,.ogv,.mkv" multiple={false} onFiles={load} sample="video">
         {clip ? <><b>{clip.file.name}</b> · {clip.w}×{clip.h} · {fmtTime(clip.duration)} · drop another to replace</> : <>Drop a video here, or <u>browse</u></>}
       </Dropzone>
       <ErrorText>{error}</ErrorText>
