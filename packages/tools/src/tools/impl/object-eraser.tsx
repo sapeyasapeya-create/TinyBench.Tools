@@ -193,7 +193,7 @@ export default function ObjectEraser() {
       <Panel className="stack">
         <ModelPanel model={model} />
       </Panel>
-      <Dropzone accept="image/*" multiple={false} onFiles={open}>
+      <Dropzone accept="image/*" multiple={false} onFiles={open} sample="cabin-photo">
         {photo ? <>{photo.file.name}: drop another, or <u>browse</u></> : <>Drop a photo, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

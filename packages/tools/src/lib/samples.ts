@@ -10,7 +10,7 @@ const pdfBlob = (bytes: Uint8Array) => new Blob([bytes as BlobPart], { type: 'ap
  * carries a made-up camera and location, 'compare' is a photo before and after an edit, 'scan' is a
  * PDF that is only a picture of text, 'locked-pdf' opens with the password SAMPLE_PASSWORD.
  */
-export type Sample = 'pdf' | 'pdfs' | 'photo' | 'photos' | 'exif-photo' | 'compare' | 'logo' | 'scan' | 'locked-pdf' | 'heic' | 'video';
+export type Sample = 'pdf' | 'pdfs' | 'photo' | 'photos' | 'exif-photo' | 'compare' | 'logo' | 'scan' | 'locked-pdf' | 'heic' | 'video' | 'speech' | 'noisy-speech' | 'text-photo' | 'small-photo' | 'grainy-photo' | 'cabin-photo';
 
 /** The password of the 'locked-pdf' sample. */
 export const SAMPLE_PASSWORD = 'sample';
@@ -124,8 +124,7 @@ async function logo(): Promise<Blob> {
 }
 
 /** A page of text as a photo, slightly crooked and grainy, the way a scanner makes it. */
-async function scannedPage(): Promise<Blob> {
-  const w = 1240, h = 1754; // A4 at 150 dpi
+async function scannedPage(w = 1240, h = 1754): Promise<Blob> { // A4 at 150 dpi
   const canvas = document.createElement('canvas');
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext('2d')!;
@@ -254,7 +253,7 @@ async function video(): Promise<File> {
   const { w, h, fps, seconds, rate } = VIDEO;
   const mp4 = await m.getFirstEncodableVideoCodec(['avc'], { width: w, height: h });
   const codec = mp4 ?? await m.getFirstEncodableVideoCodec(['vp9', 'vp8'], { width: w, height: h });
-  if (!codec) throw new Error('no video encoder');
+  if (!codec) throw new Error();
   const format = mp4 ? new m.Mp4OutputFormat({ fastStart: 'in-memory' }) : new m.WebMOutputFormat();
   const audioCodec = await m.getFirstEncodableAudioCodec(format.getSupportedAudioCodecs(), { numberOfChannels: 2, sampleRate: rate });
   const output = new m.Output({ format, target: new m.BufferTarget() });
@@ -295,6 +294,47 @@ async function video(): Promise<File> {
   return new File([output.target.buffer!], `sample-video.${ext}`, { type: `video/${ext}` });
 }
 
+const speechBytes = async () => Uint8Array.from(atob((await import('./sample-speech')).default), (c) => c.charCodeAt(0));
+
+/**
+ * The same speech with background noise added on the device: a low hum, a fan's rumble and hiss,
+ * so Noise Remover has something to remove. Saved as WAV.
+ */
+async function noisySpeech(): Promise<Blob> {
+  const { encodeWav } = await import('./media');
+  const ctx = new OfflineAudioContext(1, 1, 24000);
+  const clean = await ctx.decodeAudioData((await speechBytes()).buffer as ArrayBuffer);
+  const rate = clean.sampleRate, n = clean.length + rate; // half a second of noise before and after
+  const out = new AudioBuffer({ length: n, numberOfChannels: 1, sampleRate: rate });
+  const src = clean.getChannelData(0), dst = out.getChannelData(0);
+  let seed = 99, brown = 0;
+  for (let i = 0; i < n; i++) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
+    const white = (seed >>> 8) / 2 ** 23 - 1;
+    brown = (brown + white * 0.02) * 0.995;
+    const t = i / rate, j = i - rate / 2;
+    dst[i] = (j >= 0 && j < src.length ? src[j] : 0) + white * 0.05 + brown * 0.6 + Math.sin(2 * Math.PI * 60 * t) * 0.03;
+  }
+  return encodeWav(out);
+}
+
+/** A dim, noisy photo, like one taken indoors at night with a phone. */
+async function grainyPhoto(): Promise<Blob> {
+  const pic = await createImageBitmap(await photo(1, 1600, 1067));
+  const canvas = document.createElement('canvas');
+  canvas.width = pic.width; canvas.height = pic.height;
+  const ctx = canvas.getContext('2d')!;
+  ctx.filter = 'brightness(0.55)'; ctx.drawImage(pic, 0, 0); ctx.filter = 'none';
+  const img = ctx.getImageData(0, 0, canvas.width, canvas.height), d = img.data;
+  let r = 4242;
+  for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) { // colour noise, as from a small sensor
+    r = (Math.imul(r, 1664525) + 1013904223) | 0;
+    d[i + c] += ((r >>> 24) - 128) / 4;
+  }
+  ctx.putImageData(img, 0, 0);
+  return toBlob(canvas, 'image/jpeg', 0.92);
+}
+
 /** A 400 × 300 two-colour picture saved by a phone (made-up EXIF, turned a quarter turn), 1.5 KB. */
 const HEIC = 'AAAAHGZ0eXBoZWljAAAAAG1pZjFoZWljbWlhZgAAAaJtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAADRpbG9jAAAAAERAAAIAAQAAAAABxgABAAAAAAAAAwwAAgAAAAAE0gABAAAAAAAAAOIAAAA4aWluZgAAAAAAAgAAABVpbmZlAgAAAAABAABodmMxAAAAABVpbmZlAgAAAQACAABFeGlmAAAAAA5waXRtAAAAAAABAAAA4WlwcnAAAADBaXBjbwAAAHlodmNDAQNwAAAAkAAAAAAAPPAA/P34+AAADwNgAAEAGEABDAH//wNwAAADAJAAAAMAAAMAPLoCQGEAAQAsQgEBA3AAAAMAkAAAAwAAAwA8oAyIBMfeW6kkprm4CGgwIAAAAwMgAAADACFiAAEAB0QBwXKwYkAAAAATY29scm5jbHgAAQANAAaAAAAAFGlzcGUAAAAAAAABkAAAASwAAAAQcGl4aQAAAAADCAgIAAAACWlyb3QDAAAAGGlwbWEAAAAAAAAAAQABBYECAwSFAAAAGmlyZWYAAAAAAAAADmNkc2MAAgABAAEAAAP2bWRhdAAAAwgoAa8E8oiwmpaVgEEyadv/rI///+tEfZf294aT0cYM7GDOTinQihDrdmD2mHfe3rH+R+Xen/93IJPQr5kgU4E7qzg5pNrwfw+U/l+D5pjlZYK+Nv3Wjwr2mb2VofUPpV+p4wEvxjcpE+SwtPwqkxiw2NC+3N5sB6mVxpiIquvQP/mJqqBpN1fPWD9rbZW0ClYQmPs7J9AHvOP61NM1GcPnx8L8qQSgXmlavt1NaVr116lAAAADAAADAAAo4ABlUvVKAAADAAFwDPBnUVlPDwgesCyDc/a5P2ud9P7zU/1Xdkpl7h92J6N4ixfa530/vMzQH039AeAe15Y88gmA/UGHVz8UAz0I7zGocTw6j0BmPqDDq5+KhdikoiK9A/8OKKwIge567oPWttlbQEXCSf/vJU2MCDRezW21n9zYXZvU+QW+k98t7t4TLr5fb7kAAAMAAAMAAAeMAAADAAADAAAFKXOEQ5Xp+4rpzoFGu1yftc76f3mp/qvQ7PTwEwgSSB0+19rnfT+8zNAf2vn2bzNMgpQj8QH6gw6ufigGeiEZ7H1jDKfoAZj6gw6ufioXYugFtvQP/DiisCIHueu6D1rbZW0BFwkn/7yVNjAg0Xs1ttZ/c2F2b1PkFvpPfLe7eEy6+X2+5AAAAwAAAwAClgAAAwAAAwAHsha9+U8PCB6wLKo/7XJ+1zvp/ean+q+Ps9PATCBMQ5JYvw+U/l+DdoECEPOzeZpkFMi3iA/UGHVz8UAz0RjPY+sYZVYADMfUGHVz8VC7FyssAwD/7kGXwIge567oPWttlbQEXCSf/vJU2MCDRezW21n9zYXZvU+QW+k98t7t4TLr5fb7kAAAAwAAAwA4oAAAAwAAAwAAAwAlgCl34cyvT9xXTnRe888b/UGHVz8VA2DUMPsvcPuxW2yIsX2ud9P7zM0CBjPQaqHdU8PG4mA/UGHVz8UAz0UjPY+sYZWo4DMfUGHVz8VC7GESpKNRJA70Hx6JKD9Nu/PRglMBjm5dyCI/rHAaQ+AAAAMAAAMAAAMCygAAAAZFeGlmAABNTQAqAAAACAAFAQ8AAgAAAAoAAABKARAAAgAAAAkAAABUARIAAwAAAAEABgAAATIAAgAAABQAAABeiCUABAAAAAEAAAByAAAAAFRlc3RNYWtlcgBQaG9uZSAxMgAAMjAyNjoxMjowOCAxMDowMDowMAAABAABAAIAAAACTgAAAAACAAUAAAADAAAAqAADAAIAAAACVwAAAAAEAAUAAAADAAAAwAAAAAAAAAAlAAAAAQAAAC4AAAABAAAAHgAAAAEAAAB6AAAAAQAAABkAAAABAAAACgAAAAE=';
 
@@ -309,6 +349,12 @@ export async function sampleFiles(kind: Sample): Promise<File[]> {
   if (kind === 'logo') return [await image('sample-logo.png', await logo(), 'image/png')];
   if (kind === 'heic') return [await image('sample-phone.heic', Uint8Array.from(atob(HEIC), (c) => c.charCodeAt(0)), 'image/heic')];
   if (kind === 'video') return [await video()];
+  if (kind === 'text-photo') return [await image('sample-page.jpg', await scannedPage(), 'image/jpeg')];
+  if (kind === 'small-photo') return [await image('sample-small.jpg', await photo(0, 480, 320), 'image/jpeg')];
+  if (kind === 'grainy-photo') return [await image('sample-night.jpg', await grainyPhoto(), 'image/jpeg')];
+  if (kind === 'cabin-photo') return [await image('sample-cabin.jpg', await photo(2, 1600, 1067, cabin), 'image/jpeg')];
+  if (kind === 'speech') return [new File([(await speechBytes()) as BlobPart], 'sample-speech.mp3', { type: 'audio/mpeg' })];
+  if (kind === 'noisy-speech') return [new File([await noisySpeech()], 'sample-noisy-speech.wav', { type: 'audio/wav' })];
   if (kind === 'scan') return [await pdf('sample-scan.pdf', scan())];
   if (kind === 'locked-pdf') {
     const { encrypt } = await import('./qpdf');

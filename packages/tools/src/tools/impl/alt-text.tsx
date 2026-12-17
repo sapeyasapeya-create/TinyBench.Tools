@@ -142,7 +142,7 @@ export default function AltText() {
         </Row>
       </Panel>
 
-      <Dropzone accept="image/*" onFiles={add}>
+      <Dropzone accept="image/*" onFiles={add} sample="cabin-photo">
         Drop images, or <u>browse</u>
       </Dropzone>
 

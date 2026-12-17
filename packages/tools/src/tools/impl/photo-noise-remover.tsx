@@ -211,7 +211,7 @@ export default function PhotoNoiseRemover() {
         {mode === 'ai' && <ModelPanel model={model} />}
       </Panel>
 
-      <Dropzone accept={ACCEPT} onFiles={add}>
+      <Dropzone accept={ACCEPT} onFiles={add} sample="grainy-photo">
         {items.length ? <>{items.length} {items.length === 1 ? 'photo' : 'photos'}: drop more, or <u>browse</u></> : <>Drop camera RAW files or photos (JPEG, PNG, HEIC, WebP), or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

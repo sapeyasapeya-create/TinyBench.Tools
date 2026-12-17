@@ -92,7 +92,7 @@ export default function ImageToText() {
         <ModelPanel model={model} />
       </Panel>
 
-      <Dropzone accept="image/*" onFiles={add}>
+      <Dropzone accept="image/*" onFiles={add} sample="text-photo">
         {items.length ? <>{items.length} image{items.length > 1 ? 's' : ''} added: drop more, paste, or <u>browse</u></> : <>Drop, paste (Ctrl+V) or <u>browse</u> for a screenshot, photo or scan</>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

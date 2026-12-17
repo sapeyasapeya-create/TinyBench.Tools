@@ -168,7 +168,7 @@ export default function TranscribeAudio() {
         <ModelPanel model={model} />
       </Panel>
 
-      <Dropzone accept="audio/*,video/*" multiple={false} onFiles={choose}>
+      <Dropzone accept="audio/*,video/*" multiple={false} onFiles={choose} sample="speech">
         {src ? <>{src.file.name} ({formatBytes(src.file.size)}): drop another, or <u>browse</u></> : <>Drop an audio or video file, or <u>browse</u></>}
       </Dropzone>
       {canRecord && (

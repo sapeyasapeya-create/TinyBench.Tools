@@ -93,7 +93,7 @@ export default function ImageUpscaler() {
         <ModelPanel model={model} />
       </Panel>
 
-      <Dropzone accept="image/*" multiple={false} onFiles={load}>
+      <Dropzone accept="image/*" multiple={false} onFiles={load} sample="small-photo">
         {src ? <>{src.file.name} ({src.bitmap.width} × {src.bitmap.height}, {formatBytes(src.file.size)}): drop another, or <u>browse</u></> : <>Drop an image, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

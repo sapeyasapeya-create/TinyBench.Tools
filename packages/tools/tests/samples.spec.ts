@@ -13,7 +13,8 @@ for (const { slug } of selected(withSample)) {
     if (slug === 'favicon-generator') await page.getByRole('radio', { name: 'From an image' }).click();
     const before = await page.locator('.tool-root').innerText();
     const asked: string[] = [];
-    page.on('request', (r) => { if (/^https?:/.test(r.url()) && new URL(r.url()).host !== new URL(page.url()).host) asked.push(r.url()); });
+    // Nothing from another site, and no model download: that stays the person's own choice.
+    page.on('request', (r) => { if (/^https?:/.test(r.url()) && (new URL(r.url()).host !== new URL(page.url()).host || /\/models\//.test(r.url()))) asked.push(r.url()); });
     await page.getByRole('button', { name: button }).click();
     await expect(page.getByRole('button', { name: button })).toHaveCount(0, { timeout: 20_000 });
     await expect.poll(() => page.locator('.tool-root').innerText(), { timeout: 20_000 }).not.toBe(before);
@@ -123,4 +124,13 @@ test('extract-audio: the sample video has a sound track', async ({ page }) => {
   await expect(page.locator('.tool-root')).toContainText(/sample-video/, { timeout: 30_000 });
   await expect(page.locator('.tool-root .error').filter({ hasText: /\S/ })).toHaveCount(0);
   await expect(page.locator('.tool-root')).not.toContainText(/no audio|no sound/i);
+});
+
+test('noise-remover: the noisy sample goes through standard noise removal', async ({ page }) => {
+  await openTool(page, 'noise-remover');
+  await page.getByRole('button', { name: button }).click();
+  await expect(page.locator('.tool-root')).toContainText('sample-noisy-speech.wav', { timeout: 20_000 });
+  await page.getByRole('button', { name: 'Remove noise' }).click();
+  await expect(page.getByTestId('nr-done')).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('.tool-root .error').filter({ hasText: /\S/ })).toHaveCount(0);
 });

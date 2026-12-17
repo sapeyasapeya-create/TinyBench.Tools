@@ -173,7 +173,7 @@ export default function NoiseRemover() {
           ? <Note className="muted small">Standard is quick and needs no download. Studio removes more noise with fewer artifacts, with a small model downloaded once.</Note>
           : <ModelPanel model={model} />}
       </Panel>
-      <Dropzone accept={`audio/*,${VIDEO_ACCEPT}`} multiple={false} onFiles={open}>
+      <Dropzone accept={`audio/*,${VIDEO_ACCEPT}`} multiple={false} onFiles={open} sample="noisy-speech">
         {src ? <>{src.file.name}: drop another, or <u>browse</u></> : <>Drop a recording or a video, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

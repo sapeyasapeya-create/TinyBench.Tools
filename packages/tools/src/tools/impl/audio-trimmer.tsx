@@ -126,7 +126,7 @@ export default function AudioTrimmer() {
 
   return (
     <Stack>
-      <Dropzone accept="audio/*,video/*,.mp3,.wav,.ogg,.opus,.m4a,.aac,.flac,.webm" multiple={false} onFiles={load}>
+      <Dropzone accept="audio/*,video/*,.mp3,.wav,.ogg,.opus,.m4a,.aac,.flac,.webm" multiple={false} onFiles={load} sample="speech">
         {audio ? <><b>{audio.name}</b> · {fmtTime(dur)} · {audio.buf.numberOfChannels === 1 ? 'mono' : 'stereo'} · drop another to replace</> : <>Drop an audio file here, or <u>browse</u></>}
       </Dropzone>
       {busy && <Note>Decoding…</Note>}
