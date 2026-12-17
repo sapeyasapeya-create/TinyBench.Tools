@@ -196,7 +196,7 @@ export default function BackgroundRemover() {
         <ModelPanel model={model} />
       </Panel>
 
-      <Dropzone accept="image/*" onFiles={add}>
+      <Dropzone accept="image/*" onFiles={add} sample="portrait">
         {items.length ? <>{items.length} image{items.length > 1 ? 's' : ''} added: drop more, or <u>browse</u></> : <>Drop photos here, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

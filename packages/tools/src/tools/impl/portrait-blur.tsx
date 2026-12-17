@@ -200,7 +200,7 @@ export default function PortraitBlur() {
         <Checkbox label="Sharper subject edges (adds the background remover’s small model)" checked={useSubject} onChange={(e) => setUseSubject(e.currentTarget.checked)} />
         {useSubject && <ModelPanel model={subjectModel} />}
       </Panel>
-      <Dropzone accept="image/*" multiple={false} onFiles={open}>
+      <Dropzone accept="image/*" multiple={false} onFiles={open} sample="portrait">
         {photo ? <>{photo.file.name}: drop another, or <u>browse</u></> : <>Drop a photo, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

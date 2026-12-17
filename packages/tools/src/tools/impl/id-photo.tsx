@@ -232,7 +232,7 @@ export default function IdPhoto() {
       </Field>
       <ModelPanel model={faceModel} />
       <ModelPanel model={cutModel} />
-      <Dropzone accept="image/*,.heic,.avif" multiple={false} onFiles={open}>
+      <Dropzone accept="image/*,.heic,.avif" multiple={false} onFiles={open} sample="portrait">
         {photo ? <>{photo.name}: drop another, or <u>browse</u></> : <>Drop a photo of your face, or <u>browse</u></>}
       </Dropzone>
       <Note className="muted small">Best results: face the camera, eyes open, even light, plain wall behind you, and the whole head and shoulders in the picture. Take it from about 1.5 m away rather than at arm’s length.</Note>

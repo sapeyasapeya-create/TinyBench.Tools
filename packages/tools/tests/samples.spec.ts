@@ -134,3 +134,10 @@ test('noise-remover: the noisy sample goes through standard noise removal', asyn
   await expect(page.getByTestId('nr-done')).toBeVisible({ timeout: 60_000 });
   await expect(page.locator('.tool-root .error').filter({ hasText: /\S/ })).toHaveCount(0);
 });
+
+test('blur-faces: the sample photo opens', async ({ page }) => {
+  await openTool(page, 'blur-faces');
+  await page.getByRole('button', { name: button }).click();
+  await expect(page.locator('.tool-root')).toContainText('1 photo added', { timeout: 20_000 });
+  await expect(page.locator('.tool-root img, .tool-root canvas').first()).toBeVisible();
+});

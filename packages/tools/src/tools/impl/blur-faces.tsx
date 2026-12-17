@@ -168,7 +168,7 @@ export default function BlurFaces() {
         )}
       </Panel>
 
-      <Dropzone accept="image/*" onFiles={add}>
+      <Dropzone accept="image/*" onFiles={add} sample="group">
         {items.length ? <>{items.length} photo{items.length > 1 ? 's' : ''} added: drop more, or <u>browse</u></> : <>Drop photos, or <u>browse</u></>}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}

@@ -10,7 +10,7 @@ const pdfBlob = (bytes: Uint8Array) => new Blob([bytes as BlobPart], { type: 'ap
  * carries a made-up camera and location, 'compare' is a photo before and after an edit, 'scan' is a
  * PDF that is only a picture of text, 'locked-pdf' opens with the password SAMPLE_PASSWORD.
  */
-export type Sample = 'pdf' | 'pdfs' | 'photo' | 'photos' | 'exif-photo' | 'compare' | 'logo' | 'scan' | 'locked-pdf' | 'heic' | 'video' | 'speech' | 'noisy-speech' | 'text-photo' | 'small-photo' | 'grainy-photo' | 'cabin-photo';
+export type Sample = 'pdf' | 'pdfs' | 'photo' | 'photos' | 'exif-photo' | 'compare' | 'logo' | 'scan' | 'locked-pdf' | 'heic' | 'video' | 'speech' | 'noisy-speech' | 'text-photo' | 'small-photo' | 'grainy-photo' | 'cabin-photo' | 'portrait' | 'group';
 
 /** The password of the 'locked-pdf' sample. */
 export const SAMPLE_PASSWORD = 'sample';
@@ -294,6 +294,7 @@ async function video(): Promise<File> {
   return new File([output.target.buffer!], `sample-video.${ext}`, { type: `video/${ext}` });
 }
 
+const fromBase64 = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 const speechBytes = async () => Uint8Array.from(atob((await import('./sample-speech')).default), (c) => c.charCodeAt(0));
 
 /**
@@ -349,6 +350,8 @@ export async function sampleFiles(kind: Sample): Promise<File[]> {
   if (kind === 'logo') return [await image('sample-logo.png', await logo(), 'image/png')];
   if (kind === 'heic') return [await image('sample-phone.heic', Uint8Array.from(atob(HEIC), (c) => c.charCodeAt(0)), 'image/heic')];
   if (kind === 'video') return [await video()];
+  if (kind === 'portrait') return [await image('sample-portrait.jpg', fromBase64((await import('./sample-portrait')).default), 'image/jpeg')];
+  if (kind === 'group') return [await image('sample-group.jpg', fromBase64((await import('./sample-group')).default), 'image/jpeg')];
   if (kind === 'text-photo') return [await image('sample-page.jpg', await scannedPage(), 'image/jpeg')];
   if (kind === 'small-photo') return [await image('sample-small.jpg', await photo(0, 480, 320), 'image/jpeg')];
   if (kind === 'grainy-photo') return [await image('sample-night.jpg', await grainyPhoto(), 'image/jpeg')];
