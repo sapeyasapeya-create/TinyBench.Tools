@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-17T20:30:00Z',
+    title: 'Install it on TrueNAS or Unraid',
+    href: '/self-host/',
+    text: 'TinyBench.Tools is now in the community apps on TrueNAS and Unraid, so you can run it on your home server without typing a Docker command. Search for TinyBench in the Apps screen. The self-host page has the steps.',
+  },
+  {
     date: '2026-12-17T12:00:00Z',
     title: 'Samples for video, audio and AI tools',
     text: 'Almost every tool that starts empty now has a “Try with a sample” button: video and audio tools, the AI image tools, Unlock PDF, Make PDF Searchable, the EXIF viewer and more. Text tools such as Find Personal Info, Translate and Certificate Decoder fill in an example. The samples are made on your device or come with the site; the speech is a computer voice and the people in the sample photos do not exist. Pressing the button never downloads an AI model: that stays your choice.',

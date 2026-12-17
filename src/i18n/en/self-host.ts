@@ -8,6 +8,10 @@ export default {
   start: 'Start it',
   startText: 'Then open <code>http://localhost:8080</code>. Or use <compose>the compose file</compose> from the repo:',
 
+  apps: 'On TrueNAS or Unraid',
+  appsTruenas: '<b>TrueNAS:</b> TinyBench.Tools is in the community app catalog. Go to <b>Apps</b>, then <b>Discover Apps</b>, search for <b>TinyBench</b> and press <b>Install</b>. If it isn\'t listed yet, press <b>Refresh Catalog</b> first. The app uses the default image, without the AI models. <truenas>See the app</truenas>.',
+  appsUnraid: '<b>Unraid:</b> search for <b>TinyBench</b> in the <b>Apps</b> tab (Community Applications) and install it. <unraid>See the template</unraid>.',
+
   ai: 'AI models',
   aiText: 'The default image leaves out the AI models. An AI tool downloads its model the first time you choose to, from TinyBench\'s copy on a public model-hosting site, and keeps it in your browser. To have the container serve the smaller models itself, use <code>{image}:latest-ai</code> instead: about a 193 MB download. It covers text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest models, for translation, text to speech, writing text and a few others, still download from that site the first time you choose to use one. After that they work offline too.',
 

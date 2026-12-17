@@ -19,6 +19,8 @@ const links = {
   releases: `${REPO_URL}/releases`,
   repo: { href: REPO_URL, 'data-testid': 'selfhost-source' },
   credits: '/credits/',
+  truenas: 'https://github.com/truenas/apps/tree/master/ix-dev/community/tinybench',
+  unraid: 'https://github.com/techeretic/tinybench-unraid',
 };
 const raw = { image: IMAGE };
 ---
@@ -32,6 +34,10 @@ const raw = { image: IMAGE };
     <pre class="tb-code" tabindex="0"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}</code></pre>
     <p set:html={html(t, 'startText', { links })} />
     <pre class="tb-code" tabindex="0"><code>docker compose up -d</code></pre>
+
+    <h2 class="tb-display sm" id="apps">{t('apps')}</h2>
+    <p set:html={html(t, 'appsTruenas', { links })} />
+    <p set:html={html(t, 'appsUnraid', { links })} />
 
     <h2 class="tb-display sm" id="ai">{t('ai')}</h2>
     <p set:html={html(t, 'aiText', { raw })} />
