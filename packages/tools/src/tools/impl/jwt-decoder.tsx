@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
-import { Grid2, Output, Panel, Row, Stack } from '../../components/ds';
+import { Grid2, Output, Panel, Row, Stack, Warning } from '../../components/ds';
 import { dateTime, relativeTime } from '../../i18n';
 
 const SAMPLE =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkphbmUgRG9lIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjQxMDI0NDQ4MDB9.';
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkphbmUgRG9lIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjQxMDI0NDQ4MDB9.6OhEuZfV7WlCmIuYk_6-dMVEPqCIWLDINM2rGk1nCPU';
+const SAMPLE_SECRET = 'sample-secret';
 
 function b64urlToBytes(s: string) {
   let t = s.replace(/-/g, '+').replace(/_/g, '/');
@@ -53,19 +54,37 @@ export default function JwtDecoder() {
   const p = 'payload' in decoded ? decoded.payload : null;
   const isHmac = 'header' in decoded && /^HS(256|384|512)$/.test(String(decoded.header.alg));
 
+  const alg = 'header' in decoded ? String(decoded.header.alg ?? 'none') : '';
+  const signed = 'header' in decoded && !!decoded.parts?.[2] && !/^none$/i.test(alg);
+
   return (
     <Stack>
-      <div><label>Token</label><textarea className="u-minh-120-wb-break-all" value={token} onChange={(e) => setToken(e.target.value)} spellCheck={false} /></div>
+      <div><label htmlFor="jwt-token">Token</label><textarea id="jwt-token" className="u-minh-120-wb-break-all" value={token} onChange={(e) => setToken(e.target.value)} spellCheck={false} /></div>
       {'error' in decoded ? (
         <p className="error">{decoded.error}</p>
       ) : (
         <>
+          {/* Decoding proves nothing: say so before the contents, and say what a check did or didn't show. */}
+          <div aria-live="polite" data-testid="jwt-status">
+            {verified === true ? (
+              <Panel><b className="ok">✓ The signature matches this secret.</b> Someone with the secret signed this token, and its contents haven’t changed since. Your server still has to check the expiry, issuer and audience.</Panel>
+            ) : verified === false ? (
+              <Warning><b className="error">✗ The signature does not match this secret. Don’t trust this token.</b> It was changed, made up, or signed with a different secret.</Warning>
+            ) : (
+              <Warning>
+                <b>Decoded, not verified.</b> Anyone can write a token with any contents, so don’t trust what this one says.{' '}
+                {!signed ? 'It has no signature, so there is nothing to check.'
+                  : isHmac ? 'To check that it is genuine, enter its secret under “Verify signature”.'
+                    : `This tool can’t check ${alg} signatures. Check it on your server, with the issuer’s public key.`}
+              </Warning>
+            )}
+          </div>
           {p && (p.exp || p.iat || p.nbf) && (
             <Panel>
               <dl className="kv">
                 {p.iat && (<><dt>Issued</dt><dd>{fmtTime(p.iat)}</dd></>)}
                 {p.nbf && (<><dt>Not before</dt><dd>{fmtTime(p.nbf)}</dd></>)}
-                {p.exp && (<><dt>Expires</dt><dd className={p.exp * 1000 < Date.now() ? 'error' : 'ok'}>{fmtTime(p.exp)}{p.exp * 1000 < Date.now() ? ' — expired' : ''}</dd></>)}
+                {p.exp && (<><dt>Expires</dt><dd className={p.exp * 1000 < Date.now() ? 'error' : verified ? 'ok' : undefined}>{fmtTime(p.exp)}{p.exp * 1000 < Date.now() ? ' — expired' : ''}</dd></>)}
               </dl>
             </Panel>
           )}
@@ -74,10 +93,9 @@ export default function JwtDecoder() {
             <div><Row><label>Payload</label><span className="shrink"><CopyButton text={JSON.stringify(p, null, 2)} className="btn ghost" /></span></Row><Output>{JSON.stringify(p, null, 2)}</Output></div>
           </Grid2>
           <Panel>
-            <label>Verify signature (HMAC secret)</label>
-            <input type="text" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder={isHmac ? 'Enter the shared secret' : 'Only HS256/384/512 can be verified here'} disabled={!isHmac} />
-            {verified === true && <p className="ok u-mt-8">✓ Signature verified</p>}
-            {verified === false && <p className="error u-mt-8">✗ Signature does not match</p>}
+            <label htmlFor="jwt-secret">Verify signature (HMAC secret)</label>
+            <input id="jwt-secret" type="text" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder={!signed ? 'This token has no signature' : isHmac ? 'Enter the shared secret' : 'Only HS256/384/512 can be verified here'} disabled={!isHmac || !signed} />
+            {token.trim() === SAMPLE && <p className="muted small u-mt-8">The secret of this example token is <code>{SAMPLE_SECRET}</code>.</p>}
           </Panel>
         </>
       )}

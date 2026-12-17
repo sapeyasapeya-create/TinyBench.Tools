@@ -77,6 +77,11 @@ export function Note({ className, ...rest }: HTMLAttributes<HTMLParagraphElement
   return <p className={cx('note', className)} {...rest} />;
 }
 
+/** Something to know before relying on a result. Stands out more than `Note`, and isn't an error. */
+export function Warning({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div role="note" className={cx('warn-note', className)} {...rest}><Icon name="info" size={18} /><div>{children}</div></div>;
+}
+
 export function ErrorText({ children }: { children?: ReactNode }) {
   return children ? <p className="error" role="alert">{children}</p> : null;
 }

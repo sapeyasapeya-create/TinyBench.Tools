@@ -5,14 +5,14 @@
 // boxes over every finding, and Redact PDF removes the content for real when it saves.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
-import { Button, Checkbox, CopyButton, Dropzone, ErrorText, Field, Note, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
+import { Button, Checkbox, CopyButton, Dropzone, ErrorText, Field, Note, Panel, Row, Segmented, Stack, Warning, downloadBlob } from '../../components/ds';
 import { toolsConfig } from '../../config';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
 import { modelFile } from '../../lib/ai-models';
 import { openInTool } from '../../lib/handoff';
 import { baseName, openPdf, type PdfHandle } from '../../lib/pdf';
 import {
-  KINDS, LABEL, capitalized, entities, findPatterns, lowercaseNames, merge, redactText, windows, type Finding, type Kind, type Style,
+  KINDS, LABEL, capitalized, entities, findPatternsIn, lowercaseNames, merge, redactText, windows, type Finding, type Kind, type Style,
 } from '../../lib/pii';
 import { findMatches, pageText, type Box } from '../../lib/redact';
 import { WordPiece } from '../../lib/tokenizers';
@@ -31,6 +31,8 @@ export default function FindPersonalInfo() {
   const [source, setSource] = useState<Source | null>(null);
   const [parts, setParts] = useState<Part[] | null>(null);
   const [kinds, setKinds] = useState<Set<Kind>>(() => new Set(KINDS.filter((k) => k.on).map((k) => k.kind)));
+  /** The results on screen came from a scan without the model, so names may be missing. */
+  const [noModel, setNoModel] = useState(false);
   const [off, setOff] = useState<Set<string>>(new Set());
   const [style, setStyle] = useState<Style>('label');
   const [busy, setBusy] = useState('');
@@ -67,11 +69,13 @@ export default function FindPersonalInfo() {
     setError(''); setOff(new Set());
     try {
       const out: Part[] = [];
+      const patterns = findPatternsIn(pages.map((p) => p.text));
       for (const [i, p] of pages.entries()) {
         setBusy(pages.length > 1 ? `Scanning page ${i + 1} of ${pages.length}…` : 'Scanning…');
-        out.push({ ...p, findings: merge([...findPatterns(p.text), ...await modelFind(p.text)]) });
+        out.push({ ...p, findings: merge([...patterns[i], ...await modelFind(p.text)]) });
       }
       setParts(out);
+      setNoModel(model.status !== 'ready');
     } catch (e) {
       setError(`Couldn’t scan: ${(e as Error).message}`);
       session.current?.close(); session.current = null;
@@ -144,11 +148,17 @@ export default function FindPersonalInfo() {
     setBusy('');
   };
 
+  const rescan = () => (source?.pdf ? scan(parts?.map(({ page, text: t }) => ({ page, text: t })) ?? []) : scan([{ page: 0, text }]));
+
   return (
     <Stack>
       <Panel className="stack">
         <ModelPanel model={model} />
-        {model.status !== 'ready' && <Note className="muted small">Without the model, emails, numbers, addresses, keys and labeled names are still found. The model adds names, places and organizations anywhere in the text.</Note>}
+        {model.status !== 'ready' && (
+          <Warning data-testid="pi-no-model">
+            <b>Without the model, names can be missed.</b> Only names after a label, greeting or title (“Name:”, “Dear”, “Dr.”) are found, and the same names elsewhere in the text. To look for names, places and organizations everywhere, download the model first. Emails, phone, card and ID numbers, addresses and keys don’t need it.
+          </Warning>
+        )}
       </Panel>
       <Dropzone accept=".pdf,application/pdf,text/*,.md,.csv,.json,.log" multiple={false} onFiles={open}>
         {source ? <>{source.name}: drop another, or <u>browse</u></> : <>Drop a PDF or text file, or <u>browse</u></>}
@@ -159,7 +169,7 @@ export default function FindPersonalInfo() {
         </Field>
       )}
       <Row>
-        <Button variant="primary" icon="search" onClick={() => (source?.pdf ? scan(parts?.map(({ page, text: t }) => ({ page, text: t })) ?? []) : scan([{ page: 0, text }]))} disabled={!!busy || (!text.trim() && !source?.pdf)}>Find personal info</Button>
+        <Button variant="primary" icon="search" onClick={rescan} disabled={!!busy || (!text.trim() && !source?.pdf)}>Find personal info</Button>
       </Row>
       {busy && <Note className="muted small" aria-live="polite">{busy}</Note>}
       {error && <ErrorText>{error}</ErrorText>}
@@ -182,6 +192,12 @@ export default function FindPersonalInfo() {
               </li>
             )))}
           </ul>
+          {noModel && (['name', 'place', 'organization'] as const).some((k) => kinds.has(k)) && (
+            <Warning data-testid="pi-check-names">
+              <b>Check for names before you share this.</b> This scan ran without the name recognition model, so names, places and organizations may still be in the text.
+              {model.status === 'ready' && <div><Button onClick={rescan} disabled={!!busy}>Scan again with the model</Button></div>}
+            </Warning>
+          )}
           {source?.pdf ? (
             <>
               <Row>

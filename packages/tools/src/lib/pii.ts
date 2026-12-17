@@ -85,24 +85,84 @@ export function verhoeff(s: string): boolean {
 
 // ---- Patterns -----------------------------------------------------------------------------
 
-type Rule = { kind: Kind; re: RegExp; note: string; check?: (m: RegExpExecArray) => boolean; group?: number };
+type Rule = {
+  kind: Kind; re: RegExp; note: string; check?: (m: RegExpExecArray) => boolean; group?: number;
+  /** For names: `re` matches what comes before the name, and this reads the name itself. */
+  read?: (text: string, at: number) => [number, number] | null;
+};
 
 const near = (text: string, at: number, words: RegExp, before = 40) => words.test(text.slice(Math.max(0, at - before), at));
 
 /** Words that make "Word:" a form field or header rather than someone speaking. */
-const FIELD_WORDS = /\b(?:subject|from|to|cc|bcc|date|time|phone|mobile|tel|fax|email|e-mail|address|name|patient|dob|ssn|note|notes|re|fwd|total|subtotal|invoice|host|port|token|user|username|password|account|card|amount|reference|ref|id|title|status|summary|description|location|city|country|state|zip|postcode|company|organization|department|role|position|website|url|question|answer|step|warning|error|info|example|q|a)\b/i;
+const FIELD_WORDS = /(?<![\p{L}\p{M}])(?:subject|from|to|cc|bcc|date|time|phone|mobile|tel|fax|email|e-mail|address|name|patient|dob|ssn|note|notes|re|fwd|total|subtotal|invoice|host|port|token|user|username|password|account|card|amount|reference|ref|id|title|status|summary|description|location|city|country|state|zip|postcode|company|organization|department|role|position|website|url|question|answer|step|warning|error|info|example)(?![\p{L}\p{M}])|^[qa]$/iu;
 
-/** A name after a label, cut before the next field ("Ann Smith Email: …" → "Ann Smith"). */
-function labelName(name: string, text: string, end: number): string {
-  const words = name.split(/([ \t]+)/);
-  const keep: string[] = [];
-  for (let i = 0; i < words.length; i += 2) {
-    const w = words[i];
-    const last = i === words.length - 1;
-    if (FIELD_WORDS.test(w) || (last && text[end] === ':')) break;
-    keep.push(w);
+/** Words a greeting or a label can have instead of a name: "Dear customer", "Hi all". */
+const GENERIC = /^(?:customers?|clients?|patients?|sirs?|madam|team|all|everyone|everybody|there|folks|friends?|colleagues?|guests?|members?|users?|hiring|manager|support|service|sales|valued|applicants?|candidates?|subscribers?|parents?|neighbou?rs?|or|and|both|again)$/i;
+
+const TITLE = '(?:Mr|Mrs|Ms|Mx|Miss|Dr|Prof|Professor|Sir|Madam|Herr|Frau|Sr|Sra|Mme)';
+/** Small words inside a surname: "van Beethoven", "de la Cruz". */
+const PARTICLE = 'van|von|der|den|de|del|della|di|da|dos|das|du|la|le|el|al|bin|bint|ibn|ben|ter|ten|zu|y|e';
+const PARTICLES = new RegExp(`^(?:${PARTICLE})$`);
+/** One capitalized word of a name, or initials: "O'Brien", "McDonald", "Jean-Luc", "J.R." */
+const CAP = "(?:\\p{Lu}\\.(?:[ -]?\\p{Lu}\\.)*|\\p{Lu}[\\p{L}\\p{M}]*(?:['’‘-][\\p{L}\\p{M}]+)*)";
+const SPACE = '[ \\t\\u00a0]';
+
+const NAME_WORD = /(["“‘'(]?)(\p{L}[\p{L}\p{M}]*(?:['’‘.-][\p{L}\p{M}]+)*)(\.?)["”’')]?/uy;
+const upper = (w: string) => /^\p{Lu}/u.test(w);
+/** Words followed by ":", "=", a number or an email address: the next field on the same line. */
+const FIELD_NEXT = /^(?:[\p{L}\p{M}/-]+[ \t]+){0,3}[\p{L}\p{M}/-]*\.?[ \t]*(?:[:#=(+\d]|\S+@)/u;
+
+/**
+ * Reads the whole name that starts at `at`, or null if there isn't one. Taking too much is better
+ * here than leaving part of a name behind. Normally each word must be capitalized, with small
+ * words ("van", "de", "and") only between capitalized ones. After a label (`label`), the first
+ * four words can be in any case ("name: emily tanaka"), and "Smith, John" is one name.
+ * `stop` ends the name before a word.
+ */
+function readName(text: string, at: number, label = false, stop?: (w: string) => boolean): [number, number] | null {
+  let start = -1, end = -1, pos = at;
+  const words: string[] = [];
+  // Small words that only count if a capitalized word follows.
+  let small = 0;
+  while (words.length < 9) {
+    NAME_WORD.lastIndex = pos;
+    const m = NAME_WORD.exec(text);
+    if (!m) break;
+    const w = m[2], after = pos + m[0].length;
+    if (/[@_]/.test(text[after] ?? '')) break;
+    if (w.length > 1 && FIELD_WORDS.test(w) && FIELD_NEXT.test(text.slice(pos, pos + 120))) break;
+    // "A" and "I" are initials before a full stop or another capitalized word.
+    if (stop?.(w) && !(w.length === 1 && (m[3] || /^[ \t\u00a0]+\p{Lu}/u.test(text.slice(after, after + 9))))) break;
+    if (upper(w) || (label && words.length < 4)) {
+      if (start < 0) start = pos + m[1].length;
+      words.push(w);
+      small = 0;
+      // A full stop ends the sentence, unless it belongs to an initial or a short form ("J.", "St.").
+      const stops = m[3] && !/^(?:\p{L}{1,2}|\p{L}(?:[.-]\p{L})+)$/u.test(w);
+      end = m[1] ? after : pos + w.length + (m[3] && !stops ? 1 : 0);
+      // A number stuck to the name ("Smith2", a footnote mark) goes with it.
+      const digits = /^\d+/.exec(text.slice(after, after + 12));
+      if (digits) end = after + digits[0].length;
+      if (stops || digits) break;
+    } else if (words.length && small < 3 && (PARTICLES.test(w) || w === 'and')) small++;
+    else break;
+    // A name goes on to the next line only if this line is long enough to have been wrapped.
+    const wrapped = after - text.lastIndexOf('\n', after - 1) > 40;
+    const gap = wrapped ? /[ \t\u00a0]+(?:&[ \t\u00a0]+)?(?:\r?\n[ \t\u00a0]*)?|\r?\n[ \t\u00a0]*/y : /[ \t\u00a0]+(?:&[ \t\u00a0]+)?/y;
+    gap.lastIndex = after;
+    const g = gap.exec(text);
+    if (!g) break;
+    pos = after + g[0].length;
   }
-  return keep.join(' ');
+  if (!words.length || words.every((w) => GENERIC.test(w))) return null;
+  if (label && words.length <= 2) {
+    const comma = /,[ \t\u00a0]+/y;
+    comma.lastIndex = end;
+    const c = comma.exec(text);
+    const rest = c && readName(text, end + c[0].length, false, stop);
+    if (rest) end = rest[1];
+  }
+  return [start, end];
 }
 
 const STREET = 'Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct|Way|Place|Pl|Terrace|Close|Crescent|Highway|Hwy|Parkway|Pkwy|Square|Sq|Circle|Cir|Trail|Marg|Nagar';
@@ -139,22 +199,28 @@ const RULES: Rule[] = [
   { kind: 'address', note: 'Street address', re: new RegExp(`\\b\\d{1,6}[A-Z]?,?\\s+(?:[A-Z][A-Za-z.'’-]*\\s+){0,4}(?:${STREET})\\b\\.?(?:,?\\s*(?:Apt|Apartment|Suite|Ste|Unit|Flat|#)\\.?\\s*[\\w-]+)?(?:,\\s*[A-Z][A-Za-z.'’-]*(?: [A-Z][A-Za-z.'’-]*(?![\\dA-Za-z])){0,3}){0,2}(?:,?\\s*[A-Z]{2}(?![A-Za-z\\d]))?(?:\\s+\\d{5}(?:-\\d{4})?|\\s+[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}|\\s+\\d{6})?`, 'g') },
   { kind: 'address', note: 'Postal code', re: /\b(?:GIR ?0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]? ?\d[ABD-HJLNP-UW-Z]{2})\b/g },
   // Names after a label ("Name:", "Patient:", "Dear …"), which also catches names the model
-  // misses because they aren't capitalized.
-  { kind: 'name', note: 'Name (after a label)', group: 1, check: (m) => { m[1] = labelName(m[1], m.input, m.index + m[0].length); return !!m[1]; }, re: /\b(?:(?:full |first |last |patient |employee |customer |client |applicant |account |contact |emergency contact )?name|patient|employee|customer|client|applicant|attn|signed|signature)\s*[:\-]\s*([A-Za-z][A-Za-z'’.-]+(?:[ \t]+[A-Za-z][A-Za-z'’.-]+){0,3})/gi },
-  { kind: 'name', note: 'Name (a speaker in a chat or transcript)', re: /^(\[[\d:. ]+(?:[AP]M)?\]\s*|\d{1,2}:\d{2}(?::\d{2})?\s+)?([A-Z][a-z'’-]+(?:[ \t]+[A-Z][a-z'’-]+){0,2}):[ \t]/gm, group: 2,
-    // One word after a timestamp ("[10:02] Priya:"), two or three without one ("Priya Shah:").
+  // misses because they aren't capitalized. readName takes the name from there.
+  { kind: 'name', note: 'Name (after a label)', read: (t, at) => readName(t, at, true), re: new RegExp(`(?<![\\p{L}\\p{M}])(?:(?:full |first |last |patient |employee |customer |client |applicant |account |contact |emergency contact )?name|patient|employee|customer|client|applicant|attn|signed|signature)\\s*[:\\-]\\s*(?:${TITLE}\\.?${SPACE}+)*`, 'giu') },
+  { kind: 'name', note: 'Name (a speaker in a chat or transcript)', group: 2, re: new RegExp(`^(\\[[\\d:. ]+(?:[AP]M)?\\]\\s*|\\d{1,2}:\\d{2}(?::\\d{2})?\\s+)?(${CAP}(?:${SPACE}+(?:(?:${PARTICLE})${SPACE}+){0,3}${CAP}){0,3}):[ \\t]`, 'gmu'),
+    // One word after a timestamp ("[10:02] Priya:"), two or more without one ("Priya Shah:").
     check: (m) => !FIELD_WORDS.test(m[2]) && (!!m[1] || /\s/.test(m[2])) },
-  { kind: 'name', note: 'Name (after a greeting)', group: 1, re: /\b(?:Dear|Hi|Hello)\s+(?:(?:Mr|Mrs|Ms|Mx|Dr|Prof)\.?\s+)?([A-Z][a-z'’-]+(?:\s+[A-Z][a-z'’-]+){0,2})/g },
+  { kind: 'name', note: 'Name (after a greeting)', read: readName, re: new RegExp(`(?<![\\p{L}\\p{M}])(?:Dear|Hi|Hello|Hey)${SPACE}+(?:${TITLE}\\.?${SPACE}+)*`, 'gu') },
+  { kind: 'name', note: 'Name (after a title)', read: (t, at) => readName(t, at, false, stopsName), re: new RegExp(`(?<![\\p{L}\\p{M}])(?:Mr|Mrs|Ms|Mx|Miss|Dr|Prof|Professor)\\.?${SPACE}+(?=\\p{Lu})`, 'gu') },
 ];
 
-/** Every pattern match in `text`. */
-export function findPatterns(text: string): Finding[] {
+/** Every pattern match in `text`, without looking for a found name elsewhere. */
+function matchRules(text: string): Finding[] {
   const out: Finding[] = [];
   for (const r of RULES) {
     r.re.lastIndex = 0;
     for (let m = r.re.exec(text); m; m = r.re.exec(text)) {
       if (m[0] === '') { r.re.lastIndex++; continue; }
       if (r.check && !r.check(m)) continue;
+      if (r.read) {
+        const span = r.read(text, m.index + m[0].length);
+        if (span) out.push({ start: span[0], end: span[1], kind: r.kind, by: 'pattern', note: r.note });
+        continue;
+      }
       let start = m.index, end = m.index + m[0].length;
       if (r.group) {
         const g = m[r.group];
@@ -168,6 +234,49 @@ export function findPatterns(text: string): Finding[] {
   }
   return out;
 }
+
+/**
+ * Pattern matches in each of `texts` (a document's pages). A name found once, say in "Dear Sarah",
+ * is then found everywhere else in the document, with the capitalized words next to it
+ * ("Sarah Connor").
+ */
+export function findPatternsIn(texts: string[]): Finding[][] {
+  const found = texts.map(matchRules);
+  const words = new Set<string>(), phrases = new Set<string>();
+  found.forEach((list, i) => {
+    for (const f of list) {
+      if (f.kind !== 'name') continue;
+      const name = texts[i].slice(f.start, f.end);
+      const parts = name.match(/\p{L}[\p{L}\p{M}]*(?:['’‘-][\p{L}\p{M}]+)*/gu) ?? [];
+      if (parts.length > 1 && parts.length < 5) phrases.add(name);
+      for (const w of parts) if (w.length > 1 && upper(w) && !COMMON.has(w.toLowerCase()) && !GENERIC.test(w) && !FIELD_WORDS.test(w)) words.add(w);
+    }
+  });
+  if (!words.size && !phrases.size) return found;
+  const any = (set: Set<string>) => [...set].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|');
+  const re = new RegExp(`(?<![\\p{L}\\p{M}])(?:${[any(phrases), any(words)].filter(Boolean).join('|')})(?![\\p{L}\\p{M}])`, 'giu');
+  const before = new RegExp(`(?<![\\p{L}\\p{M}])(${CAP})${SPACE}+(?:(?:${PARTICLE})${SPACE}+){0,3}$`, 'u');
+  return found.map((list, i) => {
+    const text = texts[i], more: Finding[] = [];
+    for (const m of text.matchAll(re)) {
+      // A single word must be capitalized: "Grace", not "grace".
+      if (!upper(m[0]) && !/\s/.test(m[0])) continue;
+      let start = m.index, end = m.index + m[0].length;
+      if (upper(m[0])) end = Math.max(end, readName(text, start, false, stopsName)?.[1] ?? 0);
+      for (let k = 0; k < 3; k++) {
+        const from = Math.max(0, start - 60);
+        const b = before.exec(text.slice(from, start));
+        if (!b || (b[1].length > 1 && stopsName(b[1])) || new RegExp(`^${TITLE}$`).test(b[1])) break;
+        start = from + b.index;
+      }
+      if (!list.some((f) => f.kind === 'name' && f.start <= start && f.end >= end)) more.push({ start, end, kind: 'name', by: 'pattern', note: 'Name (also found elsewhere)' });
+    }
+    return [...list, ...more];
+  });
+}
+
+/** Every pattern match in `text`. */
+export const findPatterns = (text: string): Finding[] => findPatternsIn([text])[0];
 
 // ---- The named-entity model ---------------------------------------------------------------
 
@@ -238,6 +347,11 @@ const COMMON = new Set(('a an the and or but if then so for to of in on at by wi
   'order account number total due date today tomorrow yesterday week month year day time new old next last first ' +
   'meeting call note notes see seen let know get got go going went come came make made need needs want wants ' +
   'just also very much more most less only even still again once up down out off now soon later via per re fwd').split(' '));
+
+/** Common words that are also names, so they can be part of one: "Will Smith", "Theresa May". */
+const ALSO_NAMES = /^(?:will|may|best|day|bill|call|do|an|all|month|order|still|more|just|major|see|long)$/i;
+/** A capitalized word next to a known name that is ordinary text ("Sarah Please"), not a name. */
+const stopsName = (w: string) => w === 'I' || (COMMON.has(w.toLowerCase()) && !ALSO_NAMES.test(w)) || GENERIC.test(w);
 
 /**
  * Text with lowercase words capitalized unless they are common words, for a second model pass

@@ -11,7 +11,7 @@ import { PDFDocument, StandardFonts } from 'pdf-lib';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
 import {
-  abaValid, capitalized, entities, findPatterns, ibanValid, luhn, merge, redactText, verhoeff, windows, NER_LABELS, type Finding,
+  abaValid, capitalized, entities, findPatterns, findPatternsIn, ibanValid, luhn, merge, redactText, verhoeff, windows, NER_LABELS, type Finding,
 } from '../src/lib/pii';
 import { corpus, recall } from './pii-corpus';
 
@@ -71,6 +71,50 @@ test('the model finds names and places, including names written in lowercase', a
   // Organizations are off by default; switch them on.
   await page.getByRole('checkbox', { name: /^Organizations \(1\)/ }).check();
   await expect(page.getByTestId('pi-out')).toHaveValue('[NAME] flew to [PLACE] for [ORGANIZATION].\ninvoice for [NAME], thanks.');
+});
+
+test('without the model, whole names are redacted: accents, initials, inner capitals, later mentions', () => {
+  const red = (t: string) => redactText(t, merge(findPatterns(t)));
+  for (const name of ['María González', 'Anna O\'Brien', 'Sarah McDonald', 'Jean-Luc Picard', 'John A. Smith', 'John Q Smith', 'José Núñez', 'Ludwig van Beethoven',
+    'Maria del Carmen Lopez Garcia', 'J. Smith', 'J.R.R. Tolkien', 'Seán Ó Briain', 'JOHN SMITH', 'Li Wei', 'Will Smith', 'Jose\u0301 Nu\u0301n\u0303ez']) {
+    expect(red(`Dear ${name},`)).toBe('Dear [NAME],');
+    expect(red(`Dear Dr. ${name},`)).toBe('Dear Dr. [NAME],');
+    expect(red(`Name: ${name}\nAge: 40`)).toBe('Name: [NAME]\nAge: 40');
+    expect(red(`[10:02] ${name}: hello`)).toBe('[10:02] [NAME]: hello');
+    expect(red(`We met Dr. ${name}.`)).toMatch(/^We met Dr\. \[NAME\]\.?$/);
+  }
+  expect(red('Dear Ms. Connor,\nSarah A Connor and Sarah A. Connor called.')).toBe('Dear Ms. [NAME],\n[NAME] and [NAME] called.');
+  expect(red('Name: John Smith2')).toBe('Name: [NAME]');
+  expect(red('Name: Doe, John')).toBe('Name: [NAME]');
+  expect(red('Name: John "Jack" Smith')).toBe('Name: [NAME]');
+  expect(red('Name: Ann City')).toBe('Name: [NAME]');
+  expect(red('Name: Ann Smith Email: a@b.co Phone: 5')).toBe('Name: [NAME] Email: [EMAIL] Phone: 5');
+  expect(red('Hi John Smith and Mary Jones,')).toBe('Hi [NAME],');
+  // One mention finds the others, with the words next to them.
+  expect(red('Hi Sarah, thanks.\nSarah Connor called.')).toBe('Hi [NAME], thanks.\n[NAME] called.');
+  expect(red('Dear Sarah Connor,\nCONNOR, sarah connor, Connor\u2019s bill, Connor_2024.pdf')).toBe('Dear [NAME],\n[NAME], [NAME], [NAME] bill, [NAME]_2024.pdf');
+  expect(findPatternsIn(['Dear Sarah Connor,', 'Ask Dr. Connor', 'Nothing here']).map((f) => f.length)).toEqual([1, 1, 0]);
+  // Ordinary text stays.
+  expect(red('Dear Customer,\nThe Customer portal is open.')).toBe('Dear Customer,\nThe Customer portal is open.');
+  expect(red('Dear Ann\n\nThank you')).toBe('Dear [NAME]\n\nThank you');
+});
+
+test('a scan without the model warns that names can be missing, next to the result', async ({ page }) => {
+  await openTool(page, 'find-personal-info');
+  await expect(page.getByTestId('pi-no-model')).toContainText('names can be missed');
+  await scan(page, 'Zara Quill flew to Vexford.');
+  await expect(page.getByTestId('pi-check-names')).toContainText('Check for names before you share this.');
+  await expect(page.getByTestId('pi-out')).toHaveValue('Zara Quill flew to Vexford.');
+  // Not looking for names: nothing to warn about.
+  for (const k of [/^Names/, /^Places/]) await page.getByRole('checkbox', { name: k }).uncheck();
+  await expect(page.getByTestId('pi-check-names')).toHaveCount(0);
+  await seed(page);
+  await page.reload();
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready', { timeout: 30_000 });
+  await expect(page.getByTestId('pi-no-model')).toHaveCount(0);
+  await scan(page, 'Zara Quill flew to Vexford.');
+  await expect(page.getByTestId('pi-out')).toHaveValue('[NAME] flew to [PLACE].');
+  await expect(page.getByTestId('pi-check-names')).toHaveCount(0);
 });
 
 test('a PDF goes to Redact PDF with a box over each finding', async ({ page, context }) => {
