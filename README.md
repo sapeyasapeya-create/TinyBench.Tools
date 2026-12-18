@@ -197,4 +197,6 @@ Found a vulnerability? Please report it privately: see [SECURITY.md](.github/SEC
 
 TinyBench is built on a lot of open-source work: the libraries, fonts and AI models it uses keep their own licences, listed on the [Credits](https://tinybench.tools/credits/) page.
 
+**Trademarks:** Docker is a trademark or registered trademark of Docker, Inc. in the United States and/or other countries. Docker, Inc. and other parties may also have trademark rights in other terms used herein. TrueNAS is a trademark of iXsystems, Inc., and Unraid is a trademark of Lime Technology, Inc. Other names in this README belong to their owners. They are named only to say what TinyBench works with or where you can install it; TinyBench.Tools is not affiliated with or endorsed by any of them.
+
 <p align="center"><sub>Made by <a href="https://prathamesh.dev">Prathamesh Shetye</a>.</sub></p>
